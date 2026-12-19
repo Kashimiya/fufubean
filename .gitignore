@@ -76,3 +76,8 @@ comparison.*
 !/library/sets/djmax-marine/lookbook.png
 !/library/sets/djmax-marine/materials.png
 !/library/sets/djmax-marine/djmax-marine.zip
+!/library/sets/rance10-02/
+/library/sets/rance10-02/*
+!/library/sets/rance10-02/lookbook.png
+!/library/sets/rance10-02/materials.png
+!/library/sets/rance10-02/rance10-02.zip

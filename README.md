@@ -6,7 +6,7 @@
 
 ## 图纸目录
 
-共 55 款定稿和 1 款工坊示例。点下方作品名可直接查看图纸。每张图的格内标有色号，五格一条粗线。空格不放豆，白色 H2 计入用量。打印前请核对底板钉距。
+共 60 款定稿和 1 款工坊示例。点下方作品名可直接查看图纸。每张图的格内标有色号，五格一条粗线。空格不放豆，白色 H2 计入用量。打印前请核对底板钉距。
 
 ### DJMAX · Marine
 
@@ -18,6 +18,18 @@
 - [My Jealousy · 旧版 · 无嘴小像](library/finished/djmax-marine-my-jealousy-32-v2/pattern.png)　32×32 · 11 色 · 624 粒
 - [To. Jealousy · 新版 · 举麦轻唱](library/finished/djmax-marine-to-jealousy-60-v2/pattern.png)　60×60 · 19 色 · 2,224 粒
 - [My Jealousy · 旧版 · 斜刘海与宽翻领](library/finished/djmax-marine-my-jealousy-60-v5/pattern.png)　60×60 · 19 色 · 1,984 粒
+
+### 兰斯 10 · 第二期
+
+[在线浏览](https://kashimiya.github.io/bead-pattern-studio/#series=%E5%85%B0%E6%96%AF+10) · [下载五张高清图纸、透明小图及备豆清单](https://kashimiya.github.io/bead-pattern-studio/library/sets/rance10-02/rance10-02.zip) · [查看合拼用量](library/sets/rance10-02/materials.png)
+
+![《兰斯 10》第二期五人正面站姿，均为 32 格](library/sets/rance10-02/lookbook.png)
+
+- [见当加奈美](library/finished/rance10-kanami-front-32-v2/pattern.png)　32×32 · 20 色 · 675 粒
+- [莉亚](library/finished/rance10-lia-front-32-b-v3/pattern.png)　32×32 · 20 色 · 746 粒
+- [菲莉丝](library/finished/rance10-feliss-front-32-v2/pattern.png)　32×32 · 20 色 · 758 粒
+- [雅典娜二号](library/finished/rance10-athena-front-32-v4/pattern.png)　32×32 · 20 色 · 718 粒
+- [上杉谦信](library/finished/rance10-kenshin-front-32-v2/pattern.png)　32×32 · 20 色 · 743 粒
 
 ### 兰斯 10 · 第一期
 
