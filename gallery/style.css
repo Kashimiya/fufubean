@@ -178,7 +178,7 @@ h1::after { width:14px; height:17px; top:32%; left:106%; --star:white; animation
 kbd { display:flex; align-items:center; justify-content:center; width:24px; height:26px; border:1px solid #dedbed; background:#f6f6fc; border-radius:6px; font:600 14px/1 ui-monospace,monospace; color:#8983a2; }
 #search-form:focus-within kbd,#search-form:has(#query:not(:placeholder-shown)) kbd { display:none; }
 #clear-query { width:32px; height:32px; margin-right:-6px; }
-#suggestions { position:fixed; right:auto; z-index:15; padding:6px; border-radius:14px; scrollbar-width:thin; }
+#suggestions { right:auto; z-index:15; padding:6px; border-radius:14px; scrollbar-width:thin; }
 #search-options li { display:flex; align-items:center; cursor:pointer; gap:9px; padding:7px 9px; min-height:50px; border-radius:10px; font-size:.87rem; font-weight:600; }
 #search-options li:hover,#search-options li[aria-selected="true"] { color:var(--action); background:var(--soft); }
 #search-options img { width:32px; height:34px; object-fit:contain; }

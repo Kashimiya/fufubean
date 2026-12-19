@@ -234,7 +234,7 @@
     };
   };
   let state = initial();
-  let visible = [];
+  let visible = [], suggestionsSource = [];
   const favoriteIds = () => {
     const ids = read("favorites", []);
     return new Set(Array.isArray(ids) ? ids.filter(id => byId.has(id)) : []);
@@ -497,6 +497,7 @@
       return (tokens.length && rank(b)-rank(a)) || recent(a,b);
     });
     const displayed = packs ? sets.filter(s => s.members.some(id => match(byId.get(id)))) : items;
+    suggestionsSource = displayed;
     visible = packs ? displayed.flatMap(s => s.members.map(id=>byId.get(id)).filter(match)) : items;
     for (const b of all("[data-scope]")) b.setAttribute("aria-pressed", b.dataset.scope === scope);
     for (const b of all(".series-option")) b.setAttribute("aria-pressed", b.dataset.series === state.series);
@@ -572,26 +573,36 @@
     const bottom = viewport ? viewport.offsetTop + viewport.height : innerHeight;
     if (anchor.top < document.querySelector(".mast").offsetHeight - 4 || bottom <= anchor.bottom+44)
       return hideSuggestions();
+    const beforeCards = $("grid").getBoundingClientRect().top-anchor.bottom-18;
     Object.assign(suggestions.style, {
-      top:anchor.bottom+9+"px", left:anchor.left+"px",
+      top:anchor.bottom+scrollY+9+"px", left:anchor.left+scrollX+"px",
       width:Math.min(Math.max(290,anchor.width),innerWidth-anchor.left-10)+"px",
-      maxHeight:Math.min(310,bottom-anchor.bottom-16)+"px"
+      maxHeight:Math.min(310,bottom-anchor.bottom-16,beforeCards)+"px"
     });
   }
   function chooseMatch(index) {
-    const r = visible[index];
-    if (!r) return;
-    hideSuggestions(); field.blur(); openArt(r.id);
+    const match = suggestionsSource[index];
+    if (!match) return;
+    hideSuggestions(); field.blur();
+    if (state.scope==="sets") {
+      const card = $("grid").children[index];
+      card.querySelector(".cast-member").focus({preventScroll:true});
+      card.scrollIntoView({block:"center",behavior:behavior()});
+    } else openArt(match.id);
   }
   function suggest() {
     hideSuggestions();
     if (state.art || !state.q.trim() || document.activeElement !== field) return;
-    options.replaceChildren(...visible.slice(0,4).map((r,index) => {
+    const packs = state.scope==="sets";
+    options.setAttribute("aria-label",packs ? "匹配的套装" : "匹配的图纸");
+    options.replaceChildren(...suggestionsSource.slice(0,4).map((entry,index) => {
+      const r = packs ? byId.get(entry.members[0]) : entry;
       const row = el("li");
       row.id = "match-"+index;
       row.setAttribute("role","option");
       row.setAttribute("aria-selected","false");
-      row.append(sprite(r),el("span","",shortName(r)),el("small","",r.n+"×"+r.n),icon("right"));
+      row.append(sprite(r),el("span","",packs ? entry.title : shortName(r)),
+        el("small","",packs ? entry.members.length+" 款" : r.n+"×"+r.n),icon("right"));
       row.onclick = () => chooseMatch(index);
       return row;
     }));
@@ -629,7 +640,10 @@
   // instead would suppress the synthetic click after a tap in WebKit.
   suggestions.addEventListener("mousedown", e => e.preventDefault());
   $("show-results").onclick = () => $("search-form").requestSubmit();
-  window.addEventListener("scroll",positionSuggestions,{passive:true});
+  window.addEventListener("scroll",()=>{
+    if (!suggestions.hidden && field.getBoundingClientRect().bottom < document.querySelector(".mast").offsetHeight)
+      hideSuggestions();
+  },{passive:true});
   window.addEventListener("resize",positionSuggestions);
   window.visualViewport?.addEventListener("resize",positionSuggestions);
   function visitGrid() {
