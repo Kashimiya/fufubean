@@ -6,7 +6,19 @@
 
 ## 图纸目录
 
-共 46 款定稿和 1 款工坊示例。点下方作品名可直接查看图纸。每张图的格内标有色号，五格一条粗线。空格不放豆，白色 H2 计入用量。打印前请核对底板钉距。
+共 51 款定稿和 1 款工坊示例。点下方作品名可直接查看图纸。每张图的格内标有色号，五格一条粗线。空格不放豆，白色 H2 计入用量。打印前请核对底板钉距。
+
+### 兰斯 10 · 第一期
+
+[在线浏览](https://kashimiya.github.io/bead-pattern-studio/#series=%E5%85%B0%E6%96%AF+10) · [下载五张高清图纸、透明小图及备豆清单](https://kashimiya.github.io/bead-pattern-studio/library/sets/rance10-01/rance10-01.zip) · [查看合拼用量](library/sets/rance10-01/materials.png)
+
+![《兰斯 10》第一期五人正面站姿，均为 32 格](library/sets/rance10-01/lookbook.png)
+
+- [兰斯](library/finished/rance10-rance-front-32-v5/pattern.png)　32×32 · 19 色 · 726 粒
+- [希露](library/finished/rance10-sill-front-32-v5/pattern.png)　32×32 · 18 色 · 693 粒
+- [魔想志津香](library/finished/rance10-shizuka-front-32-v4/pattern.png)　32×32 · 18 色 · 600 粒
+- [玛丽亚・卡斯塔德](library/finished/rance10-maria-front-32-v4/pattern.png)　32×32 · 19 色 · 736 粒
+- [库鲁库．莫普斯](library/finished/rance10-crook-front-32-v4/pattern.png)　32×32 · 18 色 · 628 粒
 
 ### DJMAX · DIE IN
 

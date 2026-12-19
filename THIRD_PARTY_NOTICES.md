@@ -27,3 +27,5 @@ DJMAX《Ladymade Star》四款图纸参考 ESTi 的[歌曲 MV](https://www.bilib
 DJMAX《Nightmare》的两款 Diein 正面站姿图纸改编自[歌曲 MV](https://www.bilibili.com/video/BV1C24y1x7fV/)。作曲 M2U，影像制作 Nox。角色及原作美术的权利归 NEOWIZ 等相应权利人，拼豆改编不适用仓库代码的 MIT 许可。
 
 Sewerslvt 系列的散发绷带、紫绣旗袍和青花旗袍三款拼豆图纸均为 Jvnko 角色形象的同人改编。角色和原作美术的权利归相应权利人，相关改编不适用本仓库的代码 MIT 许可。
+
+《兰斯 10》系列拼豆图纸参考了 AliceSoft 的[角色立绘](https://www.alicesoft.com/rance10/chara/)，玛丽亚的郁金香炮参考[《兰斯 03》角色立绘](https://www.alicesoft.com/rance03/chara/r05.html)。角色和原作美术的权利归相应权利人，相关同人改编不适用仓库代码的 MIT 许可。
