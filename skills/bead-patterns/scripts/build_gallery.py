@@ -13,8 +13,19 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
-INTERFACE = ('index.html', 'gallery/app.js', 'gallery/style.css', 'gallery/workshop.ico', 'LICENSE',
+INTERFACE = ('index.html', 'gallery/app.js', 'gallery/style.css', 'gallery/workshop.ico',
+             'gallery/scenery.js', 'gallery/theater.js', 'gallery/board.js', 'gallery/brand.svg', 'LICENSE',
              'skills/bead-patterns/assets/palettes/LICENSE-HansBug.txt')
+# Only these public releases may be included in distributable galleries.
+SETS = {
+    'rance10-02': '兰斯 10 · 第二期',
+    'djmax-marine': 'DJMAX · Marine',
+    'rance10-01': '兰斯 10 · 第一期',
+    'djmax-die-in-original': 'DJMAX · DIE IN',
+    'sewerslvt-40': 'Sewerslvt · Jvnko',
+    'djmax-nightmare-v4': 'DJMAX · Nightmare',
+    'kobaryo-v19': 'Kobaryo 换装',
+}
 SERIES = {
     'miku-kaiju-mv': '想成为怪兽',
     'doroc-jaken-mv': '邪剑',
@@ -58,7 +69,8 @@ def artwork(grid, preview_path):
             swatches.setdefault(code, '#%02x%02x%02x' % rgb)
             counts[code] += 1
             pixels[x, y] = rgb + (255,)
-    sprite = sprite.crop(sprite.getbbox())
+    bounds = sprite.getbbox()
+    sprite = sprite.crop(bounds)
     data = BytesIO()
     sprite.save(data, format='PNG', optimize=True)
     def order(item):
@@ -66,7 +78,8 @@ def artwork(grid, preview_path):
         parts = re.fullmatch(r'([A-Za-z]+)(\d+)', code)
         return -qty, parts[1] if parts else code, int(parts[2]) if parts else 0
     colors = [[code, swatches[code], qty] for code, qty in sorted(counts.items(), key=order)]
-    return 'data:image/png;base64,' + base64.b64encode(data.getvalue()).decode('ascii'), colors, sprite.size
+    # The viewer needs the original (left, top) to put the sprite back on its board.
+    return 'data:image/png;base64,' + base64.b64encode(data.getvalue()).decode('ascii'), colors, sprite.size, bounds[:2]
 
 def collect(root):
     entries = read_json(root / 'library/index.json')['patterns']
@@ -97,7 +110,7 @@ def collect(root):
         if chart.suffix.lower() != '.png':
             raise ValueError(f'图纸须为 PNG：{pid}')
         preview = public_path(root, entry['preview'])
-        thumbnail, colors, sprite_size = artwork(pattern['grid'], preview)
+        thumbnail, colors, sprite_size, origin = artwork(pattern['grid'], preview)
         if sum(c[2] for c in colors) != entry['total_beads'] or len(colors) != entry['colors_used']:
             raise ValueError(f'图纸与索引用豆数量不一致：{pid}')
         title = re.sub(r'^《[^》]+》\s*·\s*', '', entry['title'])
@@ -115,7 +128,7 @@ def collect(root):
         records.append(dict(id=pid, title=title, series=series, n=entry['n'], qty=entry['total_beads'],
                             colors=colors, tags=tags, version=version, date=date, feedback=feedback,
                             current=eligible, thumb=thumbnail, width=sprite_size[0], height=sprite_size[1],
-                            chart=chart.relative_to(root).as_posix(), order=order))
+                            origin=origin, chart=chart.relative_to(root).as_posix(), order=order))
         if entry.get('approved_fallback'):
             records[-1]['approved_fallback'] = entry['approved_fallback']
         if status == 'published' and feedback == 'unreviewed':
@@ -137,8 +150,35 @@ def replace_if_different(dest, data):
     finally:
         pending.unlink(missing_ok=True)
 
-def catalog_bytes(records):
-    source = '// Generated from library/index.json by build_gallery.py.\nwindow.BEAD_CATALOG = ' + json.dumps(records, ensure_ascii=False, separators=(',', ':')) + ';\n'
+def public_sets(root, records):
+    """Match each set to the exact public charts it ships, in ZIP order."""
+    charts = {Path(r['offline']).stem: r['id'] for r in records if r['current'] and r['feedback'] == 'accepted'}
+    result = []
+    for key, title in SETS.items():
+        folder = Path('library', 'sets', key)
+        bundle, materials = folder / (key + '.zip'), folder / 'materials.png'
+        if not (root / bundle).is_file() or not (root / materials).is_file():
+            continue
+        chart_ids = []
+        with ZipFile(public_path(root, bundle)) as z:
+            for name in z.namelist():
+                if not name.lower().endswith('.png'):
+                    continue
+                content = z.read(name)
+                with Image.open(BytesIO(content)) as image:
+                    pid = image.info.get('pattern_id')
+                if pid:
+                    chart_ids.append(charts.get(hashlib.sha256(content).hexdigest()))
+        if chart_ids and all(chart_ids):
+            public_path(root, materials)
+            result.append(dict(id=key, title=title, members=chart_ids, zip=bundle.as_posix(),
+                               materials=materials.as_posix(), bytes=(root / bundle).stat().st_size))
+    return result
+
+def catalog_bytes(records, sets):
+    source = '// Generated from library/index.json by build_gallery.py.\n'
+    for key, data in [('BEAD_CATALOG', records), ('BEAD_SETS', sets)]:
+        source += f'window.{key} = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
     return source.encode('utf-8')
 
 def approved(records):
@@ -170,13 +210,15 @@ def refresh(root):
         script = b'document.currentScript.beadPNG="' + base64.b64encode(png) + b'";\n'
         replace_if_different(root / r['offline'], script)
     # Publish the catalogue after every shard it refers to is available.
-    replace_if_different(root / 'gallery/catalog.js', catalog_bytes(records))
+    replace_if_different(root / 'gallery/catalog.js', catalog_bytes(records, public_sets(root, records)))
     return records
 
 def package(root, archive, records):
     archive.parent.mkdir(parents=True, exist_ok=True)
     catalog = 'gallery/catalog.js'
-    names = [*INTERFACE, catalog, *(r['chart'] for r in records), *dict.fromkeys(r['offline'] for r in records)]
+    sets = public_sets(root, records)
+    names = [*INTERFACE, catalog, *(r['chart'] for r in records), *dict.fromkeys(r['offline'] for r in records),
+             *(item[key] for item in sets for key in ('zip', 'materials'))]
     if len(set(names)) != len(names):
         raise ValueError('发现重复的图纸路径。')
     with NamedTemporaryFile(dir=archive.parent, delete=False, suffix='.tmp') as tmp:
@@ -185,7 +227,7 @@ def package(root, archive, records):
         expected = {}
         with ZipFile(pending, 'w', ZIP_DEFLATED) as z:
             for name in names:
-                data = catalog_bytes(records) if name == catalog else (root / name).read_bytes()
+                data = catalog_bytes(records, sets) if name == catalog else (root / name).read_bytes()
                 expected[name] = hashlib.sha256(data).digest()
                 info = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
                 info.compress_type = ZIP_DEFLATED

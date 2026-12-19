@@ -1,8 +1,15 @@
 # 拼豆图纸工坊 · Bead Pattern Studio
 
-**[在线打开拼豆作品库](https://kashimiya.github.io/bead-pattern-studio/)** · 支持手机和电脑。点击「下载图纸」保存高清 PNG。手机浏览器若不支持直接下载，可在详情页打开原图，长按保存。
+[![拼豆作品库 · 捧花小猫、Marine 和兰斯的樱花湖畔小剧场](gallery/cover.png)](https://kashimiya.github.io/bead-pattern-studio/)
 
-[下载完整作品库](https://github.com/Kashimiya/bead-pattern-studio/archive/refs/heads/main.zip) 后解压，双击根目录的 `index.html`。离线即可按角色、系列和格数搜索，查看 MARD 色号用量并下载高清 PNG。
+**[打开作品库](https://kashimiya.github.io/bead-pattern-studio/)** · [系列套装](https://kashimiya.github.io/bead-pattern-studio/#scope=sets) · [我的收藏](https://kashimiya.github.io/bead-pattern-studio/#scope=favorites) · [下载完整作品库](https://github.com/Kashimiya/bead-pattern-studio/archive/refs/heads/main.zip)
+
+- **找图纸**　按角色、系列、格数或色号搜索。可以试试 `Marine 32`、`兰斯 第一期` 或 `H1`。按 `/` 聚焦搜索，进入详情后用左右方向键翻页。点骰子会从当前结果中抽一张。
+- **备豆**　点爱心收藏作品，在「我的收藏」里筛选后点「合并用豆」。每款按一份统计，可复制清单或下载 CSV。套装另外提供整包 ZIP 和合拼用量图。
+- **跟着拼**　在详情里切换像素图和拼豆效果，点「开始拼豆」查看格纸。双指或滚轮缩放，拖动平移，点格子查行列和色号。点色号高亮位置，每完成一色就勾选一次，回到作品库可用「拼豆进度」找回图纸。
+- **换风景**　右上角有樱花晴空、苏打海湾、星糖列车和枫糖小镇四种主题，可选浅色、深色或跟随系统。点小剧场里的角色看图纸，也可以切换剧目、重播或暂停动效。
+
+手机和电脑均可下载高清 PNG。若手机浏览器不支持直接下载，在详情里打开原图，长按保存。下载完整作品库后先解压，双击根目录的 `index.html` 即可离线使用。收藏、主题和拼豆进度只保存在当前浏览器，本地文件与在线站点各自独立。
 
 ## 图纸目录
 
@@ -159,5 +166,6 @@ python -m pip install -r requirements.txt
 - `library/finished/<id>/` 每款保留 `pattern.json` 色号矩阵、`pattern.png` 高清图纸和 `preview.png` 预览。
 - `library/index.json` 只收定稿和工坊示例。确认新作后用 `record --feedback accepted` 归档。替换旧版时将旧文件移到 `work/` 并移除对应索引条目。
 - `gallery/` 包含前端资源和离线下载数据。手工更新索引后运行 `python skills/bead-patterns/scripts/build_gallery.py`，只提交当前目录引用的离线数据。
+- 新套装在 `build_gallery.py` 的 `SETS` 中登记公开目录名和标题。套装内的图纸必须与当前定稿逐字节相符。运行 `python -m unittest discover -s tests` 可核对格位、色号、用量、下载文件和两种离线包。
 
 代码许可见 [MIT](LICENSE)。色板、角色和改编作品的权利说明见[第三方资料](THIRD_PARTY_NOTICES.md)。

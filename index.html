@@ -1,57 +1,254 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="sakura" data-mode="auto">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#163e37">
-  <meta name="description" content="按角色、系列和格数查找拼豆图纸，查看 MARD 色号与备豆清单，免费下载高清 PNG。">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfbff">
+  <meta name="description" content="拼豆工坊的像素图纸收藏馆。按角色、系列和格数找图，在线逐色拼豆，下载 MARD 高清图纸和整套备豆清单。">
+  <meta property="og:title" content="拼豆作品库 · 拼豆工坊">
+  <meta property="og:description" content="找一张喜欢的像素图纸，和小伙伴一起拼豆。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://kashimiya.github.io/bead-pattern-studio/">
+  <meta property="og:image" content="https://kashimiya.github.io/bead-pattern-studio/gallery/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="樱花湖畔的拼豆小剧场，捧花小猫、Marine 和举剑的兰斯">
+  <meta name="twitter:card" content="summary_large_image">
   <title>拼豆作品库 · 拼豆工坊</title>
   <link rel="icon" href="gallery/workshop.ico" type="image/x-icon">
-  <link rel="stylesheet" href="gallery/style.css">
-  <script defer src="gallery/catalog.js"></script>
-  <script defer src="gallery/app.js"></script>
+  <link rel="icon" href="gallery/brand.svg" type="image/svg+xml">
+  <script>
+    // Apply the stored palette before the first paint, including offline.
+    (() => {
+      const d = document.documentElement.dataset;
+      try {
+        const {theme, mode, motion, view} = JSON.parse(localStorage.getItem("beads:appearance") || "{}");
+        if (["sakura","soda","orbit","maple"].includes(theme)) d.theme = theme;
+        if (["light","dark"].includes(mode)) d.mode = mode;
+        if (typeof motion === "boolean") d.motion = motion ? "on" : "off";
+        if (view === "list") d.view = view;
+      } catch {}
+      const matches = query => window.matchMedia(query).matches;
+      d.tone = d.mode === "auto" ? (matches("(prefers-color-scheme: dark)") ? "dark" : "light") : d.mode;
+      if (!d.motion) d.motion = matches("(prefers-reduced-motion: reduce)") ? "off" : "on";
+    })();
+  </script>
+  <link rel="stylesheet" href="gallery/style.css?v=20261220">
+  <script defer src="gallery/catalog.js?v=20261220"></script>
+  <script defer src="gallery/scenery.js?v=20261220"></script>
+  <script defer src="gallery/theater.js?v=20261220"></script>
+  <script defer src="gallery/board.js?v=20261220"></script>
+  <script defer src="gallery/app.js?v=20261220"></script>
 </head>
 <body>
   <a class="skip" href="#works">跳到图纸</a>
-  <header class="mast wrap">
-    <a class="identity" href="index.html" aria-label="拼豆工坊首页"><span class="brand-mark" aria-hidden="true"></span><strong>拼豆工坊</strong></a>
-    <nav class="tabs" aria-label="图纸范围">
-      <button id="current-tab" type="button" aria-pressed="true">作品库</button>
-      <button id="history-tab" type="button" aria-pressed="false">历史版本</button>
-    </nav>
-  </header>
-  <main class="wrap">
-    <section class="banner" aria-labelledby="gallery-title">
-      <div class="intro">
-        <h1 id="gallery-title">拼豆作品库</h1>
-        <p id="collection-stats">MARD 221 色板</p>
-        <form id="search-form" role="search">
-          <span class="icon-search" aria-hidden="true"></span>
-          <label class="sr" for="query">搜索图纸</label>
-          <input id="query" type="search" placeholder="搜索角色、系列或图纸名" autocomplete="off">
-          <kbd aria-hidden="true">/</kbd>
-        </form>
+  <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 5.6a5.6 5.6 0 0 0-8 0l-.5.6-.6-.6a5.6 5.6 0 0 0-8 8L12 21l8.5-7.5a5.6 5.6 0 0 0 0-7.9Z"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v3.7"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 11 6-6 6 6M12 5v15"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+      <symbol id="i-size" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></symbol>
+      <symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 6h11M4 12h8M4 18h5M18 10v10m-4-4 4 4 4-4"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 1-4 4a4.2 4.2 0 0 0 6 6l3-3m-4-10 3-3a4.2 4.2 0 1 1 6 6l-4 4M8 16l8-8"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2m0 16.4v2M1.8 12h2m16.4 0h2M4.8 4.8l1.4 1.4m11.6 11.6 1.4 1.4m0-14.4-1.4 1.4M6.2 17.8l-1.4 1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/><path d="M17.5 3v5M15 5.5h5"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.6a1 1 0 0 1 1.5-.9l12.1 7.4a1 1 0 0 1 0 1.8L7.5 20.3a1 1 0 0 1-1.5-.9Z" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 10 7L5 19Z" fill="currentColor"/><path d="M19 5v14" stroke-width="2.6"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 1.2 5M3 5v6h6"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m10 4 2.2 7L19 13l-6.8 2L10 22l-2.2-7L1 13l6.8-2ZM19 2v6m-3-3h6"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.75 2.7 1.24 3.36.95.1-.74.4-1.24.73-1.52-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a10.88 10.88 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04a4.43 4.43 0 0 1 1.19 3.08c0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.12c0 .3.2.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    </defs>
+  </svg>
+  <header class="mast">
+    <div class="wrap topbar">
+      <a class="identity" href="index.html" aria-label="拼豆工坊首页"><img width="42" height="40" src="gallery/brand.svg" alt="">拼豆工坊</a>
+      <nav class="tabs" aria-label="浏览范围">
+        <button type="button" id="current-tab" data-scope="current" aria-pressed="true"><i data-icon="grid"></i>作品库</button>
+        <button type="button" id="sets-tab" data-scope="sets" aria-pressed="false"><i data-icon="box"></i>系列套装</button>
+        <button type="button" id="favorites-tab" data-scope="favorites" aria-pressed="false"><i data-icon="heart"></i>我的收藏<span id="like-count" hidden></span></button>
+        <button type="button" id="history-tab" data-scope="history" aria-pressed="false" hidden>历史版本</button>
+      </nav>
+      <div class="tools">
+        <button type="button" id="quick-search" class="icon-only" aria-label="搜索图纸" title="搜索图纸 (/)"><i data-icon="search"></i></button>
+        <a class="github" href="https://github.com/Kashimiya/bead-pattern-studio" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库（新窗口打开）" title="打开 GitHub 仓库"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><i data-icon="out"></i></a>
+        <span class="divider"></span>
+        <div class="appearance">
+          <button type="button" id="theme-toggle" aria-controls="theme-panel" aria-expanded="false" aria-label="切换主题" title="切换主题">
+            <svg class="theme-symbol" aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
+              <g class="sakura">
+                <path fill="#cc507c" d="M7 0h2v1h2V0h2v1h1v4h5v1h1v4h-2v2h-2v2h1v3h-2v2h-4v-2H9v2H5v-2H3v-3h1v-2H2v-2H0V6h1V5h5V1h1Z"/>
+                <path fill="#ff91b3" d="M7 2h2v1h2V2h2v5h5v2h-2v2h-3v2h2v3h-2v1h-2v-3H9v3H7v-1H5v-3h2v-2H4V9H2V7h5Z"/>
+                <path fill="#ffd4dd" d="M8 3h1v3H8zM2 7h4v1H2zM15 7h3v1h-3zM5 13h2v2H5zM12 13h2v2h-2z"/>
+                <path fill="#ffdf69" d="M9 7h2v1h2v3h-2v1H9v-1H7V8h2z"/>
+              </g>
+              <g class="soda">
+                <path fill="#397092" d="M4 0h9v4h-1v2h1v2h2v11h-2v1H4v-1H2V8h2V6h1V4H4z"/>
+                <path fill="#bdf4ff" d="M7 4h3v3h2v2h1v9H4V9h1V7h2z"/>
+                <path fill="#1bb9ca" d="M4 11h4v-1h5v8H4zM16 6h2v2h-2zM17 1h3v3h-3z"/>
+                <path fill="#fff" d="M5 10h2v6H5zM10 12h2v2h-2zM8 8h2v2H8z"/>
+                <path fill="#ffc05d" d="M5 1h7v2H5z"/>
+              </g>
+              <g class="orbit">
+                <path fill="#7846b1" d="M7 3h6v1h2v2h2v7h-2v2h-2v2H7v-1H5v-2H3V7h1V5h3z"/>
+                <path fill="#cd92ff" d="M7 5h6v1h2v6h-2v2H7v-1H5V7h2z"/>
+                <path fill="#ffb24c" d="M0 13h2v1h4v-1h3v-1h3v-2h3V8h3V6h2v3h-2v1h-2v2h-3v1h-2v1H8v1H5v1H0z"/>
+                <path fill="#fff4ba" d="M7 6h4v1H7zM6 7h2v2H6z"/>
+                <path fill="#f7ae54" d="M1 1h2v2h2v1H3v2H1V4H0V3h1zM17 15h2v2h-2z"/>
+              </g>
+              <g class="maple">
+                <path fill="#ae4942" d="M9 0h2v3h2v3h2V4h3v5h2v2h-2v2h-2v1h1v2h-6v4H9v-4H3v-2h1v-1H2v-2H0V9h2V4h3v2h2V3h2z"/>
+                <path fill="#ff8347" d="M9 3h2v3h1v3h2V8h2V6h1v4h1v1h-3v2h-1v2H6v-2H5v-2H2v-1h1V6h1v2h2v1h2V6h1z"/>
+                <path fill="#ffdc70" d="M9 5h2v7h2v-2h2v2h-2v2H7v-2H5v-2h2v2h2z"/>
+              </g>
+            </svg><span id="theme-name">樱花晴空</span><i data-icon="down"></i>
+          </button>
+          <div id="theme-panel" class="panel" hidden>
+            <div class="line-head"><strong>工坊主题</strong><button type="button" class="icon-only" id="theme-close" aria-label="关闭主题设置"><i data-icon="close"></i></button></div>
+            <div id="theme-options" class="theme-options" role="group" aria-label="选择主题"></div>
+            <div class="mode-switch switch" role="group" aria-label="外观模式">
+              <button type="button" data-mode="auto"><i data-icon="monitor"></i>跟随系统</button>
+              <button type="button" data-mode="light"><i data-icon="sun"></i>浅色</button>
+              <button type="button" data-mode="dark"><i data-icon="moon"></i>深色</button>
+            </div>
+            <div class="line-head motion-setting"><label for="motion-setting">场景动效</label><button type="button" id="motion-setting" role="switch" aria-checked="true"></button></div>
+          </div>
+        </div>
+        <button type="button" id="mode-toggle" class="icon-only" aria-label="切换深浅模式"><i data-icon="moon"></i></button>
       </div>
-      <div class="feature" id="featured" role="group" aria-label="DJMAX《thinking!》三人图纸"></div>
-    </section>
-    <section id="works" class="works" aria-labelledby="result-title" tabindex="-1">
-      <div class="shelf-head">
-        <div class="shelf-title"><h2 id="result-title">全部作品</h2><span id="result-count" aria-live="polite"></span></div>
-        <div class="filters">
-          <label class="filter"><span class="sr">系列</span><select id="series"><option value="">全部系列</option></select></label>
-          <label class="filter"><span class="sr">格数</span><select id="size"><option value="">全部格数</option></select></label>
-          <label class="filter"><span class="sr">排序</span><select id="sort"><option value="recent">最近更新</option><option value="beads">用豆从少到多</option><option value="colors">用色从少到多</option><option value="name">按名称</option></select></label>
-          <button type="button" id="reset" class="reset" hidden>清除筛选</button>
+    </div>
+  </header>
+  <main>
+    <section class="banner" id="banner" aria-labelledby="gallery-title">
+      <canvas id="landscape" class="scenery pixel" aria-hidden="true"></canvas>
+      <canvas id="ambient" class="scenery pixel" aria-hidden="true"></canvas>
+      <div class="wrap hero">
+        <div class="intro">
+          <h1 id="gallery-title"><span class="sr">拼豆作品库</span>
+            <svg class="game-title" viewBox="-4 -4 110 28" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="title-pink" x1="0" y1="0" x2="0" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="var(--title-hi)"/><stop offset=".48" stop-color="var(--title-hi)"/>
+                  <stop offset=".48" stop-color="var(--title-lo)"/><stop offset="1" stop-color="var(--title-lo)"/>
+                </linearGradient>
+                <linearGradient id="title-milk" x1="0" y1="0" x2="0" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fff"/><stop offset=".65" stop-color="#fff"/><stop offset=".65" stop-color="#f3efff"/>
+                </linearGradient>
+                <g id="wordmark" fill-rule="evenodd">
+                  <path d="M2 0h2.5v3H6v2.5H4.5v2.8H6V11H4.5v6h-1v1H0v-2.5h2v-4H0V9h2V5.5H0V3h2ZM7.5 0H10v1.4h1V3h3V1.4h1V0h2.5v2h-1v1H18v2.5h-1.5V9H18v2.5h-1.5V18H14v-6.5h-3v3h-1v2h-1v1.5H6v-2h1v-2h1.5v-2.5H7V9h1.5V5.5H7V3h1.5V2h-1ZM11 5.5V9h3V5.5Z"/>
+                  <path transform="translate(21)" d="M0 0h18v2.5H0ZM1.5 4h15v7h-15ZM4 6.5v2h10v-2ZM3 12h3v1.5h1v2h4v-2h1V12h3v2h-1v1.5h4V18H0v-2.5h4V14H3Z"/>
+                  <path transform="translate(42)" d="M4 0h3v2H6v2H5v14H2V9H0V6h1V5h1V3h1V2h1ZM9 0h3v2h6v2.6h-5v2.5h4.5v2.6H13v2.5h5v2.6h-5V18h-3V5.5H9v2H8V9H5.8V6H7V4h1V2h1Z"/>
+                  <path transform="translate(63)" d="M3 0h12v7.5H3ZM6 2.5V5h6V2.5ZM0 9h8.3v9H0ZM2.5 11.5v4h3.3v-4ZM9.7 9H18v9H9.7ZM12.2 11.5v4h3.3v-4Z"/>
+                  <path transform="translate(84)" d="M8 0h3v1.5h7V4H4v9H3v3H2v2H0v-4h1V1.5h7ZM8 4.8h3v1.4h6.5v2.2H10v1H9v1h2V9h2.6v1.4H17v2.2h-3.4V14H18v2.2h-4.4V18H11v-1.8H4V14h7v-1.4H5v-2.2h1V9h1V8.4H5V6.2h3Z"/>
+                </g>
+                <clipPath id="title-a"><rect width="40" height="18"/></clipPath>
+              </defs>
+              <g stroke-linejoin="round">
+                <use href="#wordmark" stroke="#473665" stroke-width="5" opacity=".20" y="2.1"/>
+                <use href="#wordmark" stroke="#fff" stroke-width="4.2" y="1.2"/>
+                <use href="#wordmark" stroke="#fff" stroke-width="4.2"/>
+                <use href="#wordmark" stroke="#473665" stroke-width="2.5" y="1.2"/>
+                <use href="#wordmark" stroke="#473665" stroke-width="2" fill="url(#title-milk)" paint-order="stroke fill"/>
+                <use href="#wordmark" fill="url(#title-pink)" clip-path="url(#title-a)"/>
+              </g>
+            </svg>
+          </h1>
+          <p id="collection-stats">MARD 221 色板</p>
+          <div class="search-row">
+            <form id="search-form" role="search">
+              <button type="submit" class="submit-search" aria-label="查看搜索结果"><i data-icon="search"></i></button>
+              <label class="sr" for="query">搜索图纸</label>
+              <input id="query" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-options" placeholder="搜索角色、系列或色号…" autocomplete="off" enterkeyhint="search">
+              <kbd aria-hidden="true">/</kbd>
+              <button type="button" class="icon-only" id="clear-query" aria-label="清空搜索" hidden><i data-icon="close"></i></button>
+            </form>
+            <button type="button" id="random" title="从当前结果里随机抽一张图纸" aria-label="随机一张图纸">
+              <svg class="dice" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="4" fill="white" stroke="currentColor" stroke-width="1.6"/><path fill="currentColor" d="M4.5 4.5h3v3h-3zM12.5 4.5h3v3h-3zM8.5 8.5h3v3h-3zM4.5 12.5h3v3h-3zM12.5 12.5h3v3h-3z"/></svg>
+              <span>随机一张</span>
+            </button>
+          </div>
+        </div>
+        <div class="cast" id="featured" role="group" aria-label="拼豆小剧场">
+          <canvas class="pixel" id="actors" aria-hidden="true"></canvas>
+          <div id="hotspots"></div>
+          <div id="speech" class="speech" hidden></div>
+          <div class="stage-controls">
+            <button type="button" id="replay" title="重播小剧场" aria-label="重播小剧场"><i data-icon="repeat"></i><span>小剧场</span></button>
+            <button type="button" id="next-show" title="下一幕" aria-label="下一幕"><i data-icon="next"></i></button>
+            <button type="button" id="pause" aria-label="暂停动效" title="暂停动效"><i data-icon="pause"></i></button>
+          </div>
         </div>
       </div>
-      <div id="grid" class="cards"></div>
-      <div id="empty" class="empty" hidden><h3>没有找到匹配的图纸</h3><button type="button" id="empty-reset">清除筛选</button> <button type="button" id="empty-scope" hidden></button></div>
-      <noscript>请启用浏览器的 JavaScript，即可搜索和浏览作品库。</noscript>
     </section>
+    <section id="works" class="works wrap" aria-labelledby="result-title" tabindex="-1">
+      <div class="categories" id="categories">
+        <div id="chips" role="group" aria-label="常用系列"></div>
+        <div class="series-menu">
+          <button type="button" id="series-toggle" aria-label="更多系列" aria-expanded="false" aria-controls="series-panel">
+            <i data-icon="filter"></i><span>更多系列</span><i data-icon="down"></i>
+          </button>
+          <div id="series-panel" class="panel" hidden>
+            <div class="line-head"><strong>选择系列</strong><button type="button" id="series-close" class="icon-only" aria-label="关闭系列菜单"><i data-icon="close"></i></button></div>
+            <div id="series" role="group" aria-label="所有系列"></div>
+          </div>
+        </div>
+      </div>
+      <div class="shelf-head">
+        <div class="shelf-title">
+          <span class="section-star" aria-hidden="true"></span>
+          <h2 id="result-title">全部作品</h2>
+          <span id="result-count" aria-live="polite" aria-atomic="true"></span>
+        </div>
+        <div class="filters">
+          <button type="button" id="combine" class="soft" hidden><i data-icon="box"></i>合并用豆</button>
+          <label class="filter"><i data-icon="size"></i><span class="sr">格数</span><select id="size"><option value="">全部格数</option></select><i data-icon="down"></i></label>
+          <label class="filter"><i data-icon="sort"></i><span class="sr">排序</span><select id="sort"><option value="recent">最近更新</option><option value="beads">用豆最少</option><option value="colors">用色最少</option><option value="name">名称排序</option></select><i data-icon="down"></i></label>
+          <span class="divider"></span>
+          <div id="view-switch" class="switch" role="group" aria-label="显示方式">
+            <button type="button" class="icon-only" data-layout="grid" aria-label="网格视图" title="网格视图" aria-pressed="true"><i data-icon="grid"></i></button>
+            <button type="button" class="icon-only" data-layout="list" aria-label="列表视图" title="列表视图" aria-pressed="false"><i data-icon="list"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="active-filters" hidden><span id="filter-description"></span><button type="button" id="reset"><i data-icon="close"></i>清除筛选</button></div>
+      <div id="grid" class="cards"></div>
+      <div id="empty" class="empty" hidden>
+        <img src="gallery/brand.svg" width="66" height="62" alt="">
+        <h3 id="empty-title">没有找到匹配的图纸</h3>
+        <p id="empty-tip"></p>
+        <button type="button" class="soft" id="empty-reset">清除筛选</button>
+        <button type="button" class="soft" id="empty-scope" hidden></button>
+      </div>
+      <noscript>请启用 JavaScript 来浏览和搜索图纸。也可以<a href="https://github.com/Kashimiya/bead-pattern-studio#图纸目录">从 GitHub 目录直接下载</a>。</noscript>
+    </section>
+    <div id="suggestions" class="panel" hidden>
+      <!-- [html-validate-disable-next prefer-native-element -- Each search option contains an image, title and grid size.] -->
+      <ul id="search-options" role="listbox" aria-label="匹配的图纸"></ul>
+      <button type="button" id="show-results" tabindex="-1"></button>
+    </div>
   </main>
+
   <footer class="wrap credits">
+    <div class="credit-line"><span>拼豆工坊</span><a href="https://github.com/Kashimiya/bead-pattern-studio" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>GitHub 仓库</a></div>
     <details><summary>图纸来源与许可</summary>
-      <p>捧花小猫为工坊原创。人物、MV、商品插画和插件形象的权利归各自权利人。角色图纸为拼豆改编，作品入库不代表取得再分发或商用授权。</p>
+      <p>捧花小猫为工坊原创。人物、MV、商品插画和插件形象的权利归各自权利人。角色图纸为拼豆改编，作品入库不代表取得再分发或商用授权。<a href="https://github.com/Kashimiya/bead-pattern-studio/blob/main/THIRD_PARTY_NOTICES.md">查看第三方资料与来源</a></p>
       <p>《想成为怪兽》由 Sakuzyo 创作、初音未来演唱，《邪剑》由 DJ Myosuke 创作，两部 MV 均由 からめる 制作。
         <a href="https://www.youtube.com/watch?v=TbakFPc4ZTw">观看《想成为怪兽》</a> ·
         <a href="https://www.youtube.com/watch?v=eM9A8ixRDlQ">观看《邪剑》</a> ·
@@ -60,23 +257,91 @@
         <a href="skills/bead-patterns/assets/palettes/LICENSE-HansBug.txt">色板许可</a> · <a href="LICENSE">原创代码许可</a></p>
     </details>
   </footer>
+  <button type="button" class="icon-only" id="back-top" aria-label="回到页首" title="回到页首" hidden><i data-icon="up"></i></button>
   <dialog id="detail" aria-labelledby="detail-title">
     <div class="dialog-frame">
-      <button type="button" class="close" id="close" aria-label="关闭详情"><span aria-hidden="true">×</span></button>
+      <button type="button" class="close icon-only" id="close" aria-label="关闭详情" autofocus><i data-icon="close"></i></button>
       <div class="detail-body">
-        <div class="detail-art" id="detail-art"></div>
+        <div id="detail-preview">
+          <div class="detail-art" id="detail-art"></div>
+          <div class="preview-modes switch" role="group" aria-label="预览模式">
+            <button type="button" data-preview="pixel" aria-pressed="true">像素图</button>
+            <button type="button" data-preview="bead" aria-pressed="false">拼豆效果</button>
+          </div>
+          <div class="pager">
+            <button type="button" id="prev-art" aria-label="上一张图纸" title="上一张 (←)" class="icon-only"><i data-icon="left"></i></button>
+            <span id="page-number"></span>
+            <button type="button" id="next-art" aria-label="下一张图纸" title="下一张 (→)" class="icon-only"><i data-icon="right"></i></button>
+          </div>
+        </div>
         <div class="detail-info">
-          <div class="eyebrow" id="detail-series"></div>
-          <h2 id="detail-title"></h2>
+          <div id="detail-series" class="eyebrow"></div>
+          <h2 id="detail-title">图纸详情</h2>
           <p class="detail-state" id="detail-state"></p>
           <dl class="numbers" id="detail-numbers"></dl>
-          <div class="actions"><a id="download" class="download primary">下载高清 PNG</a><a id="original" class="chart-link" target="_blank" rel="noopener">打开图纸原图</a><a id="prior-download" class="chart-link" hidden></a></div>
-          <p class="save-tip">也可以打开原图，长按图片保存。</p>
-          <h3>用豆清单</h3><ul class="materials" id="materials"></ul>
-          <p id="download-error" role="status" hidden>离线下载文件未能读取。可以先打开图纸原图并另存，或将作品库完整解压后再试。</p>
+          <div class="actions">
+            <button type="button" class="primary" id="start-board"><i data-icon="size"></i>开始拼豆</button>
+            <a id="download" class="download soft"><i data-icon="download"></i>下载图纸</a>
+          </div>
+          <div class="links">
+            <a id="original" href="index.html" target="_blank" rel="noopener"><i data-icon="out"></i>打开原图</a>
+            <button type="button" id="like-art"><i data-icon="heart"></i><span>收藏</span></button>
+            <button type="button" id="share-art"><i data-icon="link"></i>复制链接</button>
+          </div>
+          <a id="prior-download" hidden></a>
+          <p class="save-tip">手机也可以打开原图，长按图片保存。</p>
+          <p id="download-error" role="status" hidden>无法读取离线图纸。请打开原图另存，或将作品库完整解压后再试。</p>
+          <div class="line-head"><h3>用豆清单 <small>MARD 221</small></h3><button type="button" id="copy-art" class="plain"><i data-icon="copy"></i>复制清单</button></div>
+          <ul class="materials" id="materials"></ul>
         </div>
       </div>
     </div>
   </dialog>
+
+  <dialog id="shopping" aria-labelledby="shopping-title">
+    <div class="dialog-frame">
+      <button type="button" class="close icon-only" id="shopping-close" aria-label="关闭合并清单" autofocus><i data-icon="close"></i></button>
+      <h2 id="shopping-title">合并用豆清单</h2>
+      <p id="shopping-summary"></p>
+      <details><summary id="shopping-about"></summary><ul id="shopping-names"></ul></details>
+      <ul class="materials" id="shopping-colors"></ul>
+      <div class="actions">
+        <button type="button" id="shopping-copy" class="primary"><i data-icon="copy"></i>复制清单</button>
+        <button type="button" id="shopping-save" class="soft"><i data-icon="download"></i>保存 CSV</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="board" aria-labelledby="board-title">
+    <div class="board-layout">
+      <div class="board-top line-head">
+        <button type="button" id="board-back" class="plain" autofocus><i data-icon="left"></i>返回</button>
+        <h2 id="board-title">开始拼豆</h2>
+        <a id="board-download" class="plain"><i data-icon="download"></i><span>下载图纸</span></a>
+      </div>
+      <div class="board-space" id="board-space">
+        <canvas id="chart" tabindex="0" aria-label="拼豆格纸，可以拖动或用方向键平移，加减键缩放。点选格子查看行列和色号。"></canvas>
+        <div id="cell-tip" role="status" hidden></div>
+        <div class="board-tools">
+          <button type="button" id="zoom-out" class="icon-only" aria-label="缩小图纸"><i data-icon="minus"></i></button>
+          <button type="button" id="zoom-level" title="放大到易读字号">100%</button>
+          <button type="button" id="zoom-in" class="icon-only" aria-label="放大图纸"><i data-icon="plus"></i></button>
+          <span class="divider"></span>
+          <button type="button" id="zoom-fit" class="icon-only" aria-label="显示完整图纸" title="显示完整图纸"><i data-icon="fit"></i></button>
+        </div>
+      </div>
+      <aside class="board-side">
+        <div class="line-head"><h3>拼豆进度</h3><span id="progress-label"></span></div>
+        <progress id="progress" aria-label="已完成粒数"></progress>
+        <div class="line-head board-hint">
+          <span id="progress-tip">点色号高亮，拼完一色就勾选</span>
+          <button type="button" id="show-all" class="plain" aria-pressed="true">全部颜色</button>
+        </div>
+        <ul id="board-colors" class="materials"></ul>
+        <p id="board-note">进度自动保存在当前浏览器</p>
+      </aside>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
 </body>
 </html>

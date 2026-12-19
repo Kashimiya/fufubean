@@ -12,78 +12,271 @@
     $("grid").textContent = "未找到作品目录。请把作品库完整解压后再打开首页。";
     return;
   }
-  const themes = new Map([
-    ["小动物", ["#faeddb", "#c5a77c64"]], ["想成为怪兽", ["#dfefe7", "#87ac9a65"]],
-    ["Kobaryo 换装", ["#ece8f7", "#b4a1cf65"]], ["双人钥匙扣", ["#e6edf6", "#9aaac16b"]],
-    ["邪剑", ["#f5e6e2", "#c9a29a66"]], ["音乐人头像", ["#f7e7ef", "#c39daf63"]],
-    ["音乐插件", ["#f5ecd4", "#bcad7a69"]]
+  const all = selector => [...document.querySelectorAll(selector)];
+  const root = document.documentElement.dataset;
+  const fmt = value => value.toLocaleString("zh-CN");
+  const button = (cls, label, title) => {
+    const b = el("button", cls, label);
+    b.type = "button";
+    if (title) { b.title = title; b.setAttribute("aria-label", title); }
+    return b;
+  };
+  function icon(name) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const use = document.createElementNS(svg.namespaceURI, "use");
+    svg.setAttribute("class", "icon");
+    svg.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", "#i-" + name);
+    svg.append(use);
+    return svg;
+  }
+  all("[data-icon]").forEach(node => node.replaceWith(icon(node.dataset.icon)));
+
+  const read = (key, fallback) => {
+    try { return JSON.parse(localStorage.getItem("beads:" + key)) ?? fallback; }
+    catch { return fallback; }
+  };
+  function write(key, value) {
+    try { localStorage.setItem("beads:" + key, JSON.stringify(value)); return true; }
+    catch { return false; }
+  }
+  let notice;
+  function toast(text) {
+    const node = $("toast");
+    clearTimeout(notice);
+    (document.querySelector("dialog[open]:last-of-type") || document.querySelector("dialog[open]") || document.body).append(node);
+    node.textContent = text;
+    node.hidden = false;
+    notice = setTimeout(() => { node.hidden = true; }, 2300);
+  }
+  async function copy(text, message) {
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const input = el("textarea", "sr");
+      const focus = document.activeElement;
+      input.value = text;
+      (focus.closest("dialog") || document.body).append(input);
+      input.select();
+      let success;
+      try { success = document.execCommand("copy"); } catch { success = false; }
+      input.remove();
+      focus.focus({preventScroll:true});
+      if (!success) { window.prompt("请手动复制", text); return; }
+    }
+    toast(message);
+  }
+
+  // Appearance and motion are independent. Respect the system until the user
+  // explicitly chooses a setting, and apply changes without reloading the grid.
+  const skies = new Map([
+    ["sakura", "樱花晴空"], ["soda", "苏打海湾"],
+    ["orbit", "星糖列车"], ["maple", "枫糖小镇"]
   ]);
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  const systemStill = matchMedia("(prefers-reduced-motion: reduce)");
+  let motionPreference = read("appearance", {})?.motion;
+  let theatre;
+  const saveLook = () => write("appearance", {
+    theme:root.theme, mode:root.mode, view:root.view, motion:motionPreference
+  });
+  function popup(id, onShow) {
+    const trigger = $(id+"-toggle"), panel = $(id+"-panel");
+    const hide = (focus = false) => {
+      panel.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      if (focus) trigger.focus({preventScroll:true});
+    };
+    trigger.addEventListener("click", () => {
+      if (!panel.hidden) return hide();
+      panel.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      onShow?.();
+    });
+    $(id+"-close").addEventListener("click", () => hide(true));
+    document.addEventListener("click", e => {
+      if (!panel.hidden && !trigger.contains(e.target) && !panel.contains(e.target)) hide();
+    });
+    document.addEventListener("focusin", e => {
+      if (!panel.hidden && !trigger.contains(e.target) && !panel.contains(e.target)) hide();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); hide(true); }
+    });
+    return hide;
+  }
+  const hideTheme = popup("theme", drawSkies);
+  const hideSeries = popup("series");
+  function drawSkies() {
+    for (const node of $("theme-options").children) {
+      if (node.dataset.tone === root.tone) continue;
+      const [sky, sparkles] = node.querySelectorAll("canvas");
+      window.paintLandscape(sky, sparkles, node.dataset.theme, root.tone === "dark")(0);
+      node.dataset.tone = root.tone;
+    }
+  }
+  for (const [id,name] of skies) {
+    const opt = button("theme-option");
+    opt.dataset.theme = id;
+    const art = el("span", "mini-scene");
+    art.append(el("canvas","pixel"), el("canvas","pixel"));
+    opt.append(art,el("span","",name),icon("check"));
+    opt.addEventListener("click", () => {
+      root.theme = id;
+      updateLook(); saveLook(); hideTheme(true);
+      theatre?.celebrate();
+    });
+    $("theme-options").append(opt);
+  }
+  function updateLook() {
+    root.tone = root.mode === "auto" ? (systemDark.matches ? "dark" : "light") : root.mode;
+    if (typeof motionPreference === "boolean") root.motion = motionPreference ? "on" : "off";
+    else root.motion = systemStill.matches ? "off" : "on";
+    const night = root.tone === "dark", paused = root.motion === "off";
+    $("theme-name").textContent = skies.get(root.theme);
+    $("theme-toggle").setAttribute("aria-label", "切换主题，当前为" + skies.get(root.theme));
+    for (const b of $("theme-options").children) b.setAttribute("aria-pressed", b.dataset.theme === root.theme);
+    if (!$("theme-panel").hidden) drawSkies();
+    for (const b of all(".mode-switch button")) b.setAttribute("aria-pressed", b.dataset.mode === root.mode);
+    const toggle = $("mode-toggle");
+    toggle.title = night ? "切换到浅色模式" : "切换到深色模式";
+    toggle.setAttribute("aria-label", toggle.title);
+    toggle.replaceChildren(icon(night ? "sun" : "moon"));
+    $("motion-setting").setAttribute("aria-checked", !paused);
+    $("pause").title = paused ? "开启动效" : "暂停动效";
+    $("pause").setAttribute("aria-label", $("pause").title);
+    $("pause").replaceChildren(icon(paused ? "play" : "pause"));
+    const grid = root.view !== "list";
+    for (const b of all("[data-layout]")) b.setAttribute("aria-pressed", b.dataset.layout === (grid ? "grid" : "list"));
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
+    theatre?.refresh();
+  }
+  function setMode(mode) { root.mode = mode; updateLook(); saveLook(); }
+  function toggleMotion(event) {
+    if (event.currentTarget===$("pause") && theatre?.stopPreview()) return;
+    motionPreference = root.motion === "off"; updateLook(); saveLook();
+  }
+  systemDark.addEventListener("change", updateLook);
+  systemStill.addEventListener("change", updateLook);
+  $("mode-toggle").onclick = () => setMode(root.tone === "dark" ? "light" : "dark");
+  for (const b of all(".mode-switch button")) b.onclick = () => setMode(b.dataset.mode);
+  $("motion-setting").onclick = $("pause").onclick = toggleMotion;
+  for (const b of all("[data-layout]")) b.onclick = () => {
+    root.view = b.dataset.layout;
+    for (const item of all("[data-layout]")) item.setAttribute("aria-pressed", item === b);
+    saveLook();
+  };
+
   const byId = new Map(data.map(r => [r.id, r]));
+  const current = data.filter(r => r.current);
+  const sets = (window.BEAD_SETS || []).filter(set => set.members.every(id => byId.has(id)));
   const hasHistory = data.some(r => !r.current);
-  if (!hasHistory) document.querySelector(".tabs").hidden = true;
+  $("history-tab").hidden = !hasHistory;
+  $("sets-tab").hidden = !sets.length;
   const seriesList = [...new Set(data.map(r => r.series))].sort((a,b) => a.localeCompare(b,"zh-CN"));
   const sizes = [...new Set(data.map(r => r.n))].sort((a,b) => a - b);
-  const number = new Intl.NumberFormat("zh-CN");
-  const normalize = s => String(s || "").normalize("NFKC").toLowerCase().replace(/[×＊*]/g,"x").replace(/[\s\p{P}]/gu,"");
+  sizes.forEach(n => $("size").add(new Option(n + "×" + n + " 格", String(n))));
+  const normalize = str => String(str || "").normalize("NFKC").toLowerCase()
+    .replace(/[×＊*]/g, "x").replace(/[\s\p{P}]/gu, "");
   const keywords = new Map(data.map(r => {
-    const label = [r.title,r.series,...r.tags,r.id,r.n+"x"+r.n,r.n+"格",r.qty+"粒",r.colors.length+"色","v"+r.version,"第"+r.version+"版"];
-    const hay = label.join(" ").toLowerCase();
-    if (hay.includes("kobaryo")) label.push("koba","kobayro");
-    if (hay.includes("doroc")) label.push("doro");
-    if (r.id.startsWith("miku-kaiju-") && !r.id.includes("monster")) label.push("初音未来","miku","Hatsune Miku");
-    if (r.id.startsWith("joe-fight")) label.push("JoeFight","DJ Myosuke");
-    if (r.id.startsWith("sausage-fattener")) label.push("大香肠","Dada Life","Sausage Fattener","饱和器");
-    return [r.id, normalize(label.join(" "))];
+    const labels = [r.title, r.series, ...r.tags, r.id, r.n+"x"+r.n, r.n+"格", r.qty+"粒",
+                    r.colors.length+"色", "v"+r.version, "第"+r.version+"版", "MARD 221"];
+    const hay = labels.join(" ").toLowerCase();
+    if (hay.includes("kobaryo")) labels.push("koba","kobayro");
+    if (hay.includes("doroc")) labels.push("doro");
+    if (r.id.startsWith("miku-kaiju-") && !r.id.includes("monster")) labels.push("初音未来","miku","Hatsune Miku");
+    if (r.id.startsWith("joe-fight")) labels.push("JoeFight","DJ Myosuke");
+    if (r.id.startsWith("sausage-fattener")) labels.push("大香肠","Dada Life","Sausage Fattener","饱和器");
+    if (r.id.startsWith("djmax-marine-")) labels.push("玛琳", "马琳", "玛丽娜");
+    return [r.id, labels.map(normalize).join(" ")];
   }));
-  function option(select, value, text) {
-    const item = el("option", "", text);
-    item.value = value;
-    select.append(item);
+  // Numeric searches must not match a suffix of another value (e.g. H1/H16).
+  const colorCodes = new Set(data.flatMap(r => r.colors.map(([code]) => code.toLowerCase())));
+  function contains(r, token) {
+    if (colorCodes.has(token) || /^[a-hm]\d+$/u.test(token))
+      return r.colors.some(([code])=>code.toLowerCase() === token);
+    if (/^\d+色$/u.test(token)) return parseInt(token,10) === r.colors.length;
+    if (/^\d+粒$/u.test(token)) return parseInt(token,10) === r.qty;
+    if (/^\d+格$/u.test(token) || sizes.includes(Number(token))) return parseInt(token,10) === r.n;
+    return keywords.get(r.id).includes(token);
   }
-  seriesList.forEach(s => option($("series"),s,s));
-  sizes.forEach(n => option($("size"),String(n),n+"×"+n+" 格"));
-  const getInitial = () => {
+  const recent = (a,b) => (b.date || "").localeCompare(a.date || "") ||
+    (Number(b.feedback === "accepted") - Number(a.feedback === "accepted")) || b.order-a.order;
+  const groups = [
+    ["兰斯 10","rance10-rance-"], ["DJMAX","djmax-marine-to-jealousy-32-"], ["Sewerslvt","sewerslvt-qipao-"],
+    ["Kobaryo","kobaryo-32-classic-"], ["邪剑","doroc-jaken-avatar-"], ["想成为怪兽","miku-kaiju-monster-head-"],
+    ["小动物","bouquet-cat-"]
+  ];
+  const progressSeries = "拼豆进度";
+  const completed = new Map();
+  function loadProgress(r) {
+    const codes = read("progress:"+r.id,[]);
+    const done = Array.isArray(codes) ? r.colors.reduce((n,[code,,qty])=>n+(codes.includes(code)?qty:0),0) : 0;
+    if (done) completed.set(r.id,done);
+    else completed.delete(r.id);
+  }
+  data.forEach(loadProgress);
+  const inSeries = (r, s) => !s || r.series === s || (s === progressSeries && completed.has(r.id)) ||
+    (s === "DJMAX" && r.series.startsWith("DJMAX")) ||
+    (s === "Kobaryo" && r.id.startsWith("kobaryo-"));
+  const groupNames = [progressSeries,...groups.map(pair => pair[0])];
+  const initial = () => {
     const params = new URLSearchParams(location.hash.slice(1));
-    const requested = byId.get(params.get("art"));
+    const art = byId.get(params.get("art")), scope = params.get("scope");
+    const series = params.get("series");
     return {
-      scope: hasHistory && (params.get("scope") === "history" || (!params.has("scope") && requested && !requested.current)) ? "history" : "current",
+      scope: hasHistory && (scope === "history" || (!scope && art && !art.current)) ? "history" :
+        scope === "favorites" || (scope === "sets" && sets.length) ? scope : "current",
       q: params.get("q") || "",
-      series: seriesList.includes(params.get("series")) ? params.get("series") : "",
+      series: (seriesList.includes(series) || groupNames.includes(series)) ? series : "",
       size: sizes.includes(Number(params.get("size"))) ? params.get("size") : "",
       sort: ["name","beads","colors"].includes(params.get("sort")) ? params.get("sort") : "recent",
-      art: requested ? requested.id : ""
+      art: art?.id || ""
     };
   };
-  let state = getInitial();
-  let dialogInHistory = false;
-  function save(push = false) {
+  let state = initial();
+  let visible = [];
+  const favoriteIds = () => {
+    const ids = read("favorites", []);
+    return new Set(Array.isArray(ids) ? ids.filter(id => byId.has(id)) : []);
+  };
+  let favorites = favoriteIds();
+  let focusAfterClose, neighbors = [];
+  function save(push = false, stamp = history.state) {
     const params = new URLSearchParams();
     if (state.scope !== "current") params.set("scope",state.scope);
     for (const k of ["q","series","size","art"]) if (state[k]) params.set(k,state[k]);
     if (state.sort !== "recent") params.set("sort",state.sort);
     const url = new URL(location.href);
     url.hash = params.toString();
-    if (url.href !== location.href) history[push ? "pushState" : "replaceState"](null,"",url.href);
+    if (url.href !== location.href) history[push ? "pushState" : "replaceState"](stamp,"",url.href);
   }
-  function applyTheme(n, r) {
-    const [bg,dots] = themes.get(r.series) || ["#e9eee5","#a3b49b66"];
-    n.style.setProperty("--tile",bg);
-    n.style.setProperty("--dot",dots);
-  }
-  function sprite(r, lazy = true) {
+  function sprite(r) {
     const img = el("img","pixel");
     img.width = r.width; img.height = r.height;
-    img.loading = lazy ? "lazy" : "eager";
-    img.alt = r.title+"拼豆成品";
+    img.alt = "";
     img.src = r.thumb;
     return img;
+  }
+  function styleArt(node,r) {
+    // Vary the board behind neighboring designs while keeping each piece's
+    // backdrop stable when it is sorted, filtered, or opened in the viewer.
+    const shades = ["lilac","rose","mint","sky","peach","lemon","aqua","lilac"];
+    const keyed = {kanami:"lilac",lia:"sky",feliss:"mint",athena:"peach",kenshin:"rose",
+      rance:"mint",sill:"rose",shizuka:"lemon",maria:"sky",crook:"peach"};
+    node.dataset.shade = (r.id.startsWith("rance10-") && keyed[r.id.split("-")[1]]) || shades[r.order % shades.length];
+  }
+  function swatch(col) {
+    const node = el("i","bead");
+    node.style.setProperty("--swatch", col);
+    node.setAttribute("aria-hidden","true");
+    return node;
   }
   function downloadLink(anchor,r) {
     anchor.href = r.chart;
     anchor.dataset.downloadId = r.id;
-    const filename = r.title.replace(/[<>:"/\\|?*\u0000-\u001f]/g,"").trim();
+    const filename = r.title.replace(/[<>:"/\\|?*\p{Cc}]/gu,"").trim();
     anchor.download = filename+"-"+r.n+"x"+r.n+"-v"+r.version+".png";
-    anchor.setAttribute("aria-label","下载"+r.title+" "+r.n+"×"+r.n+" 高清图纸");
+    anchor.setAttribute("aria-label","下载图纸 · "+r.title+" "+r.n+"×"+r.n+" 高清 PNG");
   }
   // An HTTP(S) download uses the PNG directly. For a double-clicked local
   // page, make a same-origin Blob from the selected chart's exact PNG bytes.
@@ -137,36 +330,491 @@
     if (r.feedback === "not-selected") return "未选用";
     return r.feedback === "accepted" ? "曾确认的版本" : "历史版本";
   }
-  function openArt(id) {
+
+  function favoriteButton(node,r) {
+    const liked = favorites.has(r.id);
+    node.dataset.like = r.id;
+    node.setAttribute("aria-pressed", liked);
+    node.title = liked ? "取消收藏" : "收藏图纸";
+    const status = liked ? "已收藏" : "收藏";
+    node.setAttribute("aria-label", status + " · " + r.title);
+    if (node.id === "like-art") node.querySelector("span").textContent = status;
+    node.onclick = event => {
+      const like = !favorites.has(r.id);
+      if (like) favorites.add(r.id); else favorites.delete(r.id);
+      if (!write("favorites", [...favorites])) toast("当前浏览器限制存储，收藏仅在本页有效");
+      if (like && root.motion === "on") burst(event.currentTarget);
+      syncFavorites();
+      if (state.scope === "favorites") render();
+    };
+  }
+  function burst(anchor) {
+    const dots = el("span","burst");
+    dots.setAttribute("aria-hidden", "true");
+    for(let i=0;i<8;i++) {
+      const fleck = el("i");
+      fleck.style.setProperty("--angle", i*45+"deg");
+      dots.append(fleck);
+    }
+    anchor.append(dots);
+    setTimeout(()=>dots.remove(), 640);
+  }
+  function syncFavorites() {
+    $("like-count").hidden = !favorites.size;
+    $("like-count").textContent = favorites.size;
+    for (const btn of all("[data-like]")) favoriteButton(btn,byId.get(btn.dataset.like));
+  }
+  window.addEventListener("storage", e => {
+    if (e.key?.startsWith("beads:progress:") || e.key===null) {
+      data.forEach(loadProgress);
+      if (!$("board").open) render();
+    }
+    if (e.key !== "beads:favorites" && e.key !== null) return;
+    favorites = favoriteIds(); syncFavorites();
+    if (state.scope === "favorites") render();
+  });
+  const exampleFor = (s,prefix) => current.find(r => prefix && r.id.startsWith(prefix)) ||
+    current.find(r => inSeries(r,s)) || data.find(r => inSeries(r,s));
+  function seriesOption(name, img, compact) {
+    const b = button("series-option");
+    b.dataset.series = name;
+    if (img) b.append(sprite(img)); else b.append(icon("grid"));
+    b.append(el("span","",name || (compact ? "全部" : "全部系列")));
+    if (!compact) b.append(el("small","",current.filter(r=>inSeries(r,name)).length));
+    b.onclick = () => {
+      if (!compact) hideSeries(true);
+      state.series = name;
+      save(); render();
+      if (compact) b.scrollIntoView({block:"nearest", inline:"nearest", behavior:behavior()});
+    };
+    return b;
+  }
+  const progressChip = seriesOption(progressSeries,null,true);
+  progressChip.firstChild.replaceWith(icon("size"));
+  $("chips").append(seriesOption("",null,true),progressChip);
+  for (const [name,prefix] of groups) {
+    const example = exampleFor(name,prefix);
+    if (example) $("chips").append(seriesOption(name, example, true));
+  }
+  $("series").append(seriesOption("",null,false));
+  for (const s of seriesList) $("series").append(seriesOption(s,exampleFor(s),false));
+
+  const shortName = r => r.title.replace(/\s*·\s*正面站姿$/u,"")
+    .replace(/^Sewerslvt\s+\d+\s*\/\s*/u,"Jvnko · ").replace(/\s+A\s*·/u," ·")
+    .replace(/^DJMAX · /u,"").replace(/\s*·\s*封面版$/u,"").replace(/\s+/g," ");
+
+  function progressLabel(node,r) {
+    node.querySelector(".built")?.remove();
+    const done=completed.get(r.id);
+    if (!done) return;
+    const percent=Math.min(99,Math.max(1,Math.round(done/r.qty*100)));
+    const label=el("span","built",done===r.qty?"已完成":percent+"%");
+    label.title="已拼 "+fmt(done)+" / "+fmt(r.qty)+" 粒";
+    label.style.setProperty("--percent",done===r.qty?"100%":percent+"%");
+    node.append(label);
+  }
+
+  function card(r) {
+    const article = el("article","card");
+    styleArt(article,r);
+    article.dataset.art = r.id;
+    const preview = el("div","art-zone");
+    const art = button("art-button",null,"查看"+r.title+"详情");
+    art.append(sprite(r));
+    if (r.current && r.feedback !== "accepted" && !r.published) {
+      art.append(el("span","status",statusLabel(r)));
+      art.setAttribute("aria-label", art.title + " · " +statusLabel(r));
+    }
+    const like = button("like icon-only");
+    like.append(icon("heart")); favoriteButton(like,r);
+    preview.append(art,like);
+    const content = el("div","card-content");
+    const series = el("div","eyebrow",r.series+(r.current ? "" : " · V"+r.version));
+    progressLabel(series,r);
+    const header = el("h3"), title = button("card-title",shortName(r));
+    title.title = r.title;
+    header.append(title);
+    const meta=el("p","meta");
+    meta.append(el("span","",r.n+"×"+r.n),el("span","",r.colors.length+" 色"),el("span","",fmt(r.qty)+" 粒"));
+    const footer=el("div","card-footer"), colors=el("div","swatches");
+    colors.setAttribute("aria-hidden","true");
+    for (const [,hex] of r.colors.slice(0,5)) colors.append(swatch(hex));
+    const link=el("a","download");
+    link.append(icon("download"), el("span","","下载图纸")); downloadLink(link,r);
+    footer.append(colors,link);
+    content.append(series,header,meta,footer);
+    article.append(preview,content);
+    art.onclick = title.onclick = () => openArt(r.id);
+    return article;
+  }
+  function setCard(set) {
+    const members = set.members.map(id=>byId.get(id));
+    const card = el("article","card bundle");
+    card.dataset.shade = ["mint","sky","rose","peach","lilac","lemon","aqua"][sets.indexOf(set)%7];
+    const group = el("div","art-zone");
+    for (const r of members) {
+      const b = button("cast-member",null,"查看" + r.title + " " + r.n + "格");
+      b.append(sprite(r)); b.onclick = () => openArt(r.id, members);
+      group.append(b);
+    }
+    const content = el("div","card-content"), footer = el("div","card-footer");
+    const dimensions = [...new Set(members.map(r=>r.n))].sort((a,b)=>a-b).join(" / ");
+    const meta = el("p","meta");
+    meta.append(el("span","",members.length+" 款"), el("span","",dimensions+" 格"), el("span","",fmt(members.reduce((a,r)=>a+r.qty,0))+" 粒"));
+    const materials = el("a","plain","备豆清单");
+    materials.prepend(icon("out")); materials.href = set.materials; materials.target = "_blank"; materials.rel = "noopener";
+    const link = el("a","download","下载套装");
+    link.prepend(icon("download")); link.href = set.zip; link.download = set.title+".zip";
+    link.title = "下载 "+set.title+" · ZIP "+(set.bytes/1048576).toFixed(1)+" MB";
+    footer.append(materials,link);
+    content.append(el("h3","",set.title),meta,footer);
+    card.append(group,content);
+    return card;
+  }
+
+  function render() {
+    const scope = state.scope, packs = scope === "sets", liked = scope === "favorites";
+    const tokens = state.q.trim().split(/\s+/).map(normalize).filter(Boolean);
+    const scores = new Map();
+    // A character can share a name with its entire series (notably 兰斯).
+    // Put exact names ahead of series and tag matches in a text search.
+    const rank = r => {
+      if (!scores.has(r)) {
+        const name = normalize(shortName(r).split("·")[0]);
+        const words = r.id.toLowerCase().split("-");
+        scores.set(r,tokens.reduce((score,t)=>score + (name===t ? 3 : words.includes(t) ? 2 : name.includes(t) ? 1 : 0),0));
+      }
+      return scores.get(r);
+    };
+    $("sort").options[0].textContent = tokens.length ? "相关优先" : "最近更新";
+    const match = r => inSeries(r, state.series) && (!state.size || String(r.n) === state.size) &&
+      tokens.every(t => contains(r,t));
+    const matches = data.filter(match);
+    const items = matches.filter(r => liked ? favorites.has(r.id) : r.current === (scope !== "history")).sort((a,b) => {
+      if (state.sort === "beads") return a.qty-b.qty || recent(a,b);
+      if (state.sort === "colors") return a.colors.length-b.colors.length || recent(a,b);
+      if (state.sort === "name") return a.title.localeCompare(b.title,"zh-CN",{numeric:true}) || b.version-a.version;
+      return (tokens.length && rank(b)-rank(a)) || recent(a,b);
+    });
+    const displayed = packs ? sets.filter(s => s.members.some(id => match(byId.get(id)))) : items;
+    visible = packs ? displayed.flatMap(s => s.members.map(id=>byId.get(id)).filter(match)) : items;
+    for (const b of all("[data-scope]")) b.setAttribute("aria-pressed", b.dataset.scope === scope);
+    for (const b of all(".series-option")) b.setAttribute("aria-pressed", b.dataset.series === state.series);
+    const otherSeries = state.series && !groupNames.includes(state.series);
+    $("series-toggle").classList.toggle("chosen", !!otherSeries);
+    $("series-toggle").querySelector("span").textContent = otherSeries ? state.series : "更多系列";
+    $("series-toggle").setAttribute("aria-label", otherSeries ? "更多系列，当前为" + state.series : "更多系列");
+    $("categories").hidden = packs;
+    progressChip.hidden = !completed.size && state.series!==progressSeries;
+    $("result-title").textContent = packs ? "系列套装" : liked ? "我的收藏" : scope === "history" ? "历史版本" :
+      state.q.trim() ? "搜索结果" : (state.series || state.size) ? "筛选结果" : "全部作品";
+    $("result-count").textContent = displayed.length + (packs ? " 套" : " 款");
+    $("grid").classList.toggle("sets", packs);
+    $("grid").replaceChildren(...displayed.map(packs ? setCard : card));
+    $("empty").hidden = !!displayed.length;
+    const switchButton = $("empty-scope");
+    const alternative = matches.filter(r=>r.current === (scope !== "current")).length;
+    switchButton.hidden = !alternative || (!hasHistory && scope === "current");
+    switchButton.textContent = scope === "current" ? "查看历史版本" : "查看作品库";
+    const noLikes = liked && !favorites.size;
+    $("empty-title").textContent = noLikes ? "还没有收藏图纸" : packs ? "没有匹配的套装" : "没有找到匹配的图纸";
+    $("empty-tip").textContent = noLikes ? "点图纸上的爱心，把想拼的作品放在这里。" : "试试换个关键词，或放宽筛选条件。";
+    $("empty-reset").textContent = noLikes ? "去作品库逛逛" : "清除筛选";
+    if (noLikes) switchButton.hidden = true;
+    $("sort").parentElement.hidden = packs;
+    $("view-switch").hidden = packs;
+    document.querySelector(".filters .divider").hidden = packs;
+    $("combine").hidden = !liked || !items.length;
+    $("random").disabled = !visible.length;
+    $("clear-query").hidden = !state.q;
+    const filters = [state.q && "“"+state.q+"”",state.series,state.size && state.size+" 格"].filter(Boolean);
+    $("active-filters").hidden = !filters.length;
+    $("filter-description").textContent = filters.join(" · ");
+    $("query").placeholder = packs ? "搜索套装里的角色…" : liked ? "在收藏里搜索…" : "搜索角色、系列或色号…";
+    suggest();
+  }
+
+  function syncControls() {
+    $("query").value = state.q; $("size").value = state.size; $("sort").value = state.sort;
+  }
+  const behavior = () => root.motion === "off" ? "instant" : "smooth";
+  function scrollHome() { window.scrollTo({top:0,behavior:behavior()}); }
+  function changeScope(scope,keep = false) {
+    if (state.scope === scope && !state.art && !state.q && !state.series && !state.size) { scrollHome(); return; }
+    state.scope = scope;
+    if (!keep) Object.assign(state, {q:"",series:"",size:""});
+    state.art = ""; save(true,null); syncControls(); render(); showArt();
+    $("chips").scrollLeft = 0;
+    if (window.scrollY>0) $("works").scrollIntoView({block:"start",behavior:behavior()});
+  }
+  function reset() {
+    if (state.scope === "favorites" && !favorites.size) { changeScope("current"); return; }
+    Object.assign(state,{q:"",series:"",size:"",sort:"recent"});
+    syncControls(); save(); render(); $("chips").scrollLeft = 0;
+  }
+  function goSearch() {
+    $("query").focus({preventScroll:true}); $("query").select(); scrollHome();
+  }
+  // On phones the keyboard often covers the grid. Keep a compact set of
+  // real matches next to the field, with the same order and filters as below.
+  const field = $("query"), suggestions = $("suggestions"), options = $("search-options");
+  let highlight = -1;
+  function hideSuggestions() {
+    highlight = -1;
+    suggestions.hidden = true;
+    field.setAttribute("aria-expanded","false");
+    field.removeAttribute("aria-activedescendant");
+  }
+  function positionSuggestions() {
+    if (suggestions.hidden) return;
+    const anchor = $("search-form").getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const bottom = viewport ? viewport.offsetTop + viewport.height : innerHeight;
+    if (anchor.top < document.querySelector(".mast").offsetHeight - 4 || bottom <= anchor.bottom+44)
+      return hideSuggestions();
+    Object.assign(suggestions.style, {
+      top:anchor.bottom+9+"px", left:anchor.left+"px",
+      width:Math.min(Math.max(290,anchor.width),innerWidth-anchor.left-10)+"px",
+      maxHeight:Math.min(310,bottom-anchor.bottom-16)+"px"
+    });
+  }
+  function chooseMatch(index) {
+    const r = visible[index];
+    if (!r) return;
+    hideSuggestions(); field.blur(); openArt(r.id);
+  }
+  function suggest() {
+    hideSuggestions();
+    if (state.art || !state.q.trim() || document.activeElement !== field) return;
+    options.replaceChildren(...visible.slice(0,4).map((r,index) => {
+      const row = el("li");
+      row.id = "match-"+index;
+      row.setAttribute("role","option");
+      row.setAttribute("aria-selected","false");
+      row.append(sprite(r),el("span","",shortName(r)),el("small","",r.n+"×"+r.n),icon("right"));
+      row.onclick = () => chooseMatch(index);
+      return row;
+    }));
+    $("show-results").textContent = visible.length ? "查看全部 "+$("result-count").textContent : "没有匹配的图纸，试试其他关键词";
+    suggestions.hidden = false;
+    field.setAttribute("aria-expanded","true");
+    positionSuggestions();
+  }
+  field.addEventListener("input", e => {
+    if (!e.isComposing) { state.q=field.value; save(); render(); }
+  });
+  field.addEventListener("compositionend", () => {
+    if (state.q!==field.value) { state.q=field.value; save(); render(); }
+  });
+  field.addEventListener("focus", suggest);
+  field.addEventListener("blur", hideSuggestions);
+  field.addEventListener("keydown", e => {
+    if (suggestions.hidden || e.isComposing) return;
+    const n=options.childElementCount;
+    if (e.key==="Escape") { e.preventDefault(); hideSuggestions(); }
+    else if (n && (e.key==="ArrowDown" || e.key==="ArrowUp")) {
+      e.preventDefault();
+      if (highlight>=0) options.children[highlight].setAttribute("aria-selected","false");
+      const down=e.key==="ArrowDown";
+      highlight=highlight<0 ? (down?0:n-1) : (highlight+(down?1:-1)+n)%n;
+      const active=options.children[highlight];
+      active.setAttribute("aria-selected","true");
+      active.scrollIntoView({block:"nearest"});
+      field.setAttribute("aria-activedescendant",active.id);
+    } else if (e.key==="Enter" && highlight>=0) {
+      e.preventDefault(); chooseMatch(highlight);
+    }
+  });
+  // Keep focus in the combobox until the click. Cancelling pointerdown
+  // instead would suppress the synthetic click after a tap in WebKit.
+  suggestions.addEventListener("mousedown", e => e.preventDefault());
+  $("show-results").onclick = () => $("search-form").requestSubmit();
+  window.addEventListener("scroll",positionSuggestions,{passive:true});
+  window.addEventListener("resize",positionSuggestions);
+  window.visualViewport?.addEventListener("resize",positionSuggestions);
+  function visitGrid() {
+    hideSuggestions();
+    $("works").focus({preventScroll:true});
+    $("works").scrollIntoView({behavior:behavior()});
+  }
+  document.querySelector(".skip").onclick = e => { e.preventDefault(); visitGrid(); };
+  $("search-form").addEventListener("submit", e => {
+    e.preventDefault();
+    visitGrid();
+  });
+  $("clear-query").onclick = () => {
+    $("query").value = ""; state.q = ""; save(); render(); $("query").focus();
+  };
+  for (const k of ["size","sort"]) $(k).onchange = () => { state[k]=$(k).value; save(); render(); };
+  for (const b of all("[data-scope]")) b.onclick = () => changeScope(b.dataset.scope);
+  $("empty-scope").onclick = () => changeScope(state.scope === "current" ? "history" : "current",true);
+  $("reset").onclick = $("empty-reset").onclick = reset;
+  const piyo=current.find(r=>r.id.startsWith("djmax-cursor-piyo-"));
+  if(piyo) $("back-top").prepend(sprite(piyo));
+  $("back-top").onclick = scrollHome;
+  $("quick-search").onclick = goSearch;
+  let lastRandom;
+  $("random").onclick = () => {
+    const choices=visible.length>1 ? visible.filter(r => r.id !== lastRandom) : visible;
+    if (!choices.length) return;
+    lastRandom = choices[Math.floor(Math.random()*choices.length)].id;
+    openArt(lastRandom,visible,true);
+  };
+  const checkScroll = () => {
+    $("back-top").hidden = window.scrollY < window.innerHeight*.8;
+    document.querySelector(".mast").classList.toggle("scrolled",window.scrollY>240);
+  };
+  window.addEventListener("scroll", checkScroll, {passive:true});
+  checkScroll();
+
+  // Details and the parts list share the exact same MARD quantities.
+  const lines = rows => rows.map(([code,,qty])=>code+"\t"+qty).join("\n");
+  function materials(node,colors) {
+    node.replaceChildren(...colors.map(([code,hex,qty]) => {
+      const li = el("li");
+      li.append(swatch(hex),el("span","",code),el("span","quantity",fmt(qty)+" 粒"));
+      return li;
+    }));
+  }
+  function shoppingList() {
+    if (!visible.length) return;
+    const rows = new Map();
+    for (const r of visible) for (const [code,hex,n] of r.colors) {
+      if (!rows.has(code)) rows.set(code,[code,hex,0]);
+      rows.get(code)[2] += n;
+    }
+    const colors = [...rows.values()].sort((a,b)=>b[2]-a[2] || a[0].localeCompare(b[0],"en",{numeric:true}));
+    const total = colors.reduce((sum,row)=>sum+row[2],0);
+    const summary = visible.length+" 款 · "+colors.length+" 色 · "+fmt(total)+" 粒";
+    $("shopping-summary").textContent = summary;
+    $("shopping-about").textContent = "当前筛选中的每款各拼一份，未计余量";
+    $("shopping-names").replaceChildren(...visible.map(r => el("li","",r.title+" · "+r.n+" 格")));
+    materials($("shopping-colors"),colors);
+    $("shopping-copy").onclick = () => copy("MARD 221 · "+summary+"\n"+lines(colors), "已复制合并清单");
+    $("shopping-save").onclick = () => {
+      const csv = "\uFEFFMARD 色号,粒数\r\n"+colors.map(([code,,n])=>code+","+n).join("\r\n")+"\r\n合计,"+total+"\r\n";
+      const link = el("a");
+      link.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+      link.download = "MARD-合并备豆清单-"+visible.length+"款.csv";
+      document.body.append(link); link.click(); link.remove();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    };
+    $("shopping").showModal();
+    $("shopping").scrollTop = 0;
+  }
+
+  const modal = $("detail");
+  let preview = "pixel";
+  const surface = window.createBeadBoard({$,el,button,icon,read,write,fmt,swatch,toast,downloadLink});
+  // The device Back button should dismiss only the topmost layer. Local
+  // progress and shopping state never become part of a shared pattern link.
+  function syncLayer() {
+    const layer=history.state?.layer;
+    const r=byId.get(state.art);
+    if (layer==="board" && r?.origin && modal.open) {
+      if (!$("board").open) surface.open(r);
+    } else if ($("board").open) $("board").close();
+    if (layer==="shopping" && !r && state.scope==="favorites") {
+      if (!$("shopping").open) shoppingList();
+    } else if ($("shopping").open) $("shopping").close();
+  }
+  function pushLayer(layer) {
+    history.pushState({layer},"",location.href);
+    syncLayer();
+  }
+  function closeLayer() {
+    if (history.state?.layer) history.back();
+    else syncLayer();
+  }
+  $("combine").onclick = () => pushLayer("shopping");
+  $("start-board").onclick = () => pushLayer("board");
+  $("board-back").onclick = $("shopping-close").onclick = closeLayer;
+  for (const dialog of [$("board"),$("shopping")]) {
+    dialog.addEventListener("cancel", e => { e.preventDefault(); closeLayer(); });
+  }
+  function boardLabel(r) {
+    const done=completed.get(r.id);
+    $("start-board").lastChild.textContent = !done ? "开始拼豆" : done===r.qty ? "查看格纸" : "继续拼豆";
+  }
+  $("board").addEventListener("close",()=>{
+    const r = byId.get($("board-download").dataset.downloadId);
+    if (!r) return;
+    loadProgress(r);
+    if (state.art===r.id) boardLabel(r);
+    progressChip.hidden = !completed.size && state.series!==progressSeries;
+    if (state.series===progressSeries) render();
+    else {
+      const label=all(".card[data-art]").find(card=>card.dataset.art===r.id)?.querySelector(".eyebrow");
+      if (label) progressLabel(label,r);
+    }
+    $("toast").hidden=true;
+  });
+  function openArt(id,group = visible,surprise = false) {
     if (!byId.has(id)) return;
-    state.art=id; dialogInHistory=true; save(true); showArt();
+    focusAfterClose = document.activeElement;
+    neighbors = group.some(r=>r.id===id) ? group : [byId.get(id)];
+    state.art = id;
+    save(true, {openedArt:true});
+    showArt(surprise);
   }
   function closeArt() {
     if (!state.art) return;
-    if (dialogInHistory) {
-      dialogInHistory=false; history.back();
-    } else {
-      state.art=""; save(); showArt();
-    }
+    if (history.state?.openedArt) history.back();
+    else { state.art = ""; save(false,null); showArt(); }
   }
-  function showArt() {
-    const modal=$("detail"), r=byId.get(state.art);
-    if (!r) { if (modal.open) modal.close(); return; }
-    $("detail-title").textContent=r.title;
-    $("detail-series").textContent=r.series;
-    $("detail-state").textContent=[statusLabel(r),"第 "+r.version+" 版",r.date].filter(Boolean).join("　·　");
-    const art=$("detail-art");
-    art.replaceChildren(sprite(r,false)); applyTheme(art,r);
+  function shiftArt(direction) {
+    if (neighbors.length < 2) return;
+    const index = neighbors.findIndex(r=>r.id === state.art);
+    state.art = neighbors[(index+direction+neighbors.length)%neighbors.length].id;
+    save(); showArt();
+  }
+  function showPreview(r,surprise) {
+    const art = $("detail-art");
+    const image = sprite(r);
+    image.alt = r.title+"拼豆成品";
+    art.replaceChildren(image);
+    for (const b of all("[data-preview]")) b.setAttribute("aria-pressed", b.dataset.preview === preview);
+    const animate = surprise && root.motion === "on";
+    if (preview === "bead" || animate) surface.preview(r,art,preview==="bead",animate);
+  }
+  for (const b of all("[data-preview]")) b.onclick = () => {
+    preview = b.dataset.preview; showPreview(byId.get(state.art));
+  };
+  function showArt(surprise) {
+    const r = byId.get(state.art);
+    if (!r) {
+      if (modal.open) {
+        if ($("board").open) $("board").close();
+        modal.close();
+        if (focusAfterClose?.isConnected) focusAfterClose.focus({preventScroll:true});
+        else if (focusAfterClose?.closest?.(".card")) $("works").focus({preventScroll:true});
+      }
+      return;
+    }
+    if (!neighbors.some(item=>item.id===state.art)) neighbors = visible.includes(r) ? visible : [r];
+    $("detail-title").textContent = r.title;
+    $("detail-series").textContent = r.series;
+    $("detail-state").textContent = [statusLabel(r),"第 "+r.version+" 版",r.date].filter(Boolean).join("　·　");
+    styleArt($("detail-preview"),r);
+    $("page-number").textContent = (neighbors.indexOf(r)+1)+" / "+neighbors.length;
+    document.querySelector(".pager").hidden = neighbors.length < 2;
+    showPreview(r,surprise);
     const numbers=$("detail-numbers"); numbers.replaceChildren();
-    for (const [label,value] of [["格数",r.n+"×"+r.n],["MARD 色数",r.colors.length],["用豆总数",number.format(r.qty)+" 粒"]]) {
+    for (const [label,value] of [["格数",r.n+"×"+r.n],["MARD 色数",r.colors.length+" 色"],["用豆总数",fmt(r.qty)+" 粒"]]) {
       const pair=el("div"); pair.append(el("dt","",label),el("dd","",value)); numbers.append(pair);
     }
-    const list=$("materials"); list.replaceChildren();
-    for (const [code,hex,qty] of r.colors) {
-      const swatch=el("i"); swatch.style.setProperty("--swatch",hex); swatch.setAttribute("aria-hidden","true");
-      const li=el("li"); li.append(swatch,el("span","",code),el("span","quantity",number.format(qty)+" 粒")); list.append(li);
-    }
-    downloadLink($("download"),r); $("original").href=r.chart; $("download-error").hidden=true;
+    materials($("materials"),r.colors);
+    downloadLink($("download"),r);
+    $("original").href=r.chart; $("download-error").hidden=true;
+    $("copy-art").onclick = () => copy(r.title+" · "+r.n+"×"+r.n+" · MARD 221 · "+r.qty+" 粒\n"+lines(r.colors),"已复制用豆清单");
+    favoriteButton($("like-art"),r);
+    $("share-art").hidden = r.feedback === "saved";
+    $("share-art").onclick = () => {
+      const base = location.protocol === "file:" ? "https://kashimiya.github.io/bead-pattern-studio/" : location.href.split("#")[0];
+      copy(base+"#art="+encodeURIComponent(r.id),"已复制图纸链接");
+    };
+    $("start-board").hidden = !r.origin;
+    boardLabel(r);
     const prior = r.current && r.feedback === "unreviewed" && byId.get(r.approved_fallback);
     const priorLink = $("prior-download");
     priorLink.hidden = !prior || prior.feedback !== "accepted";
@@ -176,82 +824,43 @@
       priorLink.setAttribute("aria-label",priorLink.textContent+" · "+prior.title+" "+prior.n+"×"+prior.n);
     }
     if (!modal.open) modal.showModal();
+    $("detail").scrollTop = 0;
+    document.querySelector(".detail-info").scrollTop = 0;
   }
-  function card(r) {
-    const article=el("article","card");
-    const art=el("button","art-button"); art.type="button"; art.setAttribute("aria-label","查看"+r.title+"详情");
-    applyTheme(art,r); art.append(sprite(r)); art.addEventListener("click",()=>openArt(r.id));
-    if (r.current && r.feedback !== "accepted" && !r.published) art.append(el("span","status",statusLabel(r)));
-    const content=el("div","card-content");
-    const series=el("span","eyebrow",r.series+(r.current ? "" : "　·　V"+r.version));
-    const header=el("h3"), title=el("button","card-title",r.title); title.type="button"; title.addEventListener("click",()=>openArt(r.id)); header.append(title);
-    const meta=el("p","meta",r.n+"×"+r.n+" · "+r.colors.length+"\u00a0色 · "+number.format(r.qty)+"\u00a0粒");
-    const footer=el("div","card-footer"), colors=el("div","swatches"); colors.setAttribute("aria-hidden","true");
-    for (const [,hex] of r.colors.slice(0,5)) { const dot=el("i"); dot.style.setProperty("--swatch",hex); colors.append(dot); }
-    const link=el("a","download","下载图纸"); downloadLink(link,r);
-    footer.append(colors,link); content.append(series,header,meta,footer); article.append(art,content);
-    return article;
-  }
-  const recent = (a,b) => (b.date || "").localeCompare(a.date || "") || (Number(b.feedback === "accepted")-Number(a.feedback === "accepted")) || b.order-a.order;
-  function render() {
-    const isCurrent=state.scope === "current";
-    const tokens = state.q.trim().split(/\s+/).map(normalize).filter(Boolean);
-    const matches = data.filter(r=>(!state.series || r.series===state.series) && (!state.size || String(r.n)===state.size) && tokens.every(t=>keywords.get(r.id).includes(t)));
-    const items = matches.filter(r=>r.current===isCurrent).sort((a,b)=>{
-      if (state.sort==="beads") return a.qty-b.qty || recent(a,b);
-      if (state.sort==="colors") return a.colors.length-b.colors.length || recent(a,b);
-      if (state.sort==="name") return a.title.localeCompare(b.title,"zh-CN",{numeric:true}) || b.version-a.version;
-      return recent(a,b);
+  $("prev-art").onclick = () => shiftArt(-1);
+  $("next-art").onclick = () => shiftArt(1);
+  $("close").onclick = closeArt;
+  modal.addEventListener("cancel",e=>{e.preventDefault();closeArt();});
+  for (const dialog of [modal,$("shopping")]) {
+    dialog.addEventListener("click", e => {
+      if (e.target === dialog) dialog === modal ? closeArt() : closeLayer();
     });
-    $("current-tab").setAttribute("aria-pressed",String(isCurrent)); $("history-tab").setAttribute("aria-pressed",String(!isCurrent));
-    $("result-title").textContent = isCurrent ? (state.series || "全部作品") : "历史版本";
-    $("result-count").textContent = items.length + (isCurrent ? " 款" : " 张");
-    $("grid").replaceChildren(...items.map(card));
-    $("empty").hidden=items.length>0;
-    const other=matches.filter(r=>r.current!==isCurrent).length, switchButton=$("empty-scope");
-    switchButton.hidden=!other;
-    switchButton.textContent=(isCurrent ? "查看匹配的历史版本" : "查看匹配的当前作品")+"（"+other+"）";
-    $("reset").hidden=!(state.q || state.series || state.size || state.sort!=="recent");
   }
+
   function restore() {
-    state=getInitial(); syncControls(); render(); showArt();
+    const next = initial();
+    if (JSON.stringify(state) === JSON.stringify(next)) { syncLayer(); return; }
+    const changedScope = ["q","scope","series","sort","size"].some(key=>state[key]!==next[key]);
+    state = next;
+    if (changedScope) { neighbors = []; syncControls(); render(); }
+    showArt(); syncLayer();
   }
-  function syncControls() {
-    $("query").value=state.q; $("series").value=state.series; $("size").value=state.size; $("sort").value=state.sort;
-  }
-  function scope(value) {
-    if (state.scope===value) return;
-    state.scope=value; state.art=""; save(true); render(); showArt();
-  }
-  function reset() { Object.assign(state,{q:"",series:"",size:"",sort:"recent"}); syncControls(); save(); render(); }
-  $("query").addEventListener("input",e=>{state.q=e.target.value; save(); render();});
-  $("search-form").addEventListener("submit",e=>{e.preventDefault(); $("works").focus();});
-  for (const k of ["series","size","sort"]) $(k).addEventListener("change",e=>{state[k]=e.target.value; save(); render();});
-  $("current-tab").addEventListener("click",()=>scope("current"));
-  $("history-tab").addEventListener("click",()=>scope("history"));
-  $("empty-scope").addEventListener("click",()=>scope(state.scope==="current"?"history":"current"));
-  $("reset").addEventListener("click",reset); $("empty-reset").addEventListener("click",reset);
-  $("close").addEventListener("click",closeArt);
-  $("detail").addEventListener("cancel",e=>{e.preventDefault();closeArt();});
-  $("detail").addEventListener("click",e=>{if(e.target===$("detail")) closeArt();});
-  window.addEventListener("popstate",restore);
-  window.addEventListener("hashchange",restore);
+  window.addEventListener("popstate", restore);
+  window.addEventListener("hashchange", restore);
   document.addEventListener("keydown",e=>{
-    if (e.key==="/" && !e.ctrlKey && !e.altKey && !e.metaKey && !$("detail").open && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
-      e.preventDefault(); $("query").focus();
+    if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || $("board").open || $("shopping").open) return;
+    if (modal.open) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault(); shiftArt(e.key === "ArrowLeft"?-1:1);
+      }
+    } else if (e.key === "/" && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) {
+      e.preventDefault(); goSearch();
     }
   });
-  const featured=$("featured"), current=data.filter(r=>r.current);
-  const groups = new Set(current.map(r=>r.series));
-  $("collection-stats").textContent=current.length+" 款作品　·　"+groups.size+" 个系列　·　MARD 221 色板";
-  for (const role of ["play","fail","clear"]) {
-    const prefix="djmax-thinking-"+role+"-front-40-v";
-    const r=data.filter(item=>item.id.startsWith(prefix) && item.feedback==="accepted")
-                .sort((a,b)=>b.version-a.version)[0];
-    if (!r) continue;
-    const b=el("button","feature-button"); b.type="button"; b.title=r.title; b.setAttribute("aria-label","查看"+r.title);
-    b.append(sprite(r,false)); b.addEventListener("click",()=>openArt(r.id)); featured.append(b);
-  }
-  featured.hidden = !featured.childElementCount;
-  syncControls(); render(); showArt();
+  const stats = $("collection-stats");
+  stats.replaceChildren();
+  for (const label of [current.length+" 款作品",new Set(current.map(r=>r.series)).size+" 个系列","MARD 221 色板"])
+    stats.append(el("span","",label));
+  updateLook(); syncControls(); render(); syncFavorites(); showArt(); syncLayer();
+  theatre = window.mountTheatre({$,button,icon,openArt,current});
 })();
