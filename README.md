@@ -6,7 +6,18 @@
 
 ## 图纸目录
 
-共 51 款定稿和 1 款工坊示例。点下方作品名可直接查看图纸。每张图的格内标有色号，五格一条粗线。空格不放豆，白色 H2 计入用量。打印前请核对底板钉距。
+共 55 款定稿和 1 款工坊示例。点下方作品名可直接查看图纸。每张图的格内标有色号，五格一条粗线。空格不放豆，白色 H2 计入用量。打印前请核对底板钉距。
+
+### DJMAX · Marine
+
+[在线浏览](https://kashimiya.github.io/bead-pattern-studio/#series=DJMAX+%C2%B7+Marine) · [下载四张高清图纸、预览和备豆清单](https://kashimiya.github.io/bead-pattern-studio/library/sets/djmax-marine/djmax-marine.zip) · [查看合拼用量](library/sets/djmax-marine/materials.png)
+
+![Marine 两代造型。左列是《To. Jealousy》的舞台偶像，右列是《My Jealousy》的守护天使。上排为 32 格，下排为 60 格](library/sets/djmax-marine/lookbook.png)
+
+- [To. Jealousy · 新版 · 无嘴小像](library/finished/djmax-marine-to-jealousy-32-v3/pattern.png)　32×32 · 12 色 · 627 粒
+- [My Jealousy · 旧版 · 无嘴小像](library/finished/djmax-marine-my-jealousy-32-v2/pattern.png)　32×32 · 11 色 · 624 粒
+- [To. Jealousy · 新版 · 举麦轻唱](library/finished/djmax-marine-to-jealousy-60-v2/pattern.png)　60×60 · 19 色 · 2,224 粒
+- [My Jealousy · 旧版 · 斜刘海与宽翻领](library/finished/djmax-marine-my-jealousy-60-v5/pattern.png)　60×60 · 19 色 · 1,984 粒
 
 ### 兰斯 10 · 第一期
 
