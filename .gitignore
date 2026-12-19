@@ -56,6 +56,11 @@ comparison.*
 !/library/sets/djmax-nightmare-v4/lookbook.png
 !/library/sets/djmax-nightmare-v4/materials.png
 !/library/sets/djmax-nightmare-v4/djmax-nightmare-v4.zip
+!/library/sets/djmax-die-in-original/
+/library/sets/djmax-die-in-original/*
+!/library/sets/djmax-die-in-original/lookbook.png
+!/library/sets/djmax-die-in-original/materials.png
+!/library/sets/djmax-die-in-original/djmax-die-in-original.zip
 !/library/sets/sewerslvt-40/
 /library/sets/sewerslvt-40/*
 !/library/sets/sewerslvt-40/lookbook.png

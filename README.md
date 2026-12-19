@@ -6,7 +6,16 @@
 
 ## 图纸目录
 
-共 44 款定稿和 1 款工坊示例。点下方作品名可直接查看图纸。每张图的格内标有色号，五格一条粗线。空格不放豆，白色 H2 计入用量。打印前请核对底板钉距。
+共 46 款定稿和 1 款工坊示例。点下方作品名可直接查看图纸。每张图的格内标有色号，五格一条粗线。空格不放豆，白色 H2 计入用量。打印前请核对底板钉距。
+
+### DJMAX · DIE IN
+
+[在线浏览](https://kashimiya.github.io/bead-pattern-studio/#series=DJMAX+%C2%B7+DIE+IN) · [下载两张高清图纸及备豆清单](https://kashimiya.github.io/bead-pattern-studio/library/sets/djmax-die-in-original/djmax-die-in-original.zip) · [查看合拼用量](library/sets/djmax-die-in-original/materials.png)
+
+![《DIE IN》Diein 六翼原设，左为 40 格，右为 52 格](library/sets/djmax-die-in-original/lookbook.png)
+
+- [Diein · 六翼原设 · 40 格](library/finished/djmax-die-in-diein-original-front-40-v6/pattern.png)　40×40 · 15 色 · 1,350 粒
+- [Diein · 六翼原设 · 52 格](library/finished/djmax-die-in-diein-original-front-52-v2/pattern.png)　52×52 · 16 色 · 2,270 粒
 
 ### Sewerslvt
 
