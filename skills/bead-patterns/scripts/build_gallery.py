@@ -19,6 +19,8 @@ INTERFACE = ('index.html', 'gallery/app.js', 'gallery/style.css', 'gallery/works
              'skills/bead-patterns/assets/palettes/LICENSE-HansBug.txt')
 # Only these public releases may be included in distributable galleries.
 SETS = {
+    'rance10-04': '兰斯 10 · 第四期',
+    'rance-magic-vi-x': '玛吉珂 · 兰斯 6 与兰斯 10',
     'rance10-03': '兰斯 10 · 第三期',
     'rance10-02': '兰斯 10 · 第二期',
     'djmax-marine': 'DJMAX · Marine',
