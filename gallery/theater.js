@@ -1,4 +1,4 @@
-// Small, silent plays made out of the studio's actual pattern sprites.
+// Small plays made out of the studio's actual pattern sprites.
 // Coordinates below are local to the cropped pixel art, never the printable chart.
 (() => {
   "use strict";
@@ -54,7 +54,30 @@
       rig=name;
       move(0,13,6,15); move(15,13,6,15);
     } else if(name==="piyo" && is(11,12)) rig=name;
-    return {name,record,rig,img:base.canvas,prop:prop.canvas};
+    // Paint at the original grid resolution. Overpainting after scaling can
+    // leave a thin antialiased sliver of the original lash at non-integer zoom.
+    const faces={};
+    if(rig==="marine") for(const mood of ["blink","happy"]) {
+      const face=make();
+      face.drawImage(base.canvas,0,0);
+      face.fillStyle="#7ec5f9";
+      face.fillRect(10,11,1,1); face.fillRect(20,11,1,1);
+      face.fillStyle="#ffe4d3";
+      face.fillRect(11,11,3,3); face.fillRect(17,11,3,3);
+      face.fillStyle="#364a89";
+      for(const x of [12,17]) {
+        face.fillRect(x,mood==="happy"?12:13,2,1);
+        if(mood==="happy") {
+          face.fillRect(x-1,13,1,1); face.fillRect(x+2,13,1,1);
+        }
+      }
+      if(mood==="happy") {
+        face.fillStyle="#f47195";
+        face.fillRect(15,14,1,1);
+      }
+      faces[mood]=face.canvas;
+    }
+    return {name,record,rig,img:base.canvas,prop:prop.canvas,faces};
   }
 
   window.mountTheatre = function({$,button,icon,openArt,current}) {
@@ -193,14 +216,6 @@
           box(x,13,1,3,"#ffe4d3"); box(x-1,14,3,1,"#281719");
         }
       }
-      if (rig==="marine" && (blink || excited)) {
-        for (const x of [12,17]) {
-          box(x,12,2,2,"#ffe4d3");
-          box(x,12,2,1,"#364a89");
-          if(excited) { box(x-1,13,1,1,"#364a89");box(x+2,13,1,1,"#364a89"); }
-        }
-        if(excited) box(15,14,1,1,"#f47195");
-      }
       if(rig==="cat" && (blink || excited)) {
         for (const x of [6,19]) {
           box(x,10,3,3,"#fff"); box(x,11,3,1,"#2c2c2c");
@@ -213,10 +228,12 @@
     function actor(i,x,size,bounce=0,opts={}) {
       const a=lineup[i];
       if (!a) return;
-      const {img,prop,rig}=a;
+      const {prop,rig}=a;
       const t=since;
-      const scale=size/img.height, bw=img.width*scale;
       const react=hovered===i && moving();
+      const blink=(time+.75*i)%3.75<.15, cheer=opts.cheer || react;
+      const img=a.faces[cheer?"happy":blink?"blink":""] || a.img;
+      const scale=size/img.height, bw=img.width*scale;
       const dy=react ? 1.5+abs(sin(time*7))*2 : 0;
       const breath=sin(time*3.1+i*2.1)>.32?1:0;
       const px=round((x-bw/2)*2)/2;
@@ -239,7 +256,7 @@
       ctx.drawImage(img,0,joint-1,img.width,img.height-joint+1,0,joint-1,img.width,img.height-joint+1);
       ctx.translate(0,breath);
       ctx.drawImage(img,0,0,img.width,joint,0,0,img.width,joint);
-      expression(rig,(time+.75*i)%3.75<.15,opts.cheer || react);
+      expression(rig,blink,cheer);
       if(rig==="rance") sword(t,a,opts.lift || 0,opts.light);
       ctx.restore();
       const hit=spots.children[i];
@@ -313,21 +330,82 @@
       glitter(left,a,t-6.5);
       if(t>6.6&&t<10) note(left+10,b+1+sin(time*4),"#ed5174");
     }
+    // Six lanes, two per performer. All visuals follow one 150 BPM chart.
+    // Each event is [eighth note, lane, optional length in eighths].
+    const phrase = [
+      [0,0,5],[0,2],[1,4],[2,3],[3,5],[4,2,6],[4,1],[5,4],[6,0],[7,3],
+      [8,5,5],[8,1],[9,4],[10,0],[11,3],[12,1,5],[12,4],[13,2],[14,5],[15,0],
+      [16,2],[16,4,6],[17,3],[18,1],[19,5],[20,3,5],[20,0],[21,2],[22,5],[23,1],
+      [24,0,4],[24,4],[25,2],[26,5],[27,1],[28,3],[28,4],[29,2],[30,0],[30,5]
+    ];
+    const chart = Array.from({length:3},(_,loop)=>phrase.map(([step,lane,len=0])=>
+      [1+(loop*32+step)*.2,loop===1?5-lane:lane,len*.2]
+    )).flat().filter(([head])=>head<=17.8);
+    const laneInk=["#52edff","#ff72c0","#fff093","#66f4ff","#ff79c7","#ffe786"];
     function rhythm(t) {
-      const beat=clamp((t-2.5)*2,0,1)-clamp((t-9)*2,0,1);
-      const xs=[.157,.48,.807].map(x=>x*W);
-      const y=[];
-      for(let i=0;i<3;i++){
-        const phase=((t+i*.21)%1.2)/1.2;
-        y.push(actor(i,xs[i],i===1?34:31,beat*6*abs(sin((t+i*.11)*5.2)),{wave:!!beat}));
-        if(beat && t>3) {
-          if(phase<.56) note(xs[i]+sin(phase*6)*5,phase*max(12,y[i]-7)*1.6,bright[i]);
-          else glitter(xs[i],y[i]-2,(phase-.56)*2.3,9);
+      const size=min(28,round(floorY*.47)), judge=floorY-size-5, top=2, travel=1.12;
+      const edge=(col,y)=>W*(.48+(col-3)*(.079+.060*clamp((y-top)/(judge-top),0,1)));
+      const position=delay=>top+(judge-top)*(1-delay/travel);
+      const pulse=Array(6).fill(0), held=Array(6).fill(false);
+      let combo=0;
+      // Scanlines keep the sloped edges and key caps on the scene's pixel grid.
+      function band(from,to,a,b,tint,gap=0) {
+        for(let y=max(top,round(from));y<=round(to);y++) {
+          const start=round(edge(a,y))+gap;
+          box(start,y,round(edge(b,y))-gap-start,1,tint);
         }
       }
-      if(t>.5&&t<2.6) say(xs[1],y[1],"三、二、一，开打！");
-      if(t>=9.3&&t<11.8) say(xs[1],y[1],"MAX COMBO ♪");
-      if(t>11.9 || t<.5) for(let i=0;i<3;i++) note(xs[i]+5,y[i]-11+sin(time*4+i),bright[i]);
+      band(top,judge+3,-.09,6.09,"#282047");
+      band(top,judge+2,0,6,"#393263");
+      for(let i=0;i<6;i++) {
+        band(top+1,judge,i,i+1,i%2?"#241f45":"#191937",.5);
+        band(top,top,i,i+1,laneInk[i],.5);
+      }
+      for(let i=0;i<44;i++) {
+        const y=position(1+i*.4-t);
+        if(y>top && y<judge) band(y,y,0,6,i%4===0?"#c2b7ff4d":"#b8afff24");
+      }
+      for(const [head,lane,duration] of chart) {
+        const age=t-head;
+        if(age>=0) combo++;
+        if(age<-travel || age>duration+.26) continue;
+        const col=laneInk[lane];
+        const end=min(judge,position(-age)), start=position(duration-age);
+        if(duration && age<duration) {
+          band(start,end,lane+.12,lane+.88,col+"99");
+          band(start,end,lane+.2,lane+.3,"#ffffffae");
+          band(start,start+1,lane,lane+1,col,1);
+          if(age>=0) held[lane]=true;
+        }
+        if(age<0) {
+          band(end-2,end,lane,lane+1,col,1);
+          band(end-2,end-2,lane,lane+1,"#ffffff",1);
+        } else {
+          pulse[lane]=max(pulse[lane],1-max(0,age-duration)/.26);
+        }
+      }
+      band(judge,judge,0,6,"#fff");
+      for(let i=0;i<6;i++) {
+        const v=pulse[i], x=edge(i+.5,judge), color=laneInk[i];
+        band(judge+1,judge+2,i,i+1,v>.4?color:"#7972ae",1);
+        if(!v) continue;
+        ctx.globalAlpha=v*.36;
+        band(judge-7,judge,i,i+1,color,.5);
+        ctx.globalAlpha=1;
+        glint(x,judge,round(v*3),"#fff");
+        for(let j=0;j<4;j++) {
+          const angle=(j+1)*PI/5, d=held[i]?3+(t*24+j*3)%6:2+9*(1-v);
+          box(x+cos(angle)*d,judge-sin(angle)*d,1,1,color);
+        }
+      }
+      const badge=$("combo");
+      badge.textContent=combo?String(combo).padStart(3,"0"):"GO!";
+      badge.classList.toggle("perfect",pulse.some(v=>v>.65));
+      for(let i=0;i<3;i++) {
+        const lane=i*2, v=max(pulse[lane],pulse[lane+1]);
+        actor(i,edge(lane+1,judge),size-(i===1?0:1),v*2+abs(sin(t*PI*2.5)),{wave:v>.2});
+      }
+      if(t>18.55) say(W*.48,judge+2,"MAX COMBO ♪");
     }
     function spell(t) {
       const left=W*.16, right=W*.813, middle=W*.48;
@@ -367,6 +445,7 @@
       since=start;
       hovered=-1;
       lineup=scripts[show].parts.map(key=>sprites[key]);
+      $("score").hidden=episodes[show]!==rhythm;
       cast.setAttribute("aria-label","拼豆小剧场 · "+scripts[show].label);
       $("replay").title="重播小剧场 · "+scripts[show].label;
       $("next-show").title="下一幕 · "+scripts[(show+1)%scripts.length].label;
@@ -384,7 +463,7 @@
     function tick(now) {
       if(!active) return;
       frame=requestAnimationFrame(tick);
-      if(previous && now-previous<1000/24) return;
+      if(previous && now-previous<(episodes[show]===rhythm?15:1000/24)) return;
       const dt=previous?min((now-previous)/1000,.1):0;
       previous=now;
       time+=dt;

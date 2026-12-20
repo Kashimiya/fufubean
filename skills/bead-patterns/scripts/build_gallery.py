@@ -14,7 +14,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
 INTERFACE = ('index.html', 'gallery/app.js', 'gallery/style.css', 'gallery/workshop.ico',
-             'gallery/scenery.js', 'gallery/theater.js', 'gallery/board.js', 'gallery/brand.svg', 'LICENSE',
+             'gallery/scenery.js', 'gallery/theater.js', 'gallery/board.js', 'gallery/drop.js',
+             'gallery/brand.svg', 'LICENSE',
              'skills/bead-patterns/assets/palettes/LICENSE-HansBug.txt')
 # Only these public releases may be included in distributable galleries.
 SETS = {

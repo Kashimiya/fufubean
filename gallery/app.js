@@ -262,7 +262,8 @@
     // backdrop stable when it is sorted, filtered, or opened in the viewer.
     const shades = ["lilac","rose","mint","sky","peach","lemon","aqua","lilac"];
     const keyed = {kanami:"lilac",lia:"sky",feliss:"mint",athena:"peach",kenshin:"rose",
-      rance:"mint",sill:"rose",shizuka:"lemon",maria:"sky",crook:"peach"};
+      rance:"mint",sill:"rose",shizuka:"lemon",maria:"sky",crook:"peach",
+      rizna:"rose",urza:"mint",kou:"lilac",reset:"sky",sheila:"peach"};
     node.dataset.shade = (r.id.startsWith("rance10-") && keyed[r.id.split("-")[1]]) || shades[r.order % shades.length];
   }
   function swatch(col) {
@@ -824,7 +825,7 @@
     favoriteButton($("like-art"),r);
     $("share-art").hidden = r.feedback === "saved";
     $("share-art").onclick = () => {
-      const base = location.protocol === "file:" ? "https://kashimiya.github.io/bead-pattern-studio/" : location.href.split("#")[0];
+      const base = location.protocol === "file:" ? "https://kashimiya.github.io/fufubean/" : location.href.split("#")[0];
       copy(base+"#art="+encodeURIComponent(r.id),"已复制图纸链接");
     };
     $("start-board").hidden = !r.origin;
@@ -877,4 +878,5 @@
     stats.append(el("span","",label));
   updateLook(); syncControls(); render(); syncFavorites(); showArt(); syncLayer();
   theatre = window.mountTheatre({$,button,icon,openArt,current});
+  window.mountDrop({$,current,read,write});
 })();

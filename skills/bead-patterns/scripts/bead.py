@@ -645,7 +645,7 @@ def render_palette(palette,out,explicit_font=None):
             draw.text((x+tile_w/2,ty+76),item['hex'],font=font(23,explicit=explicit_font),fill=ink,anchor='mm')
             draw.text((x+tile_w/2,ty+109),','.join(map(str,item['rgb'])),font=font(21,explicit=explicit_font),fill=ink,anchor='mm')
         y+=math.ceil(len(items)/cols)*(tile_h+14)+28
-    draw.text((margin,y+8),'数据整理：HansBug/pindou-color-data（MIT Data，©2026 HansBug）；图版：Bead Pattern Studio',font=font(25,explicit=explicit_font),fill='#697680')
+    draw.text((margin,y+8),'HansBug/pindou-color-data（MIT Data，©2026 HansBug） · fufubean 拼豆工坊',font=font(25,explicit=explicit_font),fill='#697680')
     draw.text((margin,y+58),'不含扩展效果色。屏幕与拍照色值不是品牌官方测色标准，不同批次或品牌需重新核对。',font=font(25,explicit=explicit_font),fill='#697680')
     save_png(im,out,{'palette':json.dumps(palette['key']),'source':palette.get('source',{}).get('url','')})
 

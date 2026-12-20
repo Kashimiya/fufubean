@@ -6,10 +6,12 @@ from html.parser import HTMLParser
 import io
 import json
 from pathlib import Path
+import re
 import sys
 from tempfile import TemporaryDirectory
 import unittest
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from PIL import Image
@@ -17,6 +19,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "skills/bead-patterns/scripts"))
 import build_gallery as gallery
+import build_workshop_icon as icons
 
 
 def parse_catalog(js):
@@ -73,6 +76,25 @@ class GalleryTest(unittest.TestCase):
                 totals = Counter(c for row in actual for c in row if c is not None)
                 self.assertEqual(totals, {code: qty for code, _, qty in r["colors"]})
                 self.assertEqual(sum(totals.values()), r["qty"])
+
+    def test_brand_and_favicons_match_the_published_mascot(self):
+        mascot = next(r for r in self.records if r["id"] == icons.MASCOT)
+        self.assertEqual(mascot["feedback"], "accepted")
+        expected = Image.new("RGBA", (mascot["n"], mascot["n"]))
+        with Image.open(io.BytesIO(base64.b64decode(mascot["thumb"].split(",")[1]))) as sprite:
+            expected.paste(sprite, tuple(mascot["origin"]))
+
+        svg = ElementTree.parse(ROOT / "gallery/brand.svg").getroot()
+        reconstructed = Image.new("RGBA", expected.size)
+        for path in svg.findall("{http://www.w3.org/2000/svg}path"):
+            for run in re.finditer(r"M(\d+) (\d+)h(\d+)v1h-\d+Z", path.attrib["d"]):
+                x, y, width = map(int, run.groups())
+                reconstructed.paste(path.attrib["fill"], (x, y, x+width, y+1))
+        self.assertEqual(expected.tobytes(), reconstructed.tobytes())
+        with Image.open(ROOT / "gallery/workshop.ico") as ico:
+            for n in icons.SIZES:
+                actual = ico.ico.getimage((n,n)).convert("RGBA")
+                self.assertEqual(actual.tobytes(), expected.resize((n,n), Image.Resampling.NEAREST).tobytes())
 
     def test_online_and_offline_are_identical(self):
         for r in self.records:
