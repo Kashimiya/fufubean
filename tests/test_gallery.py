@@ -77,6 +77,19 @@ class GalleryTest(unittest.TestCase):
                 self.assertEqual(totals, {code: qty for code, _, qty in r["colors"]})
                 self.assertEqual(sum(totals.values()), r["qty"])
 
+    def test_rance_editions_share_a_series(self):
+        for prefix, tag in [('rance6-', '兰斯6'), ('rance10-', '兰斯10')]:
+            with self.subTest(edition=tag):
+                records = [r for r in self.records if r['id'].startswith(prefix)]
+                self.assertTrue(records)
+                for record in records:
+                    self.assertEqual(self.entries[record['id']]['series'], '兰斯')
+                    self.assertEqual(record['series'], '兰斯')
+                    self.assertIn(tag, record['tags'])
+        for bundle in self.sets:
+            if bundle['id'].startswith('rance'):
+                self.assertTrue(bundle['title'].startswith('兰斯 · '))
+
     def test_brand_and_favicons_match_the_published_mascot(self):
         mascot = next(r for r in self.records if r["id"] == icons.MASCOT)
         self.assertEqual(mascot["feedback"], "accepted")

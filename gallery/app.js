@@ -202,7 +202,7 @@
   const recent = (a,b) => (b.date || "").localeCompare(a.date || "") ||
     (Number(b.feedback === "accepted") - Number(a.feedback === "accepted")) || b.order-a.order;
   const groups = [
-    ["兰斯 10","rance10-rance-"], ["DJMAX","djmax-marine-to-jealousy-32-"], ["Sewerslvt","sewerslvt-qipao-"],
+    ["兰斯","rance10-rance-"], ["DJMAX","djmax-marine-to-jealousy-32-"], ["Sewerslvt","sewerslvt-qipao-"],
     ["Kobaryo","kobaryo-32-classic-"], ["邪剑","doroc-jaken-avatar-"], ["想成为怪兽","miku-kaiju-monster-head-"],
     ["小动物","bouquet-cat-"]
   ];
@@ -221,6 +221,11 @@
   const groupNames = [progressSeries,...groups.map(pair => pair[0])];
   const initial = () => {
     const params = new URLSearchParams(location.hash.slice(1));
+    // Keep links shared before the two editions were grouped under one series.
+    if (/^兰斯\s*(?:6|10)$/u.test(params.get("series"))) {
+      params.set("series", "兰斯");
+      history.replaceState(history.state, "", "#" + params.toString());
+    }
     const art = byId.get(params.get("art")), scope = params.get("scope");
     const series = params.get("series");
     return {
@@ -475,7 +480,9 @@
 
   function render() {
     const scope = state.scope, packs = scope === "sets", liked = scope === "favorites";
-    const tokens = state.q.trim().split(/\s+/).map(normalize).filter(Boolean);
+    // Match edition tags as a whole so “兰斯 6” cannot match incidental digits in bead counts.
+    const tokens = state.q.trim().replace(/兰斯\s+(6|10)(?=\s|$)/gu, "兰斯$1")
+      .split(/\s+/).map(normalize).filter(Boolean);
     const scores = new Map();
     // A character can share a name with its entire series (notably 兰斯).
     // Put exact names ahead of series and tag matches in a text search.
