@@ -30,6 +30,7 @@ INTERFACE = ('index.html', 'gallery/app.js', 'gallery/style.css', 'gallery/works
              'skills/bead-patterns/assets/palettes/LICENSE-HansBug.txt')
 # Only these public releases may be included in distributable galleries.
 SETS = {
+    'arcaea-01': 'Arcaea · 第一期',
     'rance10-04': '兰斯 · 第四期',
     'rance-magic-vi-x': '兰斯 · 玛吉珂双版本',
     'rance10-03': '兰斯 · 第三期',

@@ -33,3 +33,5 @@ DJMAX 的四款 Marine 图纸改编自两支歌曲 MV。新版舞台偶像参考
 Sewerslvt 系列的散发绷带、紫绣旗袍和青花旗袍三款拼豆图纸均为 Jvnko 角色形象的同人改编。角色和原作美术的权利归相应权利人，相关改编不适用本仓库的代码 MIT 许可。
 
 《兰斯》系列拼豆图纸参考了 AliceSoft 的[《兰斯 10》角色立绘](https://www.alicesoft.com/rance10/chara/)，玛丽亚的郁金香炮参考[《兰斯 03》角色立绘](https://www.alicesoft.com/rance03/chara/r05.html)。玛吉珂的双版本套装还收录了根据《兰斯 6》经典制服造型设计的拼豆图纸。角色和原作美术的权利归相应权利人，相关同人改编不适用仓库代码的 MIT 许可。
+
+[《Arcaea》](https://arcaea.lowiro.com/) 第一期的五款拼豆图纸参考游戏搭档的基础立绘。据 Arcaea 中文维基记载，すずなし绘制了[光](https://wiki.arcaea.cn/光)与[对立](https://wiki.arcaea.cn/对立)，nonokuro 绘制了[伊莉丝（Ilith）](https://wiki.arcaea.cn/依莉丝)，未早绘制了[调](https://wiki.arcaea.cn/调)，シエラ绘制了[咲弥](https://wiki.arcaea.cn/咲弥)。角色及原作美术的权利归 lowiro 和各自权利人。套装仅收录拼豆同人改编，不含原立绘。

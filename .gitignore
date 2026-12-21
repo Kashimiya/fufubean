@@ -96,3 +96,8 @@ comparison.*
 !/library/sets/rance-magic-vi-x/lookbook.png
 !/library/sets/rance-magic-vi-x/materials.png
 !/library/sets/rance-magic-vi-x/rance-magic-vi-x.zip
+!/library/sets/arcaea-01/
+/library/sets/arcaea-01/*
+!/library/sets/arcaea-01/lookbook.png
+!/library/sets/arcaea-01/materials.png
+!/library/sets/arcaea-01/arcaea-01.zip

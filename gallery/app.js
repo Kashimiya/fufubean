@@ -205,6 +205,7 @@
   const recent = (a,b) => (b.date || "").localeCompare(a.date || "") ||
     (Number(b.feedback === "accepted") - Number(a.feedback === "accepted")) || b.order-a.order;
   const groups = [
+    ["Arcaea","arcaea-hikari-"],
     ["兰斯","rance10-rance-"], ["DJMAX","djmax-marine-to-jealousy-32-"], ["Sewerslvt","sewerslvt-qipao-"],
     ["Kobaryo","kobaryo-32-classic-"], ["邪剑","doroc-jaken-avatar-"], ["想成为怪兽","miku-kaiju-monster-head-"],
     ["小动物","bouquet-cat-"]
