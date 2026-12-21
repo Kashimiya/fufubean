@@ -2,6 +2,8 @@
   "schema": "bead-pattern/v1",
   "id": "sleepy-animal-60-v1",
   "title": "抱被酣睡",
+  "author": "kashimiya",
+  "model": "gpt-6.1-sol",
   "n": 60,
   "palette": {
     "id": "mard-221-community",
@@ -3741,5 +3743,13 @@
       "C27",
       "C27"
     ]
-  ]
+  ],
+  "work_id": "sleepy-animal-60",
+  "version": "1.0.0",
+  "design_revision": "1",
+  "changes": "沿用已公开的定稿，加入版本号、署名和像素暗水印。",
+  "released_on": "2026-12-21",
+  "source_date": "2026-12-14",
+  "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
+  "pattern_license": "fufubean-patterns-1.0"
 }

@@ -346,7 +346,9 @@
       ink=new Map(); chosen=marked=null;
       const saved = read("progress:"+r.id,[]);
       done = new Set(Array.isArray(saved)?saved.filter(c=>r.colors.some(([code])=>code===c)):[]);
-      $("board-title").textContent = r.title+" · "+r.n+"×"+r.n;
+      $("board-title").textContent = r.title+" · "+r.n+"×"+r.n+" · "+window.BeadEditions.editionLabel(r);
+      $("board-credit").textContent = [r.author,r.model].filter(Boolean).join("  ·  ");
+      $("board-credit").title = $("board-credit").textContent;
       $("board-note").textContent = "进度自动保存在当前浏览器";
       $("cell-tip").hidden=true;
       downloadLink($("board-download"),r);
@@ -372,6 +374,6 @@
       $("board-colors").scrollTop=$("board-colors").scrollLeft=0;
       resize(); updateProgress();
     }
-    return {preview,open};
+    return {preview,open,decode};
   };
 })();

@@ -2,6 +2,8 @@
 
 本仓库的原创代码、说明、模板与「捧花小猫」示例采用根目录 MIT 许可。
 
+采用 [fufubean 图纸使用公约](PATTERN-LICENSE.md)的图纸依照各自标注的授权范围提供。商业使用本项目代码的许可不包括所附角色图纸、以角色图纸制作的头像、演出素材或封面。署名和制图模型仅用于说明图纸制作过程。编号前公开稿重印时保留原稿号和原公开日期，既有授权继续有效。
+
 MARD 221 数字参考色值整理自 [HansBug/pindou-color-data](https://github.com/HansBug/pindou-color-data)，固定提交 `178dafbc9e77d3de556550dbd058270200129186` 下的 `mard-221-github/colors.json`。该数据采用 MIT Data 许可，Copyright (c) 2026 HansBug；完整原文随附在 [LICENSE-HansBug.txt](skills/bead-patterns/assets/palettes/LICENSE-HansBug.txt)。原始文件 SHA-256：`3ac64dc4b15f52e97f849d0e2288bc60a2ed0634267ecbfd4b1e4d4cfd5a1242`。
 
 本仓库转为统一字段，未混入其他站点色值。其上游为 abearxiong/get-colors-from-beans 的公开资料。该数据不是 MARD 官方实测标准；品牌名仅用于识别适用色号，不表示品牌背书。

@@ -44,7 +44,7 @@
   function toast(text) {
     const node = $("toast");
     clearTimeout(notice);
-    (document.querySelector("dialog[open]:last-of-type") || document.querySelector("dialog[open]") || document.body).append(node);
+    (all("dialog[open]").at(-1) || document.body).append(node);
     node.textContent = text;
     node.hidden = false;
     notice = setTimeout(() => { node.hidden = true; }, 2300);
@@ -167,6 +167,8 @@
   };
 
   const byId = new Map(data.map(r => [r.id, r]));
+  const {editionLabel, newestFirst} = window.BeadEditions;
+  const editionsOf = r => data.filter(item=>item.work_id===r.work_id && (item.feedback==="saved")===(r.feedback==="saved")).sort(newestFirst);
   const current = data.filter(r => r.current);
   const sets = (window.BEAD_SETS || []).filter(set => set.members.every(id => byId.has(id)));
   const hasHistory = data.some(r => !r.current);
@@ -178,8 +180,9 @@
   const normalize = str => String(str || "").normalize("NFKC").toLowerCase()
     .replace(/[×＊*]/g, "x").replace(/[\s\p{P}]/gu, "");
   const keywords = new Map(data.map(r => {
-    const labels = [r.title, r.series, ...r.tags, r.id, r.n+"x"+r.n, r.n+"格", r.qty+"粒",
-                    r.colors.length+"色", "v"+r.version, "第"+r.version+"版", "MARD 221"];
+    const labels = [r.title, r.series, r.author, r.model, ...r.tags, r.id, r.n+"x"+r.n, r.n+"格", r.qty+"粒",
+                    r.colors.length+"色", editionLabel(r), r.changes, "MARD 221"];
+    if(r.design_revision) labels.push("v"+r.design_revision,"第"+r.design_revision+"稿");
     const hay = labels.join(" ").toLowerCase();
     if (hay.includes("kobaryo")) labels.push("koba","kobayro");
     if (hay.includes("doroc")) labels.push("doro");
@@ -235,7 +238,8 @@
       series: (seriesList.includes(series) || groupNames.includes(series)) ? series : "",
       size: sizes.includes(Number(params.get("size"))) ? params.get("size") : "",
       sort: ["name","beads","colors"].includes(params.get("sort")) ? params.get("sort") : "recent",
-      art: art?.id || ""
+      art: art?.id || "",
+      editions: !!art && params.get("editions")==="1"
     };
   };
   let state = initial();
@@ -250,6 +254,7 @@
     const params = new URLSearchParams();
     if (state.scope !== "current") params.set("scope",state.scope);
     for (const k of ["q","series","size","art"]) if (state[k]) params.set(k,state[k]);
+    if(state.art && state.editions) params.set("editions","1");
     if (state.sort !== "recent") params.set("sort",state.sort);
     const url = new URL(location.href);
     url.hash = params.toString();
@@ -281,8 +286,8 @@
     anchor.href = r.chart;
     anchor.dataset.downloadId = r.id;
     const filename = r.title.replace(/[<>:"/\\|?*\p{Cc}]/gu,"").trim();
-    anchor.download = filename+"-"+r.n+"x"+r.n+"-v"+r.version+".png";
-    anchor.setAttribute("aria-label","下载图纸 · "+r.title+" "+r.n+"×"+r.n+" 高清 PNG");
+    anchor.download = filename+"-"+r.n+"x"+r.n+"-"+(r.legacy?"legacy-"+r.design_revision:editionLabel(r))+".png";
+    anchor.setAttribute("aria-label","下载图纸 · "+r.title+" "+editionLabel(r)+" "+r.n+"×"+r.n+" 高清 PNG");
   }
   // An HTTP(S) download uses the PNG directly. For a double-clicked local
   // page, make a same-origin Blob from the selected chart's exact PNG bytes.
@@ -323,12 +328,14 @@
         document.body.append(link); link.click(); link.remove();
       } catch {
         if (state.art !== r.id) openArt(r.id);
-        $("download-error").hidden = false;
-        $("original").focus();
+        if(state.editions) { $("edition-original").hidden=false; $("edition-original").focus(); }
+        else { $("download-error").hidden = false; $("original").focus(); }
       } finally { anchor.removeAttribute("aria-busy"); }
     });
   }
   function statusLabel(r) {
+    if (r.legacy) return "编号前公开稿";
+    if (!r.current) return "历史版本";
     if (r.published && r.feedback === "unreviewed") return "已发布";
     if (r.feedback === "example") return "工坊示例";
     if (r.feedback === "saved") return r.current ? "已暂存" : "曾暂存的版本";
@@ -420,6 +427,17 @@
     node.append(label);
   }
 
+  function byline(records) {
+    const line = el("p","byline");
+    for (const [key,label,unit] of [["author","图纸作者","位作者"],["model","制图模型","种模型"]]) {
+      const values = [...new Set(records.map(r=>r[key] || "未记录"))];
+      const part = el("span");
+      part.title = label+" · "+values.join("、");
+      part.append(icon(key),el("span","sr",label+" "),el("bdi","",values.length===1 ? values[0] : values.length+" "+unit));
+      line.append(part);
+    }
+    return line;
+  }
   function card(r) {
     const article = el("article","card");
     styleArt(article,r);
@@ -435,7 +453,15 @@
     like.append(icon("heart")); favoriteButton(like,r);
     preview.append(art,like);
     const content = el("div","card-content");
-    const series = el("div","eyebrow",r.series+(r.current ? "" : " · V"+r.version));
+    const series = el("div","eyebrow");
+    const version=button("version-tag");
+    const count=editionsOf(r).length;
+    version.title="查看版本记录 · "+count+" 版";
+    version.setAttribute("aria-label",r.title+" · "+editionLabel(r)+" · 查看版本记录");
+    version.append(icon("history"),document.createTextNode(editionLabel(r)));
+    version.onclick=()=>openArt(r.id,visible,false,true);
+    if(count>1) version.classList.add("multiple");
+    series.append(el("span","series-name",r.series),version);
     progressLabel(series,r);
     const header = el("h3"), title = button("card-title",shortName(r));
     title.title = r.title;
@@ -448,7 +474,7 @@
     const link=el("a","download");
     link.append(icon("download"), el("span","","下载图纸")); downloadLink(link,r);
     footer.append(colors,link);
-    content.append(series,header,meta,footer);
+    content.append(series,header,byline([r]),meta,footer);
     article.append(preview,content);
     art.onclick = title.onclick = () => openArt(r.id);
     return article;
@@ -473,7 +499,7 @@
     link.prepend(icon("download")); link.href = set.zip; link.download = set.title+".zip";
     link.title = "下载 "+set.title+" · ZIP "+(set.bytes/1048576).toFixed(1)+" MB";
     footer.append(materials,link);
-    content.append(el("h3","",set.title),meta,footer);
+    content.append(el("h3","",set.title),byline(members),meta,footer);
     card.append(group,content);
     return card;
   }
@@ -501,8 +527,8 @@
     const items = matches.filter(r => liked ? favorites.has(r.id) : r.current === (scope !== "history")).sort((a,b) => {
       if (state.sort === "beads") return a.qty-b.qty || recent(a,b);
       if (state.sort === "colors") return a.colors.length-b.colors.length || recent(a,b);
-      if (state.sort === "name") return a.title.localeCompare(b.title,"zh-CN",{numeric:true}) || b.version-a.version;
-      return (tokens.length && rank(b)-rank(a)) || recent(a,b);
+      if (state.sort === "name") return a.title.localeCompare(b.title,"zh-CN",{numeric:true}) || newestFirst(a,b);
+      return (tokens.length && rank(b)-rank(a)) || (scope==="history" ? newestFirst(a,b) : 0) || recent(a,b);
     });
     const displayed = packs ? sets.filter(s => s.members.some(id => match(byId.get(id)))) : items;
     suggestionsSource = displayed;
@@ -514,6 +540,14 @@
     $("series-toggle").querySelector("span").textContent = otherSeries ? state.series : "更多系列";
     $("series-toggle").setAttribute("aria-label", otherSeries ? "更多系列，当前为" + state.series : "更多系列");
     $("categories").hidden = packs;
+    $("history-note").hidden = scope!=="history";
+    $("compare-launch").hidden = packs || liked;
+    const pool=scope==="history" ? data.filter(r=>!r.current) : liked ? data.filter(r=>favorites.has(r.id)) : current;
+    for(const b of all(".series-option")) {
+      const amount=pool.filter(r=>inSeries(r,b.dataset.series)).length;
+      if(b.querySelector("small")) b.querySelector("small").textContent=amount;
+      if(b!==progressChip) b.hidden=scope==="history" && !amount;
+    }
     progressChip.hidden = !completed.size && state.series!==progressSeries;
     $("result-title").textContent = packs ? "系列套装" : liked ? "我的收藏" : scope === "history" ? "历史版本" :
       state.q.trim() ? "搜索结果" : (state.series || state.size) ? "筛选结果" : "全部作品";
@@ -552,7 +586,7 @@
     if (state.scope === scope && !state.art && !state.q && !state.series && !state.size) { scrollHome(); return; }
     state.scope = scope;
     if (!keep) Object.assign(state, {q:"",series:"",size:""});
-    state.art = ""; save(true,null); syncControls(); render(); showArt();
+    state.art = ""; state.editions=false; save(true,null); syncControls(); render(); showArt();
     $("chips").scrollLeft = 0;
     if (window.scrollY>0) $("works").scrollIntoView({block:"start",behavior:behavior()});
   }
@@ -728,10 +762,25 @@
   const modal = $("detail");
   let preview = "pixel";
   const surface = window.createBeadBoard({$,el,button,icon,read,write,fmt,swatch,toast,downloadLink});
+  const editions = window.BeadEditions.setup({$,el,button,icon,downloadLink,editionsOf,decode:surface.decode,
+    select(r,open){
+      state.art=r.id;
+      state.editions=!open;
+      save();
+      if(open) { neighbors=editionsOf(r); showArt(); }
+    }
+  });
+  window.setupCompare({$,el,button,icon,decode:surface.decode,data:data.filter(r=>r.feedback!=="saved"),
+    select(r) { $("compare").close(); openArt(r.id,editionsOf(r)); }
+  });
+  $("compare-launch").onclick=()=>pushLayer("compare");
+  document.querySelectorAll('a[href="#terms"]').forEach(a=>a.onclick=e=>{ e.preventDefault();pushLayer("terms"); });
+  $("versions-toggle").onclick=()=>{ state.editions=true; save(); showArt(); };
+  $("back-detail").onclick=()=>{ state.editions=false; save(); showArt(); };
   // The device Back button should dismiss only the topmost layer. Local
   // progress and shopping state never become part of a shared pattern link.
   function syncLayer() {
-    const layer=history.state?.layer;
+    const layer=history.state?.layer || location.hash.slice(1);
     const r=byId.get(state.art);
     if (layer==="board" && r?.origin && modal.open) {
       if (!$("board").open) surface.open(r);
@@ -739,6 +788,11 @@
     if (layer==="shopping" && !r && state.scope==="favorites") {
       if (!$("shopping").open) shoppingList();
     } else if ($("shopping").open) $("shopping").close();
+    for(const name of ["terms","compare"]){
+      const pane=$(name);
+      if(layer===name && !pane.open){ pane.showModal(); pane.scrollTop=0; }
+      else if(layer!==name && pane.open) pane.close();
+    }
   }
   function pushLayer(layer) {
     history.pushState({layer},"",location.href);
@@ -746,14 +800,18 @@
   }
   function closeLayer() {
     if (history.state?.layer) history.back();
-    else syncLayer();
+    else {
+      if(["#terms","#compare"].includes(location.hash)) history.replaceState(null,"",location.pathname+location.search);
+      syncLayer();
+    }
   }
   $("combine").onclick = () => pushLayer("shopping");
   $("start-board").onclick = () => pushLayer("board");
   $("board-back").onclick = $("shopping-close").onclick = closeLayer;
-  for (const dialog of [$("board"),$("shopping")]) {
+  for (const dialog of [$("board"),$("shopping"),$("terms"),$("compare")]) {
     dialog.addEventListener("cancel", e => { e.preventDefault(); closeLayer(); });
   }
+  for(const b of all("[data-dismiss]")) b.onclick=closeLayer;
   function boardLabel(r) {
     const done=completed.get(r.id);
     $("start-board").lastChild.textContent = !done ? "开始拼豆" : done===r.qty ? "查看格纸" : "继续拼豆";
@@ -771,18 +829,19 @@
     }
     $("toast").hidden=true;
   });
-  function openArt(id,group = visible,surprise = false) {
+  function openArt(id,group = visible,surprise = false,versions = false) {
     if (!byId.has(id)) return;
     focusAfterClose = document.activeElement;
     neighbors = group.some(r=>r.id===id) ? group : [byId.get(id)];
     state.art = id;
+    state.editions=versions;
     save(true, {openedArt:true});
     showArt(surprise);
   }
   function closeArt() {
     if (!state.art) return;
     if (history.state?.openedArt) history.back();
-    else { state.art = ""; save(false,null); showArt(); }
+    else { state.art = ""; state.editions=false; save(false,null); showArt(); }
   }
   function shiftArt(direction) {
     if (neighbors.length < 2) return;
@@ -814,9 +873,38 @@
       return;
     }
     if (!neighbors.some(item=>item.id===state.art)) neighbors = visible.includes(r) ? visible : [r];
+    modal.querySelector(".detail-body").hidden=state.editions;
+    $("editions").hidden=!state.editions;
+    modal.setAttribute("aria-labelledby",state.editions?"editions-heading":"detail-title");
+    if(state.editions){
+      if(!modal.open) modal.showModal();
+      editions.open(r);
+      $("back-detail").focus({preventScroll:true});
+      return;
+    }
+    $("edition-count").textContent = editionsOf(r).length;
     $("detail-title").textContent = r.title;
     $("detail-series").textContent = r.series;
-    $("detail-state").textContent = [statusLabel(r),"第 "+r.version+" 版",r.date].filter(Boolean).join("　·　");
+    $("detail-author").textContent = r.author || "未记录";
+    $("detail-model").textContent = r.model || "未记录";
+    $("copy-credit").hidden = !r.author || !r.model;
+    $("copy-credit").onclick = () => copy([
+      "《"+r.title+"》 "+r.n+"×"+r.n+" · "+editionLabel(r),
+      "图纸作者 "+r.author+" · 制图模型 "+r.model,
+      "使用 fufubean 的 bead-patterns Skill 制作",
+      r.feedback==="saved"?"https://github.com/Kashimiya/fufubean":"https://kashimiya.github.io/fufubean/#art="+encodeURIComponent(r.id)
+    ].join("\n"),"已复制署名。转载前请先确认授权。");
+    $("detail-state").textContent = [statusLabel(r),editionLabel(r),r.released_on||r.date].filter(Boolean).join(" · ");
+    const rights=$("detail-rights");
+    rights.replaceChildren();
+    if(r.pattern_license==="MIT"){
+      const mit=el("a","","MIT 许可");mit.href="LICENSE";mit.target="_blank";mit.rel="noopener";
+      rights.append("工坊原创示例，沿用 ",mit);
+    }else if(r.pattern_license){
+      const use=button("plain","图纸使用公约");
+      use.onclick=()=>pushLayer("terms");
+      rights.append("免费非商用 · 转载须获准并署名　",use);
+    }else rights.textContent="本机暂存 · 尚未公开";
     styleArt($("detail-preview"),r);
     $("page-number").textContent = (neighbors.indexOf(r)+1)+" / "+neighbors.length;
     document.querySelector(".pager").hidden = neighbors.length < 2;
@@ -842,7 +930,7 @@
     priorLink.hidden = !prior || prior.feedback !== "accepted";
     if (!priorLink.hidden) {
       downloadLink(priorLink,prior);
-      priorLink.textContent = "下载已确认的第 "+prior.version+" 版";
+      priorLink.textContent = "下载已确认版 "+editionLabel(prior);
       priorLink.setAttribute("aria-label",priorLink.textContent+" · "+prior.title+" "+prior.n+"×"+prior.n);
     }
     if (!modal.open) modal.showModal();
@@ -853,7 +941,7 @@
   $("next-art").onclick = () => shiftArt(1);
   $("close").onclick = closeArt;
   modal.addEventListener("cancel",e=>{e.preventDefault();closeArt();});
-  for (const dialog of [modal,$("shopping")]) {
+  for (const dialog of [modal,$("shopping"),$("terms"),$("compare")]) {
     dialog.addEventListener("click", e => {
       if (e.target === dialog) dialog === modal ? closeArt() : closeLayer();
     });
@@ -870,7 +958,7 @@
   window.addEventListener("popstate", restore);
   window.addEventListener("hashchange", restore);
   document.addEventListener("keydown",e=>{
-    if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || $("board").open || $("shopping").open) return;
+    if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || $("board").open || $("shopping").open || $("terms").open || $("compare").open || state.editions) return;
     if (modal.open) {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
         e.preventDefault(); shiftArt(e.key === "ArrowLeft"?-1:1);

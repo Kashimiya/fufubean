@@ -2,8 +2,10 @@
   "schema": "bead-pattern/v1",
   "id": "djmax-cursor-sui-40-v1",
   "title": "DJMAX · SUI",
+  "author": "kashimiya",
+  "model": "gpt-6.2-astra",
   "n": 40,
-  "version": 1,
+  "version": "1.0.0",
   "palette": {
     "id": "mard-221-community",
     "version": "1.0.0"
@@ -1701,5 +1703,12 @@
       null,
       null
     ]
-  ]
+  ],
+  "work_id": "djmax-cursor-sui-40",
+  "design_revision": "1",
+  "changes": "沿用已公开的定稿，加入版本号、署名和像素暗水印。",
+  "released_on": "2026-12-21",
+  "source_date": "2026-12-14",
+  "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
+  "pattern_license": "fufubean-patterns-1.0"
 }

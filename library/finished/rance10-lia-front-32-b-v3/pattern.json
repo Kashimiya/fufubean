@@ -1,9 +1,11 @@
 {
   "schema": "bead-pattern/v1",
   "id": "rance10-lia-front-32-b-v3",
-  "title": "兰斯 10  ·  莉亚  /  第二期 · 第三版 · B 中央发尖",
+  "title": "兰斯 10  ·  莉亚  /  第二期 · B 中央发尖",
+  "author": "kashimiya",
+  "model": "gpt-6.3-astra",
   "n": 32,
-  "version": 3,
+  "version": "1.0.0",
   "palette": {
     "id": "mard-221-community",
     "version": "1.0.0"
@@ -1126,5 +1128,12 @@
       null
     ]
   ],
-  "created_local_date": "2026-12-20"
+  "created_local_date": "2026-12-20",
+  "work_id": "rance10-lia-front-32-b",
+  "design_revision": "3",
+  "changes": "沿用已公开的定稿，加入版本号、署名和像素暗水印。",
+  "released_on": "2026-12-21",
+  "source_date": "2026-12-20",
+  "source_commit": "e58ec489226b1e9dd2503660d25d16a2b7d35d91",
+  "pattern_license": "fufubean-patterns-1.0"
 }

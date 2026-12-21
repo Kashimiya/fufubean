@@ -34,13 +34,16 @@
       if (!d.motion) d.motion = matches("(prefers-reduced-motion: reduce)") ? "off" : "on";
     })();
   </script>
-  <link rel="stylesheet" href="gallery/style.css?v=20261220.3">
-  <script defer src="gallery/catalog.js?v=20261221"></script>
+  <link rel="stylesheet" href="gallery/style.css?v=20261221.2">
+  <link rel="stylesheet" href="gallery/editions.css?v=20261221.2">
+  <script defer src="gallery/catalog.js?v=20261221.2"></script>
   <script defer src="gallery/scenery.js?v=20261220"></script>
   <script defer src="gallery/theater.js?v=20261220.3"></script>
-  <script defer src="gallery/board.js?v=20261220"></script>
+  <script defer src="gallery/board.js?v=20261221.2"></script>
   <script defer src="gallery/drop.js?v=20261220.3"></script>
-  <script defer src="gallery/app.js?v=20261221"></script>
+  <script defer src="gallery/editions.js?v=20261221.2"></script>
+  <script defer src="gallery/compare.js?v=20261221.2"></script>
+  <script defer src="gallery/app.js?v=20261221.2"></script>
 </head>
 <body>
   <a class="skip" href="#works">跳到图纸</a>
@@ -62,6 +65,10 @@
         <path transform="translate(176 -3) rotate(4 27 50)" d="M1 35C1 28 5 24 11 24Q18 24 20 30Q26 23 37 23C50 23 55 32 55 45V66Q55 77 45 77T35 66V47C35 42 33 40 29 40Q21 40 21 51V66Q21 77 11 77T1 66Z"/>
       </g>
       <g id="fufubean-mark"><use href="#fu-word"/><use href="#bean-word"/></g>
+      <symbol id="i-author" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.3 7M12 7v5l3 2"/></symbol>
+      <symbol id="i-diff" viewBox="0 0 24 24"><path d="M12 2v20M9 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4m6-14h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4M6 10h2m8 4h2"/></symbol>
+      <symbol id="i-model" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
       <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
       <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 5.6a5.6 5.6 0 0 0-8 0l-.5.6-.6-.6a5.6 5.6 0 0 0-8 8L12 21l8.5-7.5a5.6 5.6 0 0 0 0-7.9Z"/></symbol>
       <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v3.7"/></symbol>
@@ -106,7 +113,7 @@
         <button type="button" id="current-tab" data-scope="current" aria-pressed="true"><i data-icon="grid"></i>作品库</button>
         <button type="button" id="sets-tab" data-scope="sets" aria-pressed="false"><i data-icon="box"></i>系列套装</button>
         <button type="button" id="favorites-tab" data-scope="favorites" aria-pressed="false"><i data-icon="heart"></i>我的收藏<span id="like-count" hidden></span></button>
-        <button type="button" id="history-tab" data-scope="history" aria-pressed="false" hidden>历史版本</button>
+        <button type="button" id="history-tab" data-scope="history" aria-pressed="false" hidden><i data-icon="history"></i>历史版本</button>
       </nav>
       <div class="tools">
         <button type="button" id="quick-search" class="icon-only" aria-label="搜索图纸" title="搜索图纸 (/)"><i data-icon="search"></i></button>
@@ -237,6 +244,7 @@
         </div>
         <div class="filters">
           <button type="button" id="combine" class="soft" hidden><i data-icon="box"></i>合并用豆</button>
+          <button type="button" id="compare-launch" class="plain" aria-label="图纸比对" title="图纸比对 · 查找与本地图纸相似的作品"><i data-icon="diff"></i><span>图纸比对</span></button>
           <label class="filter"><i data-icon="size"></i><span class="sr">格数</span><select id="size"><option value="">全部格数</option></select><i data-icon="down"></i></label>
           <label class="filter"><i data-icon="sort"></i><span class="sr">排序</span><select id="sort"><option value="recent">最近更新</option><option value="beads">用豆最少</option><option value="colors">用色最少</option><option value="name">名称排序</option></select><i data-icon="down"></i></label>
           <span class="divider"></span>
@@ -247,6 +255,7 @@
         </div>
       </div>
       <div id="active-filters" hidden><span id="filter-description"></span><button type="button" id="reset"><i data-icon="close"></i>清除筛选</button></div>
+      <p id="history-note" hidden>这里收录已公开且未撤回的旧版。点击稿号可对照当前版、查看改动和下载。编号前公开稿保留当时的稿号。</p>
       <div id="grid" class="cards"></div>
       <div id="empty" class="empty" hidden>
         <img src="gallery/brand.svg?v=sailor32" width="66" height="62" alt="">
@@ -265,6 +274,7 @@
   </main>
 
   <footer class="wrap credits">
+    <div class="policy-line"><a href="#terms">图纸使用公约</a> · 非商业拼制免费，转载前须征得图纸作者同意并注明作者与 Skill。另有许可的作品以其标注为准。</div>
     <div class="credit-line"><span>fufubean · 拼豆工坊</span><a href="https://github.com/Kashimiya/fufubean" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>GitHub 仓库</a></div>
     <details><summary>图纸来源与许可</summary>
       <p>捧花小猫为工坊原创。人物、MV、商品插画和插件形象的权利归各自权利人。角色图纸为拼豆改编，作品入库不代表取得再分发或商用授权。<a href="https://github.com/Kashimiya/fufubean/blob/main/THIRD_PARTY_NOTICES.md">查看第三方资料与来源</a></p>
@@ -296,7 +306,17 @@
         <div class="detail-info">
           <div id="detail-series" class="eyebrow"></div>
           <h2 id="detail-title">图纸详情</h2>
-          <p class="detail-state" id="detail-state"></p>
+          <div class="edition-line">
+            <p class="detail-state" id="detail-state"></p>
+            <button type="button" id="versions-toggle" class="plain"><i data-icon="history"></i>版本记录<span id="edition-count"></span></button>
+          </div>
+          <div class="art-credits">
+            <dl>
+              <dt>图纸作者</dt><dd id="detail-author"></dd>
+              <dt>制图模型</dt><dd id="detail-model"></dd>
+            </dl>
+            <button type="button" class="plain" id="copy-credit" title="复制作者、模型和制作工具。署名不能代替转载授权。"><i data-icon="copy"></i>复制署名</button>
+          </div>
           <dl class="numbers" id="detail-numbers"></dl>
           <div class="actions">
             <button type="button" class="primary" id="start-board"><i data-icon="size"></i>开始拼豆</button>
@@ -309,14 +329,68 @@
           </div>
           <a id="prior-download" hidden></a>
           <p class="save-tip">手机也可以打开原图，长按图片保存。</p>
+          <p class="rights-note" id="detail-rights"></p>
           <p id="download-error" role="status" hidden>无法读取离线图纸。请打开原图另存，或将作品库完整解压后再试。</p>
           <div class="line-head"><h3>用豆清单 <small>MARD 221</small></h3><button type="button" id="copy-art" class="plain"><i data-icon="copy"></i>复制清单</button></div>
           <ul class="materials" id="materials"></ul>
         </div>
       </div>
+      <section id="editions" hidden aria-labelledby="editions-heading">
+        <div class="editions-top">
+          <button type="button" class="plain" id="back-detail"><i data-icon="left"></i>图纸详情</button>
+          <h2 id="editions-heading">版本记录</h2>
+        </div>
+        <div class="editions-body">
+          <div class="edition-overview">
+            <h3 id="work-name">图纸版本对照</h3>
+            <div id="edition-art" class="compare-art"></div>
+            <div id="edit-summary" aria-live="polite"></div>
+            <div class="actions">
+              <button type="button" class="primary" id="view-edition">查看所选版本</button>
+              <a class="soft download" id="save-edition"><i data-icon="download"></i>下载图纸</a>
+            </div>
+            <p id="edition-author"></p>
+            <a class="plain" id="edition-original" target="_blank" rel="noopener" href="#" hidden>离线下载不可用，点此打开原图另存</a>
+            <a class="plain" id="edition-source" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <ol id="edition-list" aria-label="选择图纸版本"></ol>
+        </div>
+      </section>
     </div>
   </dialog>
 
+  <dialog id="terms" class="aux" aria-labelledby="terms-title">
+    <div class="dialog-frame">
+      <div class="aux-head"><h2 id="terms-title">图纸使用公约</h2><button type="button" class="icon-only" data-dismiss aria-label="关闭使用公约"><i data-icon="close"></i></button></div>
+      <div id="terms-body"></div>
+    </div>
+  </dialog>
+  <dialog id="compare" class="aux" aria-labelledby="compare-title">
+    <div class="dialog-frame">
+      <div class="aux-head"><h2 id="compare-title">图纸比对</h2><button type="button" class="icon-only" data-dismiss aria-label="关闭图纸比对"><i data-icon="close"></i></button></div>
+      <div class="compare-space">
+        <p>在本机查找相似的公开图纸，包含历史版本。文件不会上传。相似度只供核对，不能认定抄袭或权属。</p>
+        <div class="comparison-input">
+          <input type="file" id="compare-file" class="sr" accept=".json,.png,.jpg,.jpeg,.webp">
+          <label class="primary" for="compare-file">选择本地图纸</label>
+          <label>每边格数<input type="number" id="compare-n" min="1" max="300" placeholder="自动"></label>
+          <label>留空方式<select id="compare-blank"><option value="auto">透明或工坊底色</option><option value="corner">取左上角底色</option><option value="alpha">仅透明</option></select></label>
+          <button type="button" id="compare-demo" class="plain"><i data-icon="spark"></i>试试只改一颗豆</button>
+        </div>
+        <p class="compare-hint">支持色号矩阵 JSON、工坊高清 PNG 和像素预览。其他软件的图纸请只保留方格区并填写格数。白豆和空格要分开。</p>
+        <div id="compare-status" role="status"></div>
+        <p id="compare-mark" hidden></p>
+        <div id="compare-result" hidden>
+          <div>
+            <div id="comparison-art" class="compare-art"></div>
+            <div id="comparison-diff"></div>
+            <div class="actions"><button type="button" id="view-match" class="primary">查看匹配图纸</button><button type="button" id="report-match" class="soft"><i data-icon="download"></i>保存比对结果</button></div>
+          </div>
+          <ol id="matches" aria-label="最相似的图纸"></ol>
+        </div>
+      </div>
+    </div>
+  </dialog>
   <dialog id="shopping" aria-labelledby="shopping-title">
     <div class="dialog-frame">
       <button type="button" class="close icon-only" id="shopping-close" aria-label="关闭合并清单" autofocus><i data-icon="close"></i></button>
@@ -335,7 +409,7 @@
     <div class="board-layout">
       <div class="board-top line-head">
         <button type="button" id="board-back" class="plain" autofocus><i data-icon="left"></i>返回</button>
-        <h2 id="board-title">开始拼豆</h2>
+        <div class="board-heading"><h2 id="board-title">开始拼豆</h2><p id="board-credit"></p></div>
         <a id="board-download" class="plain"><i data-icon="download"></i><span>下载图纸</span></a>
       </div>
       <div class="board-space" id="board-space">

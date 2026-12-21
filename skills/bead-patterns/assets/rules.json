@@ -25,6 +25,7 @@
     {"id":"REV-01","severity":"error","check":"lock_outside_colors","description":"修改范围明确时，只编辑用户点名的部位。以指定底稿为参照，逐格核对可改区之外的色号与空格。","configurable":false},
     {"id":"EXPORT-01","severity":"error","check":"count_conservation","description":"各色数量之和等于非空格数，空格与白豆分开，图例由最终矩阵直接统计。","configurable":false},
     {"id":"EXPORT-02","severity":"manual","check":"visual_review","description":"每五格的深色粗线带浅色边，在全铺深色、浅色和交界处都可循线数格。四边有刻度和行列号。底部清单按粒数降序，同量按色号自然排序。逐格文字、图例和总数均须完整可读。","configurable":false},
+    {"id":"CREDIT-01","severity":"warning","check":"attribution","description":"矩阵检查提示缺少的图纸作者与制图模型。正式导出要求两项齐全，入库时核验 PNG 信息与像素暗水印。","configurable":false},
     {"id":"ARCHIVE-01","severity":"manual","check":"history","description":"保留最终矩阵、参数、色板版本、校验、来源和用户反馈；未获认可的试作不当作偏好。","configurable":false}
   ]
 }

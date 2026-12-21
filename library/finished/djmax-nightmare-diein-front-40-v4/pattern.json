@@ -1,9 +1,11 @@
 {
   "schema": "bead-pattern/v1",
   "id": "djmax-nightmare-diein-front-40-v4",
-  "title": "《Nightmare》 · Diein · 正面站姿  40 格 · 第四版",
+  "title": "《Nightmare》 · Diein · 正面站姿  40 格",
+  "author": "kashimiya",
+  "model": "gpt-6.3-astra",
   "n": 40,
-  "version": 4,
+  "version": "1.0.0",
   "palette": {
     "id": "mard-221-community",
     "version": "1.0.0"
@@ -1715,5 +1717,12 @@
     ]
   ],
   "outline_code": "H16",
-  "created_local_date": "2026-12-15"
+  "created_local_date": "2026-12-15",
+  "work_id": "djmax-nightmare-diein-front-40",
+  "design_revision": "4",
+  "changes": "沿用已公开的定稿，加入版本号、署名和像素暗水印。",
+  "released_on": "2026-12-21",
+  "source_date": "2026-12-15",
+  "source_commit": "6a89b03bad4815598771c8b2f3e48e165b18ee99",
+  "pattern_license": "fufubean-patterns-1.0"
 }

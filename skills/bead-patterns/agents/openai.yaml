@@ -1,4 +1,4 @@
 interface:
   display_name: "拼豆图纸工坊"
   short_description: "将图片、参考图纸或文字需求制作成少配色、可核对用量的高清拼豆图纸"
-  default_prompt: "请用 $bead-patterns 帮我制作一张 MARD 拼豆图纸，先确认所需格数，并按我的图片或参考风格出图。"
+  default_prompt: "请用 $bead-patterns 帮我制作一张 MARD 拼豆图纸，先核对格数、图纸作者和制图模型，只补问缺少的信息，再按我的图片或参考风格出图。"

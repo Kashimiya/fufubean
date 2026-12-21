@@ -4,12 +4,31 @@
 
 ## 公开仓库与本地草稿
 
-公开索引启用 final_only，仅接受已确认的定稿。将下方转换结果保存在 work/，试作归档用 --library work/library/index.json。通过检查并确认后，把 pattern.json、pattern.png、preview.png 复制到 library/finished/ 下以作品 ID 命名的目录，再使用下方 record 命令。后文的待审和历史功能适用于独立工作库。
+公开索引启用 final_only，仅接受已确认且有权发布的版本。将下方转换结果保存在 work/，试作归档用 --library work/library/index.json。公开作品的每个版本各用一个 ID 和目录，保留之前已公开且未撤回的版本。公开索引不接收本地试作。
+
+## 署名与水印
+
+图纸矩阵顶层用 `author` 记录可公开的图纸作者署名，用 `model` 记录实际制图模型。多人或多模型可用顿号分隔，也可写明分工。确实未使用模型时填写“纯手工”。作者限 48 个字符，模型限 80 个字符，均为单行文本。请勿填写账号密码、私人路径或其他不宜公开的信息。
+
+`convert`、`sample-grid` 和 `render` 支持 `--author` 与 `--model`。本次显式参数优先，其次使用矩阵里的值。只有作者缺失时才读取本机默认值。初稿可暂缺，正式渲染前必须补全。渲染成功后，新指定的署名会写回输入矩阵文件，格子保持原样。空白模板免填署名。
+
+如需设置本机默认作者，在本机 Skill 所在仓库创建被 Git 忽略的 `library/preferences.local.json`，内容为 `{"schema":"bead-local-preferences/v1","default_author":"你的公开笔名"}`。独立分发时不要携带此文件。未配置时，由使用者填写自己的署名。
+
+高清 PNG 的页眉显示作者和模型，页尾标注工具。PNG 文件信息中有 `Author`、`Model`、`Software` 等字段。页边留白还保存 6 份像素暗水印，包含作者、模型、fufubean 的 `bead-patterns` Skill 标识、作品 ID、矩阵摘要和草图状态。预览图仅写入文件信息，保留全部原色。
+
+下面第一条命令读取暗水印，第二条同时对照原始矩阵。导出后请执行第二条并打开图片核对可见署名。
+
+```sh
+python skills/bead-patterns/scripts/bead.py read-mark work/my-pattern-v1/pattern.png
+python skills/bead-patterns/scripts/bead.py read-mark work/my-pattern-v1/pattern.png --pattern work/my-pattern-v1/pattern.json
+```
+
+完整定稿应返回 `copies=6`、`metadata=match`，指定矩阵时还应有 `pattern_matches=true`。只去掉 PNG 文字信息可读到 `metadata=absent`。转成 JPEG、平台压缩、缩放或裁掉页边可能令水印失效。水印不加密，可能被伪造。它只能辅助核对来源，不能证明权属、核验每个图像像素或代替转载授权。
 
 ## 图片转图纸
 
 ```powershell
-python skills/bead-patterns/scripts/bead.py convert input.png --size 40 --max-colors 8 --outline none --title "我的图纸" --id my-pattern-v1 --out work/my-pattern-v1/pattern.json
+python skills/bead-patterns/scripts/bead.py convert input.png --size 40 --max-colors 8 --outline none --title "我的图纸" --id my-pattern-v1 --author "图纸作者笔名" --model "实际制图模型" --out work/my-pattern-v1/pattern.json
 python skills/bead-patterns/scripts/bead.py validate work/my-pattern-v1/pattern.json --report work/my-pattern-v1/report.json
 python skills/bead-patterns/scripts/bead.py render work/my-pattern-v1/pattern.json --out work/my-pattern-v1/pattern.png --preview work/my-pattern-v1/preview.png
 ```
@@ -38,6 +57,8 @@ python skills/bead-patterns/scripts/bead.py render work/my-pattern-v1/pattern.js
   "schema": "bead-pattern/v1",
   "id": "tiny-v1",
   "title": "小图示例",
+  "author": "图纸作者笔名",
+  "model": "实际制图模型",
   "n": 3,
   "palette": {"id":"mard-221-community","version":"1.0.0"},
   "max_colors": 3,
@@ -75,6 +96,33 @@ python skills/bead-patterns/scripts/bead.py sample-grid reference.png --size 40 
 
 局部修订按 REV-01 使用上一版的 `reference_pattern` 和本轮的 `editable_regions`，并在同一 `layout_contract` 中加入 `"lock_outside_colors": true`。这样区外每格的色号与空格都必须和底稿一致，任何差异都会阻止正式导出。多处独立修改可分别列出紧凑矩形。
 
+## 图纸版本与发布
+
+图纸的版本号采用语义化版本的三段数字格式。2026 年 12 月 21 日起，当时在架的每款图纸以 `1.0.0` 为基准。此后新作品首次正式发布也从 `1.0.0` 开始。按整数比较各段，`1.10.0` 比 `1.9.0` 新。只为正式版递增，草稿号单独记录在 `design_revision`。编号前已核实的公开稿用当时的稿号和 Git 记录，不杜撰正式版本号。
+
+| 改动 | 示例 | 从 1.2.3 升级 |
+| --- | --- | --- |
+| PATCH 修订 | 纠正错字、漏豆、误标色号或清单错误，保持原设计 | 1.2.4 |
+| MINOR 兼容改进 | 在相同格数和主体布局下优化配色、线条或局部造型 | 1.3.0 |
+| MAJOR 重大改版 | 主体重绘、格数或色板更换，旧进度无法直接沿用 | 2.0.0 |
+
+不同尺寸、不同服装若并列提供，可作为独立作品分别从 1.0.0 开始。同款各版共用 `work_id`，每版的 `id` 唯一，收藏与拼制进度按该 ID 分开。旧路径的 `-v19` 等后缀保留用于兼容老链接。每次发布保存 `version`、`released_on`、`changes` 和 `previous_id`（首次发布除外）。`source_commit` 和 `source_date` 用于指向已经存在的原始公开记录。
+
+本库接受已获公开授权的图纸。先与图纸作者核实[图纸公约](../../../PATTERN-LICENSE.md)、模型、署名和公开范围。取得同意后，在独立目录完成下方操作。独立使用 Skill 制作的其他图纸无需采用公约。首次发布示例沿用前面创建的矩阵，实际发布前将 `work/my-pattern-v1/pattern.json` 中的私人信息清理干净并复制到下列目录。
+
+```sh
+python skills/bead-patterns/scripts/bead.py render library/finished/my-pattern-v1/pattern.json --adopt-terms --out library/finished/my-pattern-v1/pattern.png --preview library/finished/my-pattern-v1/preview.png
+```
+
+下次修改时，另存新矩阵并将 `id` 改成 `my-pattern-v1.0.1`，核对作者和本轮模型。以下命令从上一正式版计算版本、继承 `work_id` 并记录改动，实际发布日默认采用北京时间，可用 `--release-date YYYY-MM-DD` 明确指定。
+
+```sh
+python skills/bead-patterns/scripts/bead.py render library/finished/my-pattern-v1.0.1/pattern.json --previous library/finished/my-pattern-v1/pattern.json --bump patch --changes "修正右脚鞋底的一颗漏豆" --adopt-terms --out library/finished/my-pattern-v1.0.1/pattern.png --preview library/finished/my-pattern-v1.0.1/preview.png
+python skills/bead-patterns/scripts/bead.py record library/finished/my-pattern-v1.0.1/pattern.json --chart library/finished/my-pattern-v1.0.1/pattern.png --preview library/finished/my-pattern-v1.0.1/preview.png --library library/index.json --feedback accepted
+```
+
+首次发布时也要执行下方对应的 `record` 命令，再发布下一版。新版的 `--bump` 可选 `major`、`minor`、`patch`，必须基于最新正式版本。不要覆盖已发布文件或复用版本号。每版都需保留同意记录，公开变更说明中不要写入私人来源和内部反馈。
+
 ## 模板、色板与归档
 
 需要整张高清 PNG 为正方形时，在矩阵顶层设置 `"chart_aspect": "1:1"` 后运行 `render`。每格仍为正方形，底部用豆清单按纸宽分栏。
@@ -91,7 +139,7 @@ python skills/bead-patterns/scripts/bead.py record library/finished/my-pattern-v
 
 ## 作品库页面
 
-图纸的五格线用深芯浅边绘制。用豆表按粒数降序，同量按色号的字母与数字排序。在仓库根目录运行 `python skills/bead-patterns/scripts/reprint_gallery.py` 可以给旧图重排版。脚本从原色号矩阵渲染，把新版下载图放在 `library/prints/` 并更新索引中的 `print_chart`。原版 PNG、历史审阅记录和作品版本号保留不变。
+图纸的五格线用深芯浅边绘制。用豆表按粒数降序，同量按色号的字母与数字排序。在旧矩阵中先核实并补齐作者和制图模型，再在仓库根目录运行 `python skills/bead-patterns/scripts/reprint_gallery.py` 重排版。脚本从原色号矩阵渲染，把新版下载图放在 `library/prints/` 并更新索引中的 `print_chart`。旧版预览缺少对应署名时一并生成 `print_preview`。原版 PNG、历史审阅记录和作品版本号保留不变。已打包的套装需要另行同步包中图纸，内容不匹配的套装会从作品页隐藏。
 
 完整解压作品库，双击 `index.html` 即可搜索、查看各色用量并下载原始 PNG。下载名带作品名、格数和版本。历史版本可以单独浏览。页面不需要账号或网络。
 
@@ -102,10 +150,12 @@ python skills/bead-patterns/scripts/build_gallery.py
 python skills/bead-patterns/scripts/build_gallery.py --archive ../bead-pattern-gallery.zip --approved-archive ../bead-pattern-gallery-approved.zip
 ```
 
-完整包保留试作状态和历史版本。定稿包每款只选一张已确认图纸。新版待确认时，如需保留同款旧定稿，在新版索引条目中填写 `approved_fallback` 为旧版 ID。这样仍能在定稿包和新版详情中下载那张旧图。新版获确认后，定稿包会选新版。没有指定旧定稿的试作不会进入定稿包。
+完整包包含当前版本及已公开且未撤回的历史版本。定稿包每款只选一张已确认的当前图纸。未公开的试作或暂存文件不会进入这两个包。发布前请核对当前数量、变更说明、历史下载和套装中的 PNG。
 
-两个包都只带浏览页面、图标、显示和下载所需的数据、原始高清图纸及许可文件。私藏参考图、制作笔记、源矩阵和本机路径均不打包。Windows 工作仓库自带 `install-gallery-shortcut.ps1`，可为本机桌面建立指向首页的捧花小猫快捷方式，移动仓库后可再运行一次。
+两个包都只带浏览页面、图标、显示和下载所需的数据、原始高清图纸及许可文件。私藏参考图、制作笔记、源矩阵和本机路径均不打包。Windows 工作仓库自带 `install-gallery-shortcut.ps1`，可为本机桌面建立指向首页的工坊快捷方式，移动仓库后可再运行一次。
 
-用户明确撤下一款时，可以在索引为它设置 `gallery_visibility` 为 `archive-only`。色号矩阵和反馈仍可在本地工作仓库追溯，作品页、离线完整包和定稿包都略去该条目。只需保留旧版对照的普通迭代继续使用原先的历史版本状态。
+撤回时，在索引中将对应版本的 `gallery_visibility` 设为 `archive-only`。需要撤回整款时，处理同一 `work_id` 的每条记录。重新生成目录、套装和发布包，并从实际部署目录移出旧版文件、旧下载数据及受影响的旧压缩包，避免原链接继续可下载。保留原始授权和修改记录在本地。公开 Git 历史和他人已保存的副本可能无法收回。
+
+作品库的「图纸比对」只在浏览器本机运行，候选限公开版本。支持色号矩阵、高清 PNG 与格纸区域截图，外部软件的图纸请裁到方格边界并填写每边格数。以原图和输入图占格并集为分母，比较同色占格、轮廓重合及换色后对应的色块分布，尝试旋转、左右镜像与留白对齐。可下载逐格差异和来源记录。图片采色、留空方式和对齐可能有误差，应结合原始矩阵、创作过程和原作资料人工核对，不能仅凭相似度认定权属或抄袭。
 
 部署时把所选包的内容放在静态站点根目录或项目子目录，保留文件结构即可。公开站点可放在 GitHub Pages。想保留私人访问时可选择有登录保护的托管，并将保护范围设为全站，包括 PNG 文件。后续用新包同步站点。生成压缩包本身不会上传或发布文件。

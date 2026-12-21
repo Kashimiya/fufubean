@@ -1,9 +1,11 @@
 {
   "schema": "bead-pattern/v1",
   "id": "djmax-marine-to-jealousy-60-v2",
-  "title": "Marine  ·  To. Jealousy  /  举麦轻唱  60 格  ·  第二版",
+  "title": "Marine  ·  To. Jealousy  /  举麦轻唱  60 格",
+  "author": "kashimiya",
+  "model": "gpt-6.3-astra",
   "n": 60,
-  "version": 2,
+  "version": "1.0.0",
   "palette": {
     "id": "mard-221-community",
     "version": "1.0.0"
@@ -3753,5 +3755,12 @@
     ]
   ],
   "outline_code": "C29",
-  "created_local_date": "2026-12-19"
+  "created_local_date": "2026-12-19",
+  "work_id": "djmax-marine-to-jealousy-60",
+  "design_revision": "2",
+  "changes": "沿用已公开的定稿，加入版本号、署名和像素暗水印。",
+  "released_on": "2026-12-21",
+  "source_date": "2026-12-19",
+  "source_commit": "b6fa5b0e0c9f3c77f47d443dedff3ec2f58b5a48",
+  "pattern_license": "fufubean-patterns-1.0"
 }

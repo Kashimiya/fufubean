@@ -2,8 +2,10 @@
   "schema": "bead-pattern/v1",
   "id": "kobaryo-32-classic-outline-glasses-v19",
   "title": "Kobaryo · 经典扎染 · 封面版",
+  "author": "kashimiya",
+  "model": "gpt-6.3-astra",
   "n": 32,
-  "version": 19,
+  "version": "1.0.0",
   "palette": {
     "id": "mard-221-community",
     "version": "1.0.0"
@@ -1119,5 +1121,12 @@
       null
     ]
   ],
-  "created_local_date": "2026-12-15"
+  "created_local_date": "2026-12-15",
+  "work_id": "kobaryo-32-classic-outline-glasses",
+  "design_revision": "19",
+  "changes": "采用封面造型 B 版并调整眼镜，加入署名和版本号。",
+  "released_on": "2026-12-21",
+  "source_date": "2026-12-15",
+  "source_commit": "3089f73ca993b6e748a442c24b6f0fb2f3ccae8c",
+  "pattern_license": "fufubean-patterns-1.0"
 }

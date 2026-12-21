@@ -25,7 +25,7 @@ import build_workshop_icon as icons
 def parse_catalog(js):
     entries = {}
     for line in js.decode("utf-8").splitlines():
-        if line.startswith("window.BEAD_"):
+        if line.startswith(("window.BEAD_CATALOG = ", "window.BEAD_SETS = ")):
             key, value = line.removesuffix(";").split(" = ", 1)
             entries[key] = json.loads(value)
     return entries["window.BEAD_CATALOG"], entries["window.BEAD_SETS"]
@@ -49,7 +49,7 @@ class GalleryTest(unittest.TestCase):
         cls.records, cls.sets = parse_catalog((ROOT / "gallery/catalog.js").read_bytes())
         library = gallery.read_json(ROOT / "library/index.json")
         cls.entries = {p["id"]: p for p in library["patterns"]
-                       if p.get("gallery_visibility") != "archive-only"}
+                       if gallery.versions.public_entry(p)}
 
     def test_every_cell_matches_the_source_grid(self):
         self.assertEqual(len(self.records), len(self.entries))

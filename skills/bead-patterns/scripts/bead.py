@@ -19,6 +19,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
 
 SKILL = Path(__file__).resolve().parents[1]
+if __package__:
+    from . import bead_credits as credits
+    from . import bead_versions as versions
+else:
+    # Also support use through runpy and the installed Skill's directory link.
+    if str(SKILL / 'scripts') not in sys.path:
+        sys.path.insert(0, str(SKILL / 'scripts'))
+    import bead_credits as credits
+    import bead_versions as versions
+
 DEFAULT_PALETTE = SKILL / 'assets/palettes/mard-221.v1.json'
 TEMPLATE = json.loads((SKILL / 'assets/template.json').read_text('utf-8'))
 RULES = json.loads((SKILL / 'assets/rules.json').read_text('utf-8'))
@@ -262,8 +272,7 @@ def articulation_points(grid):
 
 
 def matrix_hash(pattern):
-    value = {'grid': pattern['grid'], 'palette': pattern['palette']}
-    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    return credits.matrix_hash(pattern)
 
 
 def compare_layout(pattern, reference, contract):
@@ -313,6 +322,11 @@ def validate_pattern(pattern, palette, pattern_path=None, allow_empty=False):
         warnings.append({'rule': rule, 'message': message, **details})
     if pattern.get('schema') != SCHEMA:
         error('GRID-01', '不支持的矩阵格式。')
+    if not allow_empty:
+        try:
+            report.update(credits.required(pattern))
+        except ValueError as exc:
+            warning('CREDIT-01', str(exc) + ' 定稿导出和入库前须补全。')
     n = pattern.get('n')
     grid = pattern.get('grid')
     if type(n) is not int or not 1 <= n <= 300:
@@ -525,6 +539,12 @@ def save_png(image,path,metadata=None):
 
 
 def render_chart(pattern,palette,out,cell=None,explicit_font=None,draft=False,pattern_path=None,template=False):
+    if not template:
+        credits.apply(pattern)
+        versions.apply(pattern)
+    attributed = not template and (not draft or all(pattern.get(k) for k in credits.FIELDS))
+    if attributed:
+        credits.required(pattern)
     report=validate_pattern(pattern,palette,pattern_path,allow_empty=template)
     if not report['passed'] and not draft:
         raise ValueError('图纸未通过检查，未生成最终PNG：'+ '; '.join(e['message'] for e in report['errors']))
@@ -557,12 +577,26 @@ def render_chart(pattern,palette,out,cell=None,explicit_font=None,draft=False,pa
         raise ValueError('图片过大，请降低每格像素或格数。')
     image=Image.new('RGB',(width,height),'white');draw=ImageDraw.Draw(image)
     title=pattern.get('title','拼豆图纸')+(' · 空白模板' if template else '')
+    if attributed:
+        title=re.sub(r'\s*·\s*第[一二三四五六七八九十百0-9]+版(?=\s*(?:·|$))','',title).strip()
+        title+='  ·  '+versions.label(pattern)
     draw.text((margin,44),title,font=fit_text(draw,title,width-margin*2,58,True,explicit_font),fill='#20282F')
     subtitle=f"{n} × {n} 格    MARD 221    {report['colors_used']} 色    共 {report['total_beads']:,} 粒"
     # Other brands are supported through custom palette JSON.
     subtitle=subtitle.replace('MARD 221',f"{palette.get('brand',palette['id'])} {palette['count']}")
     draw.text((margin,131),subtitle,font=font(31,explicit=explicit_font),fill='#52606B')
-    draw.text((margin,184),'逐格按色号放豆  ·  每 5 格为一个计数区',font=font(26,explicit=explicit_font),fill='#697680')
+    hint='逐格按色号放豆  ·  每 5 格为一个计数区'
+    draw.text((margin,184),hint,font=font(26,explicit=explicit_font),fill='#697680')
+    if attributed:
+        left_width=max(draw.textlength(subtitle,font=font(31,explicit=explicit_font)),
+                       draw.textlength(hint,font=font(26,explicit=explicit_font)))
+        available=width-2*margin-left_width-60
+        for key,y in [('author',131),('model',184)]:
+            text=f"{credits.FIELDS[key][0]}   {pattern[key]}"
+            face=fit_text(draw,text,available,29 if key=='author' else 26,key=='author',explicit_font)
+            if draw.textlength(text,font=face)>available:
+                raise ValueError('署名行超出版面，请缩短作者名或模型标识。')
+            draw.text((width-margin,y),text,font=face,fill='#484064' if key=='author' else '#5D6676',anchor='ra')
     for r,row in enumerate(pattern['grid']):
         for c,code in enumerate(row):
             fill=palette['lookup'][code]['hex'] if code is not None else TEMPLATE['blank_fill']
@@ -599,15 +633,28 @@ def render_chart(pattern,palette,out,cell=None,explicit_font=None,draft=False,pa
     note_y=footer_y+82+legend_rows*136+19
     notes=[f"空格不放豆；标有白色色号的格子需要放豆。  ·  色板参考 v{palette['version']}",
            '屏幕颜色仅供参考，请以实物色卡为准。此图为阅读图纸，非 1:1 底板打印图。']
+    label='使用 fufubean · bead-patterns Skill 制作'
+    if pattern.get('pattern_license')==versions.TERMS:
+        label='非商业使用 · 转载须事先获准并署名   /   '+label
+    elif pattern.get('pattern_license')=='MIT':
+        label='MIT   /   '+label
+    label_font=font(23,True,explicit_font)
     for i,line in enumerate(notes):
-        draw.text((margin,note_y+i*42),line,font=fit_text(draw,line,width-margin*2,25,False,explicit_font),fill='#697680')
+        reserved=draw.textlength(label,font=label_font)+30 if i==1 and attributed else 0
+        draw.text((margin,note_y+i*42),line,font=fit_text(draw,line,width-margin*2-reserved,25,False,explicit_font),fill='#697680')
+    attribution={}
+    if attributed:
+        draw.text((width-margin,note_y+42),label,font=label_font,fill='#645487',anchor='ra')
+        attribution=credits.metadata(pattern)
+        attribution.update(Title=title,watermark=credits.MARK_VERSION)
+        credits.embed(image,credits.mark(pattern,report['matrix_sha256'],draft))
     if draft:
-        draw.rectangle((width//2-300,105,width//2+300,177),fill='#FFE0DA')
-        draw.text((width//2,139),'草图 · 未完成校验',font=font(36,True,explicit_font),fill='#A12B25',anchor='mm')
+        draw.rectangle((margin,120,margin+590,177),fill='#FFE0DA')
+        draw.text((margin+295,147),'草图 · 未完成校验',font=font(36,True,explicit_font),fill='#A12B25',anchor='mm')
     save_png(image,out,{'pattern_id':pattern['id'],'matrix_sha256':report['matrix_sha256'],
                         'palette':json.dumps(palette['key']), 'total_beads':report['total_beads'],
                         'colors_used':report['colors_used'],'draft':str(draft).lower(),
-                        'sheet_style':TEMPLATE['sheet_style'],'legend_codes':json.dumps(colors)})
+                        'sheet_style':TEMPLATE['sheet_style'],'legend_codes':json.dumps(colors),**attribution})
     return report
 
 
@@ -618,8 +665,10 @@ def render_preview(pattern,palette,out,scale=24):
         for c,code in enumerate(row):
             if code is not None:
                 pixels[c,r]=tuple(palette['lookup'][code]['rgb'])
-    save_png(im.resize((n*scale,n*scale),Image.Resampling.NEAREST),out,
-             {'matrix_sha256':matrix_hash(pattern),'palette':json.dumps(palette['key'])})
+    info={'matrix_sha256':matrix_hash(pattern),'palette':json.dumps(palette['key'])}
+    if all(pattern.get(k) for k in credits.FIELDS):
+        info.update(credits.metadata(pattern))
+    save_png(im.resize((n*scale,n*scale),Image.Resampling.NEAREST),out,info)
 
 
 def render_palette(palette,out,explicit_font=None):
@@ -654,6 +703,7 @@ def record_pattern(pattern_path,chart,preview,library_path,palette,feedback='unr
     pattern_path=Path(pattern_path).resolve();chart=Path(chart).resolve();preview=Path(preview).resolve()
     library_path=Path(library_path).resolve();repo=library_path.parent.parent
     pattern=read_json(pattern_path);report=validate_pattern(pattern,palette,pattern_path)
+    attribution=credits.required(pattern)
     if not report['passed']:
         raise ValueError('未通过校验，不能记录为最终图纸。')
     for path in [pattern_path,chart,preview]:
@@ -662,21 +712,23 @@ def record_pattern(pattern_path,chart,preview,library_path,palette,feedback='unr
     with Image.open(chart) as im:
         if im.info.get('matrix_sha256') != report['matrix_sha256'] or im.info.get('draft')!='false':
             raise ValueError('PNG与最终矩阵不一致，或仍是草图。')
+        credits.check_chart(im,pattern,report['matrix_sha256'])
         if pattern.get('chart_aspect')=='1:1' and im.width!=im.height:
             raise ValueError('此图纸指定了正方形版面，请重新导出高清 PNG。')
     with Image.open(preview) as im:
-        if im.info.get('matrix_sha256') != report['matrix_sha256']:
-            raise ValueError('预览图与最终矩阵不一致。')
+        credits.check_preview(im,pattern,report['matrix_sha256'])
     if feedback not in ['unreviewed','accepted','saved','needs-revision','not-selected']:
         raise ValueError('未知反馈状态。')
     index=read_json(library_path) if library_path.exists() else {'schema':'bead-library/v1','patterns':[]}
-    entry={'id':pattern['id'],'title':pattern['title'],'n':pattern['n'],'palette':pattern['palette'],
+    entry={'id':pattern['id'],'title':pattern['title'],**attribution,'n':pattern['n'],'palette':pattern['palette'],
            'max_colors':pattern['max_colors'],'colors_used':report['colors_used'],'total_beads':report['total_beads'],
            'outline':pattern.get('outline','none'),'tags':pattern.get('tags',[]),'mode':pattern.get('brief',{}).get('mode','unknown'),
            'matrix_sha256':report['matrix_sha256'],'pattern':pattern_path.relative_to(repo).as_posix(),
            'chart':chart.relative_to(repo).as_posix(),'preview':preview.relative_to(repo).as_posix(),
            'feedback':feedback,'notes':pattern.get('review_notes',[]),'sources':pattern.get('brief',{}).get('sources',[])}
+    entry.update(versions.fields(pattern))
     if index.get('final_only'):
+        versions.validate(pattern,public=True)
         folder = repo / 'library' / 'finished' / pattern['id']
         if (feedback != 'accepted' or folder.parent != repo / 'library' / 'finished'
                 or [pattern_path, chart, preview] != [folder / name for name in ('pattern.json','pattern.png','preview.png')]):
@@ -686,6 +738,17 @@ def record_pattern(pattern_path,chart,preview,library_path,palette,feedback='unr
     existing=next((item for item in index['patterns'] if item['id']==entry['id']),None)
     if existing and existing['matrix_sha256']!=entry['matrix_sha256']:
         raise ValueError('同ID已有不同图纸；请增加版本号，不覆盖历史。')
+    if index.get('final_only'):
+        if not existing:
+            versions.check_next(entry,index['patterns'])
+        elif (versions.fields(existing)!=versions.fields(entry) or credits.required(existing)!=attribution):
+            raise ValueError('已发布版的署名或版本记录不可改写，请创建新的修订版。')
+        if entry.get('previous_id'):
+            prev=next(p for p in index['patterns'] if p['id']==entry['previous_id'])
+            if prev.get('series'):
+                entry['series']=prev['series']
+        elif pattern.get('series'):
+            entry['series']=pattern['series']
     if existing:
         # Re-running record must not erase a later explicit user review.
         entry={**existing, **entry, 'feedback':existing.get('feedback',feedback)}
@@ -709,7 +772,34 @@ def main(argv=None):
     blank=sub.add_parser('template');blank.add_argument('--size',type=int,required=True);blank.add_argument('--out',required=True);blank.add_argument('--cell',type=int)
     atlas=sub.add_parser('palette-chart');atlas.add_argument('--out',required=True)
     record=sub.add_parser('record');record.add_argument('pattern');record.add_argument('--chart',required=True);record.add_argument('--preview',required=True);record.add_argument('--library',required=True);record.add_argument('--feedback',default='unreviewed')
+    for command in (convert,sample,render):
+        command.add_argument('--author',help='图纸作者的公开署名，优先于矩阵和本机默认值')
+        command.add_argument('--model',help='实际制图模型，可填多个。没有使用模型请写“纯手工”')
+    render.add_argument('--previous',type=Path,help='上一正式版的 pattern.json，须使用不同 ID')
+    render.add_argument('--bump',choices=versions.BUMP,help='按语义化版本规则递增')
+    render.add_argument('--changes',help='本版对外可见的改动说明')
+    render.add_argument('--release-date',help='实际发布日期 YYYY-MM-DD')
+    render.add_argument('--adopt-terms',action='store_true',help='图纸作者明确同意采用 fufubean 图纸使用公约后使用')
+    inspect=sub.add_parser('read-mark',help='独立读取图纸像素暗水印，与 PNG 信息及可选的矩阵对照')
+    inspect.add_argument('chart')
+    inspect.add_argument('--pattern',help='对照原始 pattern.json 的署名、模型、ID 和矩阵摘要')
     args=parser.parse_args(argv)
+    if args.command=='read-mark':
+        with Image.open(args.chart) as image:
+            result=credits.read_mark(image)
+        if args.pattern:
+            original=read_json(args.pattern)
+            result['pattern_matches']=result['watermark']==credits.mark(original,matrix_hash(original))
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        return 2 if result['metadata']=='conflict' or result.get('pattern_matches') is False else 0
+    def prepare_credits(pattern):
+        credits.apply(pattern,author=args.author,model=args.model)
+        try:
+            credits.required(pattern)
+        except ValueError as exc:
+            print(f'署名提醒：{exc} 正式导出前须补全。',file=sys.stderr)
+        else:
+            print(f"请核对公开署名：图纸作者 {pattern['author']} · 制图模型 {pattern['model']}",file=sys.stderr)
     palette=load_palette(args.palette,args.overrides)
     if args.command=='validate':
         report=validate_pattern(read_json(args.pattern),palette,args.pattern)
@@ -728,6 +818,7 @@ def main(argv=None):
             image=remove_edge_background(image,args.remove_bg,args.bg_tolerance)
         pattern=image_to_pattern(image,args.size,palette,args.max_colors,args.pixel_art,args.alpha_threshold,args.outline,args.outline_code,args.allow_codes.split(',') if args.allow_codes else None,args.keep_largest)
         pattern.update(id=args.id,title=args.title,brief={'mode':'image','source_sha256':hashlib.sha256(Path(args.image).read_bytes()).hexdigest(),'background_removed':bool(args.remove_bg),'created_local_date':datetime.now().astimezone().date().isoformat()})
+        prepare_credits(pattern)
         write_json(args.out,pattern)
         report=validate_pattern(pattern,palette,args.out);write_json(Path(args.out).with_suffix('.report.json'),report)
         print(json.dumps({'pattern':args.out,'passed':report['passed'],'colors':report.get('colors_used'),'beads':report.get('total_beads'),'errors':report['errors']},ensure_ascii=False));return 0
@@ -735,11 +826,36 @@ def main(argv=None):
         if not 1<=args.size<=300:raise ValueError('格数须为1至300。')
         with Image.open(args.image) as source:
             pattern=sample_grid(source,args.size,args.box,read_json(args.mask),palette,args.max_colors)
+        prepare_credits(pattern)
         pattern['review_status']='needs-reference-review';write_json(args.out,pattern);print(args.out);return 0
     if args.command=='render':
         pattern=read_json(args.pattern)
+        before=pattern.copy()
+        prepare_credits(pattern)
+        previous=None
+        if args.previous:
+            if any(Path(p).resolve().parent==args.previous.resolve().parent
+                   for p in (args.pattern,args.out,args.preview) if p):
+                raise ValueError('请把新版本放在独立目录，避免覆盖旧版。')
+            previous=read_json(args.previous)
+        versions.apply(pattern,previous=previous,change=args.bump,changes=args.changes,
+                       released_on=args.release_date,adopt=args.adopt_terms)
+        # Published directories are immutable. Catch accidental in-place edits
+        # before either PNG or the matrix is written, not just at record time.
+        for path in (args.pattern,args.out,args.preview,args.report):
+            if not path:
+                continue
+            folder=Path(path).resolve().parent
+            index=folder.parent.parent/'index.json'
+            if folder.parent.name=='finished' and index.is_file():
+                existing=next((r for r in read_json(index)['patterns'] if r['id']==folder.name),None)
+                if existing and versions.public_entry(existing) and (args.draft or pattern['id']!=existing['id']
+                        or matrix_hash(pattern)!=existing['matrix_sha256'] or versions.fields(pattern)!=versions.fields(existing)
+                        or credits.required(pattern)!=credits.required(existing)):
+                    raise ValueError('已发布的图纸不可就地改写。请用新 ID、新目录和 --previous 创建下一版。')
         report=render_chart(pattern,palette,args.out,args.cell,args.font,args.draft,args.pattern)
         if args.preview:render_preview(pattern,palette,args.preview)
+        if before!=pattern:write_json(args.pattern,pattern)
         if args.report:write_json(args.report,report)
         print(json.dumps({'out':args.out,'passed':report['passed'],'total_beads':report['total_beads'],'colors_used':report['colors_used']},ensure_ascii=False));return 0
     if args.command=='template':

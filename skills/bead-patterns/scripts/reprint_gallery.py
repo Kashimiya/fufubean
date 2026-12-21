@@ -14,6 +14,10 @@ def current(path, pattern, counts):
     if not path.is_file():
         return False
     with Image.open(path) as im:
+        try:
+            bead.credits.check_chart(im, pattern, bead.matrix_hash(pattern))
+        except ValueError:
+            return False
         return (im.info.get('sheet_style') == bead.TEMPLATE['sheet_style'] and
                 im.info.get('pattern_id') == pattern['id'] and
                 im.info.get('draft') == 'false' and
@@ -37,10 +41,27 @@ def reprint(root):
         if not all(p.is_relative_to(root) for p in (pp, original)):
             raise ValueError(f'作品路径超出仓库 {pid}')
         p = bead.read_json(pp)
+        entry.update(bead.credits.required(p))
         report = bead.validate_pattern(p, palette, pp)
         if (not report['passed'] or p['id'] != pid or report['matrix_sha256'] != entry['matrix_sha256']
                 or report['total_beads'] != entry['total_beads'] or report['colors_used'] != entry['colors_used']):
             raise ValueError(f'索引与矩阵不一致 {pid}')
+        # Old preview files may predate the credit fields. Keep their original
+        # scale and files, even when only the chart attribution has changed.
+        preview = (root / entry['preview']).resolve()
+        if not preview.is_relative_to(root):
+            raise ValueError(f'预览路径超出仓库 {pid}')
+        with Image.open(preview) as im:
+            if (im.info.get('matrix_sha256') != entry['matrix_sha256'] or
+                    im.width != im.height or im.width % p['n']):
+                raise ValueError(f'预览与矩阵不一致 {pid}')
+            try:
+                bead.credits.check_preview(im, p, entry['matrix_sha256'])
+                entry.pop('print_preview', None)
+            except ValueError:
+                target = root / 'library/prints' / style / (pid + '-preview.png')
+                bead.render_preview(p, palette, target, scale=im.width // p['n'])
+                entry['print_preview'] = target.relative_to(root).as_posix()
         if current(original, p, report['counts']):
             entry.pop('print_chart', None)
             entry.pop('print_style', None)

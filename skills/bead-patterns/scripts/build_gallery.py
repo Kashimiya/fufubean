@@ -7,15 +7,26 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import sys
 from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from PIL import Image
 
+if __package__:
+    from . import bead_credits as credits
+    from . import bead_versions as versions
+else:
+    if str(Path(__file__).resolve().parent) not in sys.path:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import bead_credits as credits
+    import bead_versions as versions
+
 ROOT = Path(__file__).resolve().parents[3]
 INTERFACE = ('index.html', 'gallery/app.js', 'gallery/style.css', 'gallery/workshop.ico',
              'gallery/scenery.js', 'gallery/theater.js', 'gallery/board.js', 'gallery/drop.js',
-             'gallery/brand.svg', 'LICENSE',
+             'gallery/brand.svg', 'gallery/editions.js', 'gallery/compare.js',
+             'gallery/editions.css', 'PATTERN-LICENSE.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md',
              'skills/bead-patterns/assets/palettes/LICENSE-HansBug.txt')
 # Only these public releases may be included in distributable galleries.
 SETS = {
@@ -47,8 +58,7 @@ SERIES_FOR_STANDALONE = {
 def read_json(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 
-def family(identifier):
-    return re.sub(r'-v[0-9]+$', '', identifier)
+family = versions.family
 
 def public_path(root, filename):
     path = (root / filename).resolve()
@@ -85,21 +95,45 @@ def artwork(grid, preview_path):
     # The viewer needs the original (left, top) to put the sprite back on its board.
     return 'data:image/png;base64,' + base64.b64encode(data.getvalue()).decode('ascii'), colors, sprite.size, bounds[:2]
 
+def verify_credits(entry, pattern, chart, preview):
+    fields = credits.required(pattern)
+    if entry['id'] != pattern['id'] or any(entry.get(k) != v for k, v in fields.items()):
+        raise ValueError(f'索引和矩阵的作品 ID 或署名不一致：{entry["id"]}')
+    if credits.matrix_hash(pattern) != entry['matrix_sha256']:
+        raise ValueError(f'索引与色号矩阵不一致：{entry["id"]}')
+    with Image.open(chart) as sheet:
+        credits.check_chart(sheet, pattern, entry['matrix_sha256'])
+    with Image.open(preview) as thumb:
+        credits.check_preview(thumb, pattern, entry['matrix_sha256'])
+    return fields
+
 def collect(root):
-    entries = read_json(root / 'library/index.json')['patterns']
+    root = Path(root).resolve()
+    library = read_json(root / 'library/index.json')
+    entries = library['patterns']
     collection_names = {p.parent.name: read_json(p).get('title', '')
                         for p in (root / 'library/collections').glob('*/collection.json')}
-    referenced = set()
     latest = {}
+    seen = set()
+    ids = set()
     records = []
     for order, entry in enumerate(entries):
-        if entry.get('gallery_visibility') == 'archive-only':
+        if not versions.public_entry(entry):
             continue
         pid = entry['id']
         pattern = read_json(public_path(root, entry['pattern']))
-        suffix = re.search(r'-v([0-9]+)$', pid)
-        version = int(pattern.get('version') or (suffix[1] if suffix else 1))
-        current_family = family(pid)
+        if versions.withdrawn(pattern):
+            continue
+        versions.validate(pattern, public=True)
+        if versions.fields(entry) != versions.fields(pattern):
+            raise ValueError(f'索引与图纸的版本说明不一致：{pid}')
+        current_family = entry['work_id']
+        key = versions.key(entry)
+        edition_id = (current_family,'legacy-'+str(entry['design_revision']) if entry.get('legacy') else entry['version'])
+        if pid in ids or edition_id in seen:
+            raise ValueError(f'作品 ID 或同一作品的版本号重复：{pid}')
+        seen.add(edition_id)
+        ids.add(pid)
         coll = entry.get('collection') or pattern.get('collection', '')
         series = entry.get("series") or SERIES.get(family(coll)) or SERIES_FOR_STANDALONE.get(current_family)
         if not series:
@@ -113,7 +147,8 @@ def collect(root):
                     raise ValueError(f'新版图纸与作品矩阵或版式不符：{pid}')
         if chart.suffix.lower() != '.png':
             raise ValueError(f'图纸须为 PNG：{pid}')
-        preview = public_path(root, entry['preview'])
+        preview = public_path(root, entry.get('print_preview', entry['preview']))
+        fields = verify_credits(entry, pattern, chart, preview)
         thumbnail, colors, sprite_size, origin = artwork(pattern['grid'], preview)
         if sum(c[2] for c in colors) != entry['total_beads'] or len(colors) != entry['colors_used']:
             raise ValueError(f'图纸与索引用豆数量不一致：{pid}')
@@ -121,16 +156,18 @@ def collect(root):
         title = re.sub(r'\s*·\s*第[一二三四五六七八九十百0-9]+版$', '', title)
         # The card, detail view and download filename already include the grid size.
         title = re.sub(rf'\s+{entry["n"]}\s*格$', '', title)
-        date = entry.get('saved_local_date') or entry.get('accepted_local_date') or pattern.get('brief', {}).get('created_local_date') or pattern.get('created_local_date', '')
+        date = entry.get('accepted_local_date') or entry.get('saved_local_date') or entry['released_on']
+        if entry.get('previous_id') or entry.get('legacy'):
+            date = entry['released_on']
         feedback = 'example' if entry.get('example') else entry.get('feedback', 'unreviewed')
         status = entry.get('production_status') or pattern.get('production_status')
-        eligible = feedback in ('accepted','unreviewed','saved','example') and status not in ('superseded','history-only') and not entry.get('superseded_by')
+        eligible = not entry.get('legacy') and status not in ('superseded','history-only','withdrawn') and not entry.get('superseded_by')
         if eligible:
-            latest[current_family] = max(version, latest.get(current_family, 0))
-            referenced.update(parent for parent in (entry.get('revision_of'), pattern.get('revision_of')) if parent)
+            latest[current_family] = max(key, latest.get(current_family, ()))
         tags = entry.get('tags') or []
-        records.append(dict(id=pid, title=title, series=series, n=entry['n'], qty=entry['total_beads'],
-                            colors=colors, tags=tags, version=version, date=date, feedback=feedback,
+        records.append(dict(id=pid, title=title, series=series, **fields, n=entry['n'], qty=entry['total_beads'],
+                            colors=colors, tags=tags, **versions.fields(entry), date=date, feedback=feedback,
+                            matrix_sha256=entry['matrix_sha256'],
                             current=eligible, thumb=thumbnail, width=sprite_size[0], height=sprite_size[1],
                             origin=origin, chart=chart.relative_to(root).as_posix(), order=order))
         if entry.get('approved_fallback'):
@@ -138,8 +175,7 @@ def collect(root):
         if status == 'published' and feedback == 'unreviewed':
             records[-1]['published'] = True
     for record in records:
-        pid = record['id']
-        record['current'] = record['current'] and pid not in referenced and record['version'] == latest[family(pid)]
+        record['current'] = record['current'] and versions.key(record) == latest[record['work_id']]
     return records
 
 def replace_if_different(dest, data):
@@ -156,6 +192,7 @@ def replace_if_different(dest, data):
 
 def public_sets(root, records):
     """Match each set to the exact public charts it ships, in ZIP order."""
+    root = Path(root).resolve()
     charts = {Path(r['offline']).stem: r['id'] for r in records if r['current'] and r['feedback'] == 'accepted'}
     result = []
     for key, title in SETS.items():
@@ -179,9 +216,13 @@ def public_sets(root, records):
                                materials=materials.as_posix(), bytes=(root / bundle).stat().st_size))
     return result
 
-def catalog_bytes(records, sets):
+def catalog_bytes(records, sets, *, portable=False, root=ROOT):
     source = '// Generated from library/index.json by build_gallery.py.\n'
-    for key, data in [('BEAD_CATALOG', records), ('BEAD_SETS', sets)]:
+    if portable:
+        source += 'window.BEAD_PORTABLE = true;\n'
+    agreement = root / 'PATTERN-LICENSE.md'
+    terms = agreement.read_text(encoding='utf-8-sig') if agreement.is_file() else ''
+    for key, data in [('BEAD_CATALOG', records), ('BEAD_SETS', sets), ('BEAD_TERMS', terms)]:
         source += f'window.{key} = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
     return source.encode('utf-8')
 
@@ -195,8 +236,8 @@ def approved(records):
             selected.append(r)
         elif r.get('approved_fallback'):
             prior = by_id.get(r['approved_fallback'])
-            if (not prior or prior['feedback'] != 'accepted' or family(prior['id']) != family(r['id'])
-                    or prior['version'] >= r['version']):
+            if (not prior or prior['feedback'] != 'accepted' or prior['work_id'] != r['work_id']
+                    or versions.key(prior) >= versions.key(r)):
                 raise ValueError(f'找不到该款已确认的保留版本：{r["id"]}')
             selected.append(dict(prior, current=True))
     return selected
@@ -214,7 +255,7 @@ def refresh(root):
         script = b'document.currentScript.beadPNG="' + base64.b64encode(png) + b'";\n'
         replace_if_different(root / r['offline'], script)
     # Publish the catalogue after every shard it refers to is available.
-    replace_if_different(root / 'gallery/catalog.js', catalog_bytes(records, public_sets(root, records)))
+    replace_if_different(root / 'gallery/catalog.js', catalog_bytes(records, public_sets(root, records), root=root))
     return records
 
 def package(root, archive, records):
@@ -231,7 +272,7 @@ def package(root, archive, records):
         expected = {}
         with ZipFile(pending, 'w', ZIP_DEFLATED) as z:
             for name in names:
-                data = catalog_bytes(records, sets) if name == catalog else (root / name).read_bytes()
+                data = catalog_bytes(records, sets, portable=True, root=root) if name == catalog else (root / name).read_bytes()
                 expected[name] = hashlib.sha256(data).digest()
                 info = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
                 info.compress_type = ZIP_DEFLATED

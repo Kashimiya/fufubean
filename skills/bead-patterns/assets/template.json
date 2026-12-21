@@ -1,7 +1,7 @@
 {
   "schema": "bead-chart-template/v1",
   "name": "清晰格纸",
-  "sheet_style": "contrast-grid-v2",
+  "sheet_style": "contrast-grid-v4-versions",
   "square": true,
   "presets": [29, 40, 50, 52, 60, 80, 100],
   "cell_px": 56,

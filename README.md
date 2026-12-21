@@ -2,7 +2,7 @@
 
 用 **[bead-patterns](skills/bead-patterns/SKILL.md)** 让 Codex 把照片、像素画或文字想法做成可以照着拼的 MARD 图纸。每格标色号，每五格加粗，图纸底部列出各色用量和总粒数。
 
-想直接挑一张来拼？[打开作品库](https://kashimiya.github.io/fufubean/) · [浏览系列套装](https://kashimiya.github.io/fufubean/#scope=sets)
+想直接挑一张来拼？[打开作品库](https://kashimiya.github.io/fufubean/) · [系列套装](https://kashimiya.github.io/fufubean/#scope=sets) · [历史版本](https://kashimiya.github.io/fufubean/#scope=history) · [图纸比对](https://kashimiya.github.io/fufubean/#compare)
 
 ## 安装 Skill
 
@@ -40,6 +40,8 @@ ln -s "$PWD/skills/bead-patterns" "$skills_dir/bead-patterns"
 
 默认使用 MARD 221 社区参考色板。导出前会检查色号、用量和单件连通性。空格不放豆，H2 白豆计入用量。实物颜色请核对色卡，打印前请确认底板钉距。
 
+**定稿前请核对图纸作者和制图模型。** 作者可用笔名。两项信息会出现在作品库、图纸页眉和 PNG 文件信息中。高清图纸的页边还写有可读取的像素暗水印，标注作者、模型与制作工具。详见[署名与水印核验](skills/bead-patterns/references/commands.md#署名与水印)。署名不代表已经获得原作或图纸的转载许可。
+
 [命令行用法与矩阵格式](skills/bead-patterns/references/commands.md) · [制图规则](skills/bead-patterns/references/rules.md) · [色板说明](skills/bead-patterns/references/palettes.md)
 
 ## 作品库
@@ -48,10 +50,12 @@ ln -s "$PWD/skills/bead-patterns" "$skills_dir/bead-patterns"
 
 按角色、系列、格数或色号搜索，点「开始拼豆」逐色高亮并记录进度。收藏多款后可合并用豆清单、导出 CSV。收藏和进度保存在当前浏览器。
 
+点击版本号可查看发布时间、改动说明和对应公开记录，逐格对照并下载喜欢的版本。[试试 Kobaryo 水手服的版本记录](https://kashimiya.github.io/fufubean/#art=kobaryo-32-sailor-outline-glasses-v19&editions=1)。图纸比对在浏览器本机运行，支持色号矩阵和图片，结果仅供人工复核。
+
 <details>
 <summary>维护自己的作品库</summary>
 
-草稿放在 `work/`，私人参考放在 `private-inputs/`，两者都由 Git 忽略。公开定稿放在 `library/finished/<id>/`，按[归档说明](skills/bead-patterns/references/commands.md)写入公开索引。
+草稿放在 `work/`，私人参考放在 `private-inputs/`，两者都由 Git 忽略。每一正式版单独保存在 `library/finished/<id>/`，按[版本与归档说明](skills/bead-patterns/references/commands.md#图纸版本与发布)记录变更并保留旧版。
 
 手动修改索引后运行下列命令，刷新目录并核对格位、用量、下载文件和离线包。
 
@@ -64,4 +68,8 @@ python -m unittest discover -s tests
 
 </details>
 
-代码采用 [MIT 许可](LICENSE)。色板、角色及改编作品另见[第三方资料与权利说明](THIRD_PARTY_NOTICES.md)。
+## 许可
+
+**代码与 Skill** 采用 [MIT 许可](LICENSE)，允许商业使用和闭源二次开发，分发时请保留原许可及版权声明。使用工具独立创作的图纸由作者自行决定授权方式。
+
+**作品库图纸** 自 2026 年 12 月 21 日起按各版标注授权。采用[图纸使用公约](PATTERN-LICENSE.md)的图纸可免费非商业拼制。转载须事先取得图纸作者同意，标注原作者和 fufubean 的 `bead-patterns` Skill。捧花小猫沿用 MIT。商业项目使用代码时请另行核对图纸、图标、角色及素材的权利，详见[第三方资料与权利说明](THIRD_PARTY_NOTICES.md)。
