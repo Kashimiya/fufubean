@@ -34,16 +34,16 @@
       if (!d.motion) d.motion = matches("(prefers-reduced-motion: reduce)") ? "off" : "on";
     })();
   </script>
-  <link rel="stylesheet" href="gallery/style.css?v=20261221.2">
-  <link rel="stylesheet" href="gallery/editions.css?v=20261221.2">
+  <link rel="stylesheet" href="gallery/style.css?v=20261221.3">
+  <link rel="stylesheet" href="gallery/editions.css?v=20261221.3">
   <script defer src="gallery/catalog.js?v=20261221.3"></script>
   <script defer src="gallery/scenery.js?v=20261220"></script>
   <script defer src="gallery/theater.js?v=20261220.3"></script>
-  <script defer src="gallery/board.js?v=20261221.2"></script>
+  <script defer src="gallery/board.js?v=20261221.3"></script>
   <script defer src="gallery/drop.js?v=20261220.3"></script>
   <script defer src="gallery/editions.js?v=20261221.2"></script>
   <script defer src="gallery/compare.js?v=20261221.2"></script>
-  <script defer src="gallery/app.js?v=20261221.2-arc"></script>
+  <script defer src="gallery/app.js?v=20261221.3"></script>
 </head>
 <body>
   <a class="skip" href="#works">跳到图纸</a>
@@ -74,6 +74,7 @@
       <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v3.7"/></symbol>
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
       <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></symbol>
       <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
       <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 11 6-6 6 6M12 5v15"/></symbol>
@@ -244,7 +245,6 @@
         </div>
         <div class="filters">
           <button type="button" id="combine" class="soft" hidden><i data-icon="box"></i>合并用豆</button>
-          <button type="button" id="compare-launch" class="plain" aria-label="图纸比对" title="图纸比对 · 查找与本地图纸相似的作品"><i data-icon="diff"></i><span>图纸比对</span></button>
           <label class="filter"><i data-icon="size"></i><span class="sr">格数</span><select id="size"><option value="">全部格数</option></select><i data-icon="down"></i></label>
           <label class="filter"><i data-icon="sort"></i><span class="sr">排序</span><select id="sort"><option value="recent">最近更新</option><option value="beads">用豆最少</option><option value="colors">用色最少</option><option value="name">名称排序</option></select><i data-icon="down"></i></label>
           <span class="divider"></span>
@@ -256,6 +256,7 @@
       </div>
       <div id="active-filters" hidden><span id="filter-description"></span><button type="button" id="reset"><i data-icon="close"></i>清除筛选</button></div>
       <p id="history-note" hidden>这里收录已公开且未撤回的旧版。点击稿号可对照当前版、查看改动和下载。编号前公开稿保留当时的稿号。</p>
+      <p id="series-credit" class="source-note" hidden></p>
       <div id="grid" class="cards"></div>
       <div id="empty" class="empty" hidden>
         <img src="gallery/brand.svg?v=sailor32" width="66" height="62" alt="">
@@ -275,9 +276,16 @@
 
   <footer class="wrap credits">
     <div class="policy-line"><a href="#terms">图纸使用公约</a> · 非商业拼制免费，转载前须征得图纸作者同意并注明作者与 Skill。另有许可的作品以其标注为准。</div>
-    <div class="credit-line"><span>fufubean · 拼豆工坊</span><a href="https://github.com/Kashimiya/fufubean" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>GitHub 仓库</a></div>
+    <div class="credit-line">
+      <span>fufubean · 拼豆工坊</span>
+      <div class="credit-links">
+        <button type="button" id="compare-launch" title="查找与本地图纸相似的作品"><i data-icon="diff"></i>图纸比对</button>
+        <a href="https://github.com/Kashimiya/fufubean" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>GitHub 仓库</a>
+      </div>
+    </div>
     <details><summary>图纸来源与许可</summary>
       <p>捧花小猫为工坊原创。人物、MV、商品插画和插件形象的权利归各自权利人。角色图纸为拼豆改编，作品入库不代表取得再分发或商用授权。<a href="https://github.com/Kashimiya/fufubean/blob/main/THIRD_PARTY_NOTICES.md">查看第三方资料与来源</a></p>
+      <p id="cursor-source" data-series="DJMAX 光标">DJMAX 光标素材由 B 站用户 <a href="https://space.bilibili.com/1601662593" target="_blank" rel="noopener noreferrer">Ttic3</a> 分享 · <a href="https://www.bilibili.com/video/BV1EBjP6DEVZ/" target="_blank" rel="noopener noreferrer">原视频</a></p>
       <p>《想成为怪兽》由 Sakuzyo 创作、初音未来演唱，《邪剑》由 DJ Myosuke 创作，两部 MV 均由 からめる 制作。
         <a href="https://www.youtube.com/watch?v=TbakFPc4ZTw">观看《想成为怪兽》</a> ·
         <a href="https://www.youtube.com/watch?v=eM9A8ixRDlQ">观看《邪剑》</a> ·
@@ -317,6 +325,7 @@
             </dl>
             <button type="button" class="plain" id="copy-credit" title="复制作者、模型和制作工具。署名不能代替转载授权。"><i data-icon="copy"></i>复制署名</button>
           </div>
+          <p class="source-note" id="detail-credit" hidden></p>
           <dl class="numbers" id="detail-numbers"></dl>
           <div class="actions">
             <button type="button" class="primary" id="start-board"><i data-icon="size"></i>开始拼豆</button>
@@ -350,6 +359,7 @@
               <a class="soft download" id="save-edition"><i data-icon="download"></i>下载图纸</a>
             </div>
             <p id="edition-author"></p>
+            <p class="source-note" id="edition-credit" hidden></p>
             <a class="plain" id="edition-original" target="_blank" rel="noopener" href="#" hidden>离线下载不可用，点此打开原图另存</a>
             <a class="plain" id="edition-source" href="#" target="_blank" rel="noopener noreferrer"></a>
           </div>
@@ -407,14 +417,17 @@
 
   <dialog id="board" aria-labelledby="board-title">
     <div class="board-layout">
-      <div class="board-top line-head">
-        <button type="button" id="board-back" class="plain" autofocus><i data-icon="left"></i>返回</button>
-        <div class="board-heading"><h2 id="board-title">开始拼豆</h2><p id="board-credit"></p></div>
-        <a id="board-download" class="plain"><i data-icon="download"></i><span>下载图纸</span></a>
+      <div class="board-top" id="board-top">
+        <button type="button" id="board-back" class="plain" aria-label="返回" autofocus><i data-icon="left"></i><span>返回</span></button>
+        <h2 id="board-title">开始拼豆</h2>
+        <button type="button" id="board-more" class="plain" aria-label="更多" aria-expanded="false" aria-controls="board-info" title="更多"><i data-icon="more"></i><span>更多</span></button>
       </div>
       <div class="board-space" id="board-space">
-        <canvas id="chart" tabindex="0" aria-label="拼豆格纸，可以拖动或用方向键平移，加减键缩放。点选格子查看行列和色号。"></canvas>
-        <div id="cell-tip" role="status" hidden></div>
+        <canvas id="chart" tabindex="0" aria-label="拼豆格纸。拖动或用方向键平移，双指或加减键缩放。点格子查看行列和色号。"></canvas>
+        <div id="board-key">
+          <p>点色号高亮 · 双指缩放 · 双击放大或还原</p>
+          <div id="quick-colors" role="group" aria-label="快速高亮色号"></div>
+        </div>
         <div class="board-tools">
           <button type="button" id="zoom-out" class="icon-only" aria-label="缩小图纸"><i data-icon="minus"></i></button>
           <button type="button" id="zoom-level" title="放大到易读字号">100%</button>
@@ -423,16 +436,44 @@
           <button type="button" id="zoom-fit" class="icon-only" aria-label="显示完整图纸" title="显示完整图纸"><i data-icon="fit"></i></button>
         </div>
       </div>
-      <aside class="board-side">
-        <div class="line-head"><h3>拼豆进度</h3><span id="progress-label"></span></div>
-        <progress id="progress" aria-label="已完成粒数"></progress>
-        <div class="line-head board-hint">
-          <span id="progress-tip">点色号高亮，拼完一色就勾选</span>
-          <button type="button" id="show-all" class="plain" aria-pressed="true">全部颜色</button>
+      <div id="board-shade" hidden></div>
+      <aside class="board-side" id="board-side" aria-labelledby="progress-title">
+        <div class="board-meter">
+          <div class="line-head">
+            <h3 id="progress-title">拼豆进度</h3>
+            <span id="cell-tip" role="status" hidden></span>
+            <span id="progress-label"></span>
+          </div>
+          <progress id="progress" aria-label="已完成粒数"></progress>
+          <button type="button" id="drawer-toggle" aria-labelledby="progress-title progress-label" aria-expanded="false" aria-controls="progress-body"><i data-icon="down"></i></button>
         </div>
-        <ul id="board-colors" class="materials"></ul>
-        <p id="board-note">进度自动保存在当前浏览器</p>
+        <div id="progress-body">
+          <div class="line-head board-hint">
+            <span id="progress-tip">点色号高亮，拼完一色就勾选</span>
+            <button type="button" id="show-all" class="plain" aria-pressed="true">全部颜色</button>
+          </div>
+          <ul id="board-colors" class="materials"></ul>
+          <p id="board-note">进度自动保存在当前浏览器</p>
+        </div>
       </aside>
+      <section id="board-info" class="panel" aria-labelledby="board-name" hidden>
+        <div class="line-head">
+          <h3 id="board-name">图纸信息</h3>
+          <button type="button" id="board-info-close" class="icon-only" aria-label="关闭更多"><i data-icon="close"></i></button>
+        </div>
+        <dl>
+          <dt>图纸</dt><dd id="board-spec"></dd>
+          <dt>用豆</dt><dd id="board-total"></dd>
+          <dt>图纸作者</dt><dd id="board-author"></dd>
+          <dt>制图模型</dt><dd id="board-model"></dd>
+        </dl>
+        <p class="source-note" id="board-credit" hidden></p>
+        <p class="gesture-tip">双指缩放，拖动平移。轻点查看行列与色号，双击切换局部和全图。</p>
+        <div class="actions">
+          <button type="button" id="board-scale" class="soft"><i data-icon="fit"></i><span>放大色号</span></button>
+          <a id="board-download" class="primary"><i data-icon="download"></i>下载图纸</a>
+        </div>
+      </section>
     </div>
   </dialog>
   <div id="toast" role="status" hidden></div>

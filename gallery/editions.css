@@ -4,8 +4,6 @@
 .version-tag { display:inline-flex; gap:4px; align-items:center; padding:2px 5px; background:var(--paper); border-radius:6px; color:var(--sub); font-size:.75rem; line-height:1.4; font-weight:600; }
 .version-tag.multiple,.version-tag:hover { color:var(--action); background:var(--soft); }
 .version-tag .icon { width:13px; height:13px; }
-#compare-launch { min-height:38px; border:1px solid var(--line); background:var(--surface); padding:0 12px; border-radius:11px; }
-#compare-launch:hover { background:var(--soft); border-color:var(--accent); }
 #history-note,.policy-line,.rights-note,#edition-author { color:var(--sub); font-size:.85rem; line-height:1.6; }
 #history-note { margin:0 0 18px; }
 .policy-line { padding:0 0 12px; }
@@ -85,7 +83,6 @@
   .topbar { gap:22px; }
   .tabs button { font-size:.9rem; gap:5px; }
   .tabs .icon { width:17px; height:17px; }
-  #compare-launch { padding:0 10px; }
   .editions-body { grid-template-columns:1.1fr 1fr; }
 }
 @media(max-width:1023px) {
@@ -94,8 +91,6 @@
   .tabs { gap:11px; }
   .edition-overview { padding:18px; }
   .editions-body .actions>* { font-size:.85rem; padding-inline:8px; }
-  #compare-launch span { display:none; }
-  #compare-launch { padding:0; width:38px; }
 }
 @media(max-width:760px){
   .topbar { gap:0; }
@@ -114,14 +109,12 @@
   .comparison-input label { gap:5px; font-size:.82rem; }
   #matches { max-height:none; padding-top:3px; }
   #terms-body { padding:5px 17px 20px; font-size:.9rem; }
-  #compare-launch { min-height:36px; width:34px; }
   .compare-space>p,#compare-status { font-size:.8rem; }
   .version-tag { font-size:.71rem; }
   .byline { margin-block:1px; }
 }
 @media(max-width:600px){
   .tabs button { padding:0 3px; gap:2px; }
-  #compare-launch { min-height:35px; width:31px; }
   .shelf-head:not(:has(#combine:not([hidden]))) #result-title { font-size:1.05rem; }
   .section-star { display:none; }
   .editions-top { gap:8px; }
@@ -132,7 +125,6 @@
 }
 @media(max-width:430px){
   .version-tag .icon { display:none; }
-  #compare-launch + .filter select { width:75px; padding-left:6px; padding-right:14px; }
   #result-count { font-size:.74rem; padding-inline:5px; }
   #result-title { min-width:0; }
   .shelf-title { gap:4px; }
@@ -163,5 +155,4 @@
   .shelf-head { column-gap:3px; }
   .filters { gap:3px; }
   #result-count { padding-inline:3px; font-size:.69rem; }
-  #compare-launch + .filter select { width:70px; }
 }

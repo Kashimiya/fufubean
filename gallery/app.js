@@ -179,6 +179,15 @@
   sizes.forEach(n => $("size").add(new Option(n + "×" + n + " 格", String(n))));
   const normalize = str => String(str || "").normalize("NFKC").toLowerCase()
     .replace(/[×＊*]/g, "x").replace(/[\s\p{P}]/gu, "");
+  // Keep the material source separate from the chart author's credit.
+  const cursorSource = $("cursor-source");
+  const fromCursorSeries = r => r.series === cursorSource.dataset.series;
+  const cursorCredit = Array.from(cursorSource.childNodes,node =>
+    node.href ? node.textContent+"（"+node.href+"）" : node.textContent).join("");
+  function sourceNote(node,show) {
+    node.hidden = !show;
+    if (show && !node.hasChildNodes()) node.append(...cursorSource.cloneNode(true).childNodes);
+  }
   const keywords = new Map(data.map(r => {
     const labels = [r.title, r.series, r.author, r.model, ...r.tags, r.id, r.n+"x"+r.n, r.n+"格", r.qty+"粒",
                     r.colors.length+"色", editionLabel(r), r.changes, "MARD 221"];
@@ -190,6 +199,7 @@
     if (r.id.startsWith("joe-fight")) labels.push("JoeFight","DJ Myosuke");
     if (r.id.startsWith("sausage-fattener")) labels.push("大香肠","Dada Life","Sausage Fattener","饱和器");
     if (r.id.startsWith("djmax-marine-")) labels.push("玛琳", "马琳", "玛丽娜");
+    if (fromCursorSeries(r)) labels.push(cursorCredit);
     return [r.id, labels.map(normalize).join(" ")];
   }));
   // Numeric searches must not match a suffix of another value (e.g. H1/H16).
@@ -542,7 +552,7 @@
     $("series-toggle").setAttribute("aria-label", otherSeries ? "更多系列，当前为" + state.series : "更多系列");
     $("categories").hidden = packs;
     $("history-note").hidden = scope!=="history";
-    $("compare-launch").hidden = packs || liked;
+    sourceNote($("series-credit"),visible.length > 0 && visible.every(fromCursorSeries));
     const pool=scope==="history" ? data.filter(r=>!r.current) : liked ? data.filter(r=>favorites.has(r.id)) : current;
     for(const b of all(".series-option")) {
       const amount=pool.filter(r=>inSeries(r,b.dataset.series)).length;
@@ -762,7 +772,8 @@
 
   const modal = $("detail");
   let preview = "pixel";
-  const surface = window.createBeadBoard({$,el,button,icon,read,write,fmt,swatch,toast,downloadLink});
+  const surface = window.createBeadBoard({$,el,button,icon,read,write,fmt,swatch,toast,downloadLink,
+    openPanel:panel=>pushLayer("board",panel),closePanel:closeLayer});
   const editions = window.BeadEditions.setup({$,el,button,icon,downloadLink,editionsOf,decode:surface.decode,
     select(r,open){
       state.art=r.id;
@@ -785,6 +796,7 @@
     const r=byId.get(state.art);
     if (layer==="board" && r?.origin && modal.open) {
       if (!$("board").open) surface.open(r);
+      else surface.syncPanel();
     } else if ($("board").open) $("board").close();
     if (layer==="shopping" && !r && state.scope==="favorites") {
       if (!$("shopping").open) shoppingList();
@@ -795,8 +807,8 @@
       else if(layer!==name && pane.open) pane.close();
     }
   }
-  function pushLayer(layer) {
-    history.pushState({layer},"",location.href);
+  function pushLayer(layer,panel) {
+    history.pushState({layer,panel},"",location.href);
     syncLayer();
   }
   function closeLayer() {
@@ -877,6 +889,8 @@
     modal.querySelector(".detail-body").hidden=state.editions;
     $("editions").hidden=!state.editions;
     modal.setAttribute("aria-labelledby",state.editions?"editions-heading":"detail-title");
+    const cursor = fromCursorSeries(r);
+    for (const id of ["detail-credit","edition-credit","board-credit"]) sourceNote($(id),cursor);
     if(state.editions){
       if(!modal.open) modal.showModal();
       editions.open(r);
@@ -893,6 +907,7 @@
       "《"+r.title+"》 "+r.n+"×"+r.n+" · "+editionLabel(r),
       "图纸作者 "+r.author+" · 制图模型 "+r.model,
       "使用 fufubean 的 bead-patterns Skill 制作",
+      ...(cursor ? [cursorCredit] : []),
       r.feedback==="saved"?"https://github.com/Kashimiya/fufubean":"https://kashimiya.github.io/fufubean/#art="+encodeURIComponent(r.id)
     ].join("\n"),"已复制署名。转载前请先确认授权。");
     $("detail-state").textContent = [statusLabel(r),editionLabel(r),r.released_on||r.date].filter(Boolean).join(" · ");

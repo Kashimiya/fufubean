@@ -20,7 +20,7 @@ Kobaryo 换装的紫色水手服参考 [SUPER KEY GENERATOR](https://hitnex.net/
 
 《想成为怪兽》系列参考 Sakuzyo 创作、初音未来演唱、からめる 制作的 MV。角色与原作画面的权利归各自权利人。[官方 MV](https://www.youtube.com/watch?v=TbakFPc4ZTw)
 
-DJMAX 光标人物系列取自用户提供的 13 套光标。角色与光标美术的权利归相应权利人，相关图纸不适用本仓库的代码 MIT 许可。
+DJMAX 光标人物系列参考了 B 站用户 [Ttic3](https://space.bilibili.com/1601662593) 分享的 13 套光标素材，见[原视频](https://www.bilibili.com/video/BV1EBjP6DEVZ/)。角色与光标美术的权利归相应权利人，相关图纸不适用本仓库的代码 MIT 许可。
 
 DJMAX《thinking!》图纸参考了 Parang 的歌曲 MV 和用户提供的六张截图。原画署名 LUXEL，动效署名 MoDEKU。角色与原作美术权利归相应权利人，这组拼豆改编不适用仓库代码的 MIT 许可。[观看该 MV](https://www.bilibili.com/video/BV1baNdzqEsB/)
 
