@@ -31,6 +31,12 @@ def parse_catalog(js):
     return entries["window.BEAD_CATALOG"], entries["window.BEAD_SETS"]
 
 
+def published_terms(js):
+    prefix = "window.BEAD_TERMS = "
+    line = next(s for s in js.decode("utf-8").splitlines() if s.startswith(prefix))
+    return json.loads(line.removeprefix(prefix).removesuffix(";"))
+
+
 class Dependencies(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -90,6 +96,12 @@ class GalleryTest(unittest.TestCase):
             if bundle['id'].startswith('rance'):
                 self.assertTrue(bundle['title'].startswith('兰斯 · '))
 
+    def test_notice_uses_the_current_agreement(self):
+        agreement = (ROOT / "PATTERN-LICENSE.md").read_text(encoding="utf-8-sig")
+        self.assertTrue(agreement.strip())
+        self.assertEqual(published_terms((ROOT / "gallery/catalog.js").read_bytes()), agreement,
+                         "Rebuild the gallery after editing PATTERN-LICENSE.md")
+
     def test_brand_and_favicons_match_the_published_mascot(self):
         mascot = next(r for r in self.records if r["id"] == icons.MASCOT)
         self.assertEqual(mascot["feedback"], "accepted")
@@ -139,7 +151,10 @@ class GalleryTest(unittest.TestCase):
                     files = set(z.namelist())
                     self.assertTrue(parser.files <= files, parser.files - files)
                     self.assertFalse(any(p.startswith(("work/", "private-inputs/")) for p in files))
-                    exported, sets = parse_catalog(z.read("gallery/catalog.js"))
+                    catalog = z.read("gallery/catalog.js")
+                    self.assertEqual(published_terms(catalog),
+                                     z.read("PATTERN-LICENSE.md").decode("utf-8-sig").replace("\r\n", "\n"))
+                    exported, sets = parse_catalog(catalog)
                     self.assertEqual(exported, records)
                     self.assertEqual(sets, gallery.public_sets(ROOT, records))
                     for item in sets:

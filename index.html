@@ -35,7 +35,7 @@
     })();
   </script>
   <link rel="stylesheet" href="gallery/style.css?v=20261221.3">
-  <link rel="stylesheet" href="gallery/editions.css?v=20261221.3">
+  <link rel="stylesheet" href="gallery/editions.css?v=20261222.2">
   <script defer src="gallery/catalog.js?v=20261222.1"></script>
   <script defer src="gallery/scenery.js?v=20261220"></script>
   <script defer src="gallery/theater.js?v=20261220.3"></script>
@@ -43,7 +43,7 @@
   <script defer src="gallery/drop.js?v=20261220.3"></script>
   <script defer src="gallery/editions.js?v=20261221.2"></script>
   <script defer src="gallery/compare.js?v=20261221.2"></script>
-  <script defer src="gallery/app.js?v=20261222.1"></script>
+  <script defer src="gallery/app.js?v=20261222.2"></script>
 </head>
 <body>
   <a class="skip" href="#works">跳到图纸</a>
@@ -366,6 +366,41 @@
           <ol id="edition-list" aria-label="选择图纸版本"></ol>
         </div>
       </section>
+    </div>
+  </dialog>
+
+  <!-- Keep these highlights in sync with PATTERN-LICENSE.md when revising the agreement. -->
+  <dialog id="terms-notice" aria-labelledby="notice-title" aria-describedby="notice-edition">
+    <div class="notice-head">
+      <img class="pixel" src="gallery/brand.svg?v=sailor32" width="72" height="72" alt="">
+      <div>
+        <h2 id="notice-title" tabindex="-1" autofocus>图纸使用公约</h2>
+        <p id="notice-edition"></p>
+      </div>
+    </div>
+    <div class="notice-body">
+      <ul>
+        <li>
+          <i class="bead" aria-hidden="true"></i>
+          <h3>个人拼制免费</h3>
+          <p>可免费下载、打印图纸，欢迎分享作品原链接和自己的成品照。</p>
+        </li>
+        <li>
+          <i class="bead" aria-hidden="true"></i>
+          <h3>转载图纸须经原作者同意</h3>
+          <p>请保留原作者署名、制图模型和水印，并注明使用 fufubean 的 <span>bead-patterns Skill</span> 制作。</p>
+        </li>
+        <li>
+          <i class="bead" aria-hidden="true"></i>
+          <h3>商用须另行授权</h3>
+          <p>包括售卖图纸、成品或材料包，以及付费代拼。</p>
+        </li>
+      </ul>
+      <p>另有许可的图纸以其标注为准。</p>
+    </div>
+    <div class="notice-actions">
+      <a class="plain" href="https://github.com/Kashimiya/fufubean/blob/main/PATTERN-LICENSE.md" target="_blank" rel="noopener noreferrer" aria-label="查看完整公约（在新标签页打开 GitHub）"><i data-icon="github"></i>查看完整公约<i data-icon="out"></i></a>
+      <button type="button" class="primary" id="notice-ack"><i data-icon="check"></i>我已知晓</button>
     </div>
   </dialog>
 

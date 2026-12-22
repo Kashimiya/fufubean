@@ -772,6 +772,47 @@
   }
 
   const modal = $("detail");
+  const termsNotice = $("terms-notice");
+  function showTermsNotice() {
+    // Compare the published text, independently of catalog and artwork versions.
+    // A correction without a version bump should still reach returning readers.
+    const text=(window.BEAD_TERMS || "").trim();
+    const agreement=text.replace(/\s+/g," ");
+    const key="terms-notice";
+    const seen=read(key,"");
+    if (!agreement || seen===agreement) return;
+    if (seen) $("notice-title").textContent="图纸使用公约已更新";
+    const edition=text.match(/^第\s*[\d.]+\s*版[^\r\n]*/m)?.[0] || "";
+    for (const part of edition.replace("（北京时间）","").split(" · ")) {
+      if (part) $("notice-edition").append(el("span","",part));
+    }
+
+    // Only an explicit acknowledgement persists. Escape dismisses this visit.
+    $("notice-ack").onclick=()=>{
+      write(key,agreement);
+      termsNotice.close();
+    };
+    const syncNotice=e=>{
+      if (e.key==="beads:"+key && read(key,"")===agreement) termsNotice.close();
+    };
+    // Native fragment navigation to #terms or #compare can clear autofocus.
+    const focusNotice=()=>{
+      if (termsNotice.open && !termsNotice.contains(document.activeElement)) {
+        $("notice-title").focus({preventScroll:true});
+      }
+    };
+    window.addEventListener("pageshow",focusNotice);
+    window.addEventListener("hashchange",focusNotice);
+    window.addEventListener("storage",syncNotice);
+    termsNotice.addEventListener("close",()=>{
+      window.removeEventListener("pageshow",focusNotice);
+      window.removeEventListener("hashchange",focusNotice);
+      window.removeEventListener("storage",syncNotice);
+      // Resume the requested link, without inserting a step into Back history.
+      showArt(); syncLayer();
+    },{once:true});
+    termsNotice.showModal();
+  }
   let preview = "pixel";
   const surface = window.createBeadBoard({$,el,button,icon,read,write,fmt,swatch,toast,downloadLink,
     openPanel:panel=>pushLayer("board",panel),closePanel:closeLayer});
@@ -793,6 +834,7 @@
   // The device Back button should dismiss only the topmost layer. Local
   // progress and shopping state never become part of a shared pattern link.
   function syncLayer() {
+    if (termsNotice.open) return;
     const layer=history.state?.layer || location.hash.slice(1);
     const r=byId.get(state.art);
     if (layer==="board" && r?.origin && modal.open) {
@@ -876,6 +918,7 @@
     preview = b.dataset.preview; showPreview(byId.get(state.art));
   };
   function showArt(surprise) {
+    if (termsNotice.open) return;
     const r = byId.get(state.art);
     if (!r) {
       if (modal.open) {
@@ -975,6 +1018,7 @@
   window.addEventListener("popstate", restore);
   window.addEventListener("hashchange", restore);
   document.addEventListener("keydown",e=>{
+    if (termsNotice.open) return;
     if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || $("board").open || $("shopping").open || $("terms").open || $("compare").open || state.editions) return;
     if (modal.open) {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -988,7 +1032,8 @@
   stats.replaceChildren();
   for (const label of [current.length+" 款作品",new Set(current.map(r=>r.series)).size+" 个系列","MARD 221 色板"])
     stats.append(el("span","",label));
-  updateLook(); syncControls(); render(); syncFavorites(); showArt(); syncLayer();
+  updateLook(); syncControls(); render(); syncFavorites();
+  showTermsNotice(); showArt(); syncLayer();
   theatre = window.mountTheatre({$,button,icon,openArt,current});
   window.mountDrop({$,current,read,write});
 })();
