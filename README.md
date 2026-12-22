@@ -44,6 +44,8 @@ ln -s "$PWD/skills/bead-patterns" "$skills_dir/bead-patterns"
 
 [命令行用法与矩阵格式](skills/bead-patterns/references/commands.md) · [制图规则](skills/bead-patterns/references/rules.md) · [色板说明](skills/bead-patterns/references/palettes.md)
 
+**直接转图请注明素材来源。** 照片、截图、头像、鼠标指针等直接转格或仅做少量修改时，Skill 会询问尚未明确的出处。确实无法确认时写「不明来源」。保留原动作构图的明显改编建议注明，只参考人设并重新构图时可选。请保留已有署名与原许可。详见[素材来源与转图](skills/bead-patterns/references/commands.md#素材来源与转图)。
+
 ## 作品库
 
 [在线使用](https://kashimiya.github.io/fufubean/) 或 [下载完整仓库 ZIP](https://github.com/Kashimiya/fufubean/archive/refs/heads/main.zip)，解压后双击 `index.html`。浏览图纸无需安装 Python。

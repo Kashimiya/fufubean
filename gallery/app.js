@@ -181,12 +181,36 @@
     .replace(/[×＊*]/g, "x").replace(/[\s\p{P}]/gu, "");
   // Keep the material source separate from the chart author's credit.
   const cursorSource = $("cursor-source");
-  const fromCursorSeries = r => r.series === cursorSource.dataset.series;
+  const fromCursorSeries = r => r.series === cursorSource.dataset.series &&
+    r.source_url === cursorSource.lastElementChild.href;
   const cursorCredit = Array.from(cursorSource.childNodes,node =>
     node.href ? node.textContent+"（"+node.href+"）" : node.textContent).join("");
-  function sourceNote(node,show) {
-    node.hidden = !show;
-    if (show && !node.hasChildNodes()) node.append(...cursorSource.cloneNode(true).childNodes);
+  function sourceLinks(r) {
+    const links=[];
+    const account=r.source_credit?.match(/（X @([A-Za-z0-9_]+)）/);
+    if (account) links.push(["X 主页","https://x.com/"+account[1]]);
+    if (/^https?:\/\//i.test(r.source_url)) links.push([account?"频道头像":"查看来源",r.source_url]);
+    return links;
+  }
+  function sourceNote(node,r) {
+    node.replaceChildren();
+    node.hidden=!r?.source_credit;
+    if (node.hidden) return;
+    if (fromCursorSeries(r)) {
+      node.append(...cursorSource.cloneNode(true).childNodes);
+      return;
+    }
+    node.append("素材来源 · ",r.source_credit);
+    for (const [name,url] of sourceLinks(r)) {
+      const a=el("a","",name);
+      a.href=url; a.target="_blank"; a.rel="noopener noreferrer";
+      node.append(" · ",a);
+    }
+  }
+  function sourceText(r) {
+    if (!r.source_credit) return [];
+    if (fromCursorSeries(r)) return [cursorCredit];
+    return ["素材来源 "+r.source_credit,...sourceLinks(r).map(([name,url])=>name+" "+url)];
   }
   const keywords = new Map(data.map(r => {
     const labels = [r.title, r.series, r.author, r.model, ...r.tags, r.id, r.n+"x"+r.n, r.n+"格", r.qty+"粒",
@@ -199,7 +223,7 @@
     if (r.id.startsWith("joe-fight")) labels.push("JoeFight","DJ Myosuke");
     if (r.id.startsWith("sausage-fattener")) labels.push("大香肠","Dada Life","Sausage Fattener","饱和器");
     if (r.id.startsWith("djmax-marine-")) labels.push("玛琳", "马琳", "玛丽娜");
-    if (fromCursorSeries(r)) labels.push(cursorCredit);
+    labels.push(...sourceText(r));
     return [r.id, labels.map(normalize).join(" ")];
   }));
   // Numeric searches must not match a suffix of another value (e.g. H1/H16).
@@ -212,8 +236,14 @@
     if (/^\d+格$/u.test(token) || sizes.includes(Number(token))) return parseInt(token,10) === r.n;
     return keywords.get(r.id).includes(token);
   }
-  const recent = (a,b) => (b.date || "").localeCompare(a.date || "") ||
-    (Number(b.feedback === "accepted") - Number(a.feedback === "accepted")) || b.order-a.order;
+  // A source-only reprint keeps the original design's place in the gallery.
+  // Release dates and history still refer to the actual editions.
+  const design = r => {
+    const prior=byId.get(r.previous_id);
+    return prior && prior.matrix_sha256===r.matrix_sha256 ? prior : r;
+  };
+  const recent = (a,b) => (design(b).date || "").localeCompare(design(a).date || "") ||
+    (Number(b.feedback === "accepted") - Number(a.feedback === "accepted")) || design(b).order-design(a).order;
   const groups = [
     ["Cytus II","cytus2-paff-"],
     ["Arcaea","arcaea-hikari-"],
@@ -448,6 +478,15 @@
       part.append(icon(key),el("span","sr",label+" "),el("bdi","",values.length===1 ? values[0] : values.length+" "+unit));
       line.append(part);
     }
+    const r=records[0];
+    if (records.length===1 && r.source_kind==="direct" && r.source_credit) {
+      const ref=el("span");
+      ref.title="素材来源 · "+r.source_credit;
+      const short=fromCursorSeries(r) ? "Ttic3（B 站）" :
+        r.source_credit.match(/（X (@\w+)）/)?.[1] || r.source_credit.split(" · ")[0];
+      ref.append(icon("link"),el("bdi","","来源 · "+short));
+      line.append(ref);
+    }
     return line;
   }
   function card(r) {
@@ -553,7 +592,9 @@
     $("series-toggle").setAttribute("aria-label", otherSeries ? "更多系列，当前为" + state.series : "更多系列");
     $("categories").hidden = packs;
     $("history-note").hidden = scope!=="history";
-    sourceNote($("series-credit"),visible.length > 0 && visible.every(fromCursorSeries));
+    const first=visible[0];
+    sourceNote($("series-credit"),first?.source_credit && visible.every(r=>
+      r.source_credit===first.source_credit && r.source_url===first.source_url) ? first : null);
     const pool=scope==="history" ? data.filter(r=>!r.current) : liked ? data.filter(r=>favorites.has(r.id)) : current;
     for(const b of all(".series-option")) {
       const amount=pool.filter(r=>inSeries(r,b.dataset.series)).length;
@@ -819,6 +860,7 @@
   const editions = window.BeadEditions.setup({$,el,button,icon,downloadLink,editionsOf,decode:surface.decode,
     select(r,open){
       state.art=r.id;
+      sourceNote($("edition-credit"),r);
       state.editions=!open;
       save();
       if(open) { neighbors=editionsOf(r); showArt(); }
@@ -933,8 +975,7 @@
     modal.querySelector(".detail-body").hidden=state.editions;
     $("editions").hidden=!state.editions;
     modal.setAttribute("aria-labelledby",state.editions?"editions-heading":"detail-title");
-    const cursor = fromCursorSeries(r);
-    for (const id of ["detail-credit","edition-credit","board-credit"]) sourceNote($(id),cursor);
+    for (const id of ["detail-credit","edition-credit","board-credit"]) sourceNote($(id),r);
     if(state.editions){
       if(!modal.open) modal.showModal();
       editions.open(r);
@@ -951,7 +992,7 @@
       "《"+r.title+"》 "+r.n+"×"+r.n+" · "+editionLabel(r),
       "图纸作者 "+r.author+" · 制图模型 "+r.model,
       "使用 fufubean 的 bead-patterns Skill 制作",
-      ...(cursor ? [cursorCredit] : []),
+      ...sourceText(r),
       r.feedback==="saved"?"https://github.com/Kashimiya/fufubean":"https://kashimiya.github.io/fufubean/#art="+encodeURIComponent(r.id)
     ].join("\n"),"已复制署名。转载前请先确认授权。");
     $("detail-state").textContent = [statusLabel(r),editionLabel(r),r.released_on||r.date].filter(Boolean).join(" · ");

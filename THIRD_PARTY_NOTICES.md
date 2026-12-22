@@ -10,7 +10,11 @@ MARD 221 数字参考色值整理自 [HansBug/pindou-color-data](https://github.
 
 研究使用的社媒图纸仅记录链接与版式观察，未收入图像、复刻矩阵或再分发他人图纸。未来加入第三方图纸或用户参考原图时，应分别记录来源、作者与可用范围，不能自动套用本仓库 MIT 许可。
 
-《抱被酣睡》、Kobaryo 换装、Doroc 与 Kobaryo 钥匙扣、USAO 与 Joe Fight 头像均为插图、角色或商品照片的拼豆改编。原始图片、人物形象与美术权利归各自权利人。HiTNEX 的歌曲使用指南仅涉及歌曲。
+《抱被酣睡》的素材来源为网络头像。原画作者未核实。
+
+《USAO · 红帽粉兔》与《Joe Fight · 失真肖像》根据两位音乐人使用的公开头像转格，可分别在 [USAO 频道](https://www.youtube.com/@USAO926)和 [Joe Fight 频道](https://www.youtube.com/@JoeFight)核对。对应的 X 账号为 [@USAO926](https://x.com/USAO926) 和 [@joe__fight](https://x.com/joe__fight)。《Joe Fight · Q 版头像》系工坊参考同一黑白头像重新设计的拼豆形象。账号用于指明头像出处，原画作者及最早发布记录尚未核实。
+
+原始图片、人物形象与美术权利归各自权利人。HiTNEX 的歌曲使用指南仅涉及歌曲。
 
 Kobaryo 换装的紫色水手服参考 [SUPER KEY GENERATOR](https://hitnex.net/hnxcd003/) 封面，插画由 ﾒﾄ 绘制，设计署名窓壁九真好キ。扎染宽领上衣参考 [SUPER WORLD REBOOT](https://hitnex.net/hnxcd005/)，插画和设计均署名窓壁九真好キ，见 [Kobaryo 官网](https://kobaryo.com/)。另参考 [ragumagudayoo 的 Koba 插画](https://www.tumblr.com/ragumagudayoo/834211877571674112)与 [shazikeng 的同人组图](https://www.tumblr.com/shazikeng/803464271947317248)中眼镜与发梢的处理。图纸按拼豆格数重新设计，未附参考原图。
 
@@ -25,6 +29,8 @@ DJMAX 光标人物系列参考了 B 站用户 [Ttic3](https://space.bilibili.com
 DJMAX《thinking!》图纸参考了 Parang 的歌曲 MV 和用户提供的六张截图。原画署名 LUXEL，动效署名 MoDEKU。角色与原作美术权利归相应权利人，这组拼豆改编不适用仓库代码的 MIT 许可。[观看该 MV](https://www.bilibili.com/video/BV1baNdzqEsB/)
 
 DJMAX《Ladymade Star》四款图纸参考 ESTi 的[歌曲 MV](https://www.bilibili.com/video/BV1ijtD6rENX/)及封面。所有第三方角色及美术相关改编均不适用代码的 MIT 许可。
+
+DJMAX《DIE IN》的两款六翼 Diein 参考 TAK × Sobrem 的[歌曲 MV](https://www.bilibili.com/video/BV1QCkkzwERt/)，按正面站姿重新编排。角色及美术权利归相应权利人。
 
 DJMAX《Nightmare》的两款 Diein 正面站姿图纸改编自[歌曲 MV](https://www.bilibili.com/video/BV1C24y1x7fV/)。作曲 M2U，影像制作 Nox。角色及原作美术的权利归 NEOWIZ 等相应权利人，拼豆改编不适用仓库代码的 MIT 许可。
 

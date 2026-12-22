@@ -6,6 +6,7 @@
     "detailed": {"max_colors": 20, "description": "明确接受较高难度时使用"}
   },
   "rules": [
+    {"id":"SOURCE-01","severity":"error","check":"material_source","description":"直接转图、复刻光标等素材和轻微修改须先询问并标注来源，用户确实不知道时写不明来源。明显改编建议注明，仅参考人设且动作构图重做时可选。","configurable":false},
     {"id":"PHOTO-01","severity":"manual","check":"photo_orientation_review","description":"斜拍实物先逐件摆正再转格。用用户标线、双眼、衣摆等位置在成品上复核朝向，保留原设计中的动作。","configurable":true},
     {"id":"GRID-01","severity":"error","check":"square","description":"恰好 n 行、每行 n 格，格数为正整数；每格只放一个色号或 null。","configurable":false},
     {"id":"COLOR-01","severity":"error","check":"known_codes","description":"每个非空色号均属于选定且固定版本的色板；不编造色号。","configurable":false},

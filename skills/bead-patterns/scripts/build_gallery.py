@@ -46,7 +46,6 @@ SETS = {
 SERIES = {
     'miku-kaiju-mv': '想成为怪兽',
     'doroc-jaken-mv': '邪剑',
-    'doroc-kobaryo-keychains': '双人钥匙扣',
     'kobaryo-chibi': 'Kobaryo 换装',
     'usao-joe-fight-portraits': '音乐人头像',
     'djmax-cursors': 'DJMAX 光标',
@@ -107,6 +106,13 @@ def verify_credits(entry, pattern, chart, preview):
         credits.check_chart(sheet, pattern, entry['matrix_sha256'])
     with Image.open(preview) as thumb:
         credits.check_preview(thumb, pattern, entry['matrix_sha256'])
+    # A legacy sheet may have a later catalogue-only source note.
+    printed = credits.source_fields(pattern)
+    if printed or any(key in entry for key in credits.SOURCE_FIELDS):
+        public = credits.source_fields(entry)
+        if printed and printed != public:
+            raise ValueError(f'索引与图纸的素材来源不一致：{entry["id"]}')
+        fields.update(public)
     return fields
 
 def collect(root):

@@ -41,7 +41,9 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "网络头像"
     },
     {
       "id": "bouquet-cat-40-v3",
@@ -85,45 +87,6 @@
       "pattern_license": "MIT"
     },
     {
-      "id": "doroc-keychain-portrait-40-v12",
-      "title": "Doroc · 红线围巾半身像",
-      "author": "kashimiya",
-      "model": "gpt-6.2-astra",
-      "n": 40,
-      "palette": {
-        "id": "mard-221-community",
-        "version": "1.0.0"
-      },
-      "max_colors": 12,
-      "colors_used": 12,
-      "total_beads": 875,
-      "outline": "reference",
-      "tags": [
-        "Doroc",
-        "图生图纸",
-        "钥匙扣",
-        "人物半身",
-        "正面半身",
-        "40格"
-      ],
-      "mode": "image",
-      "matrix_sha256": "9dc1bb6628528db4ea7a5aac66e26fd51f310e7bbe8cda0b31a36835ce5974fb",
-      "feedback": "accepted",
-      "accepted_local_date": "2026-11-21",
-      "pattern": "library/finished/doroc-keychain-portrait-40-v12/pattern.json",
-      "preview": "library/finished/doroc-keychain-portrait-40-v12/preview.png",
-      "chart": "library/finished/doroc-keychain-portrait-40-v12/pattern.png",
-      "series": "双人钥匙扣",
-      "work_id": "doroc-keychain-portrait-40",
-      "version": "1.0.0",
-      "design_revision": "12",
-      "changes": "沿用已公开的定稿，加入版本号、署名和像素暗水印。",
-      "released_on": "2026-12-21",
-      "source_date": "2026-12-14",
-      "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
-    },
-    {
       "id": "usao-pink-rabbit-40-v1",
       "title": "USAO · 红帽粉兔",
       "author": "kashimiya",
@@ -159,7 +122,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "USAO 公开头像（X @USAO926）",
+      "source_url": "https://www.youtube.com/@USAO926"
     },
     {
       "id": "joe-fight-portrait-60-v1",
@@ -200,7 +166,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "Joe Fight 公开头像（X @joe__fight）",
+      "source_url": "https://www.youtube.com/@JoeFight"
     },
     {
       "id": "joe-fight-chibi-32-v2",
@@ -241,7 +210,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "Joe Fight 公开头像（X @joe__fight）· 工坊 Q 版改编",
+      "source_url": "https://www.youtube.com/@JoeFight"
     },
     {
       "id": "doroc-jaken-avatar-32-v7",
@@ -282,7 +254,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "《邪剑》MV · DJ Myosuke · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=eM9A8ixRDlQ"
     },
     {
       "id": "doroc-jaken-cheering-40-v6",
@@ -323,7 +298,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "《邪剑》MV · DJ Myosuke · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=eM9A8ixRDlQ"
     },
     {
       "id": "doroc-jaken-front-sword-52-v10",
@@ -364,7 +342,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "《邪剑》MV · DJ Myosuke · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=eM9A8ixRDlQ"
     },
     {
       "id": "miku-kaiju-monster-head-32-v1",
@@ -404,7 +385,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "《想成为怪兽》MV · Sakuzyo、初音未来 · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=TbakFPc4ZTw"
     },
     {
       "id": "miku-kaiju-long-armed-monster-40-v2",
@@ -444,7 +428,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "《想成为怪兽》MV · Sakuzyo、初音未来 · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=TbakFPc4ZTw"
     },
     {
       "id": "miku-kaiju-laser-60-dot-v4",
@@ -485,7 +472,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "《想成为怪兽》MV · Sakuzyo、初音未来 · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=TbakFPc4ZTw"
     },
     {
       "id": "miku-kaiju-fists-march-52-dot-v5",
@@ -526,7 +516,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "《想成为怪兽》MV · Sakuzyo、初音未来 · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=TbakFPc4ZTw"
     },
     {
       "id": "sausage-fattener-48-v2",
@@ -566,47 +559,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
-    },
-    {
-      "id": "kobaryo-keychain-portrait-40-v11",
-      "title": "Kobaryo · 钥匙扣半身像 · 实拼回录",
-      "author": "kashimiya",
-      "model": "gpt-6.2-astra",
-      "n": 40,
-      "palette": {
-        "id": "mard-221-community",
-        "version": "1.0.0"
-      },
-      "max_colors": 13,
-      "colors_used": 13,
-      "total_beads": 746,
-      "outline": "reference",
-      "tags": [
-        "Kobaryo",
-        "图生图纸",
-        "钥匙扣",
-        "人物半身",
-        "40格",
-        "实拼回录",
-        "手改"
-      ],
-      "mode": "image",
-      "matrix_sha256": "89d72de82c5f175ea03db1962d24eea74d07cd16446af21242efcfb9f39fc007",
-      "feedback": "accepted",
-      "accepted_local_date": "2026-12-06",
-      "pattern": "library/finished/kobaryo-keychain-portrait-40-v11/pattern.json",
-      "preview": "library/finished/kobaryo-keychain-portrait-40-v11/preview.png",
-      "chart": "library/finished/kobaryo-keychain-portrait-40-v11/pattern.png",
-      "series": "双人钥匙扣",
-      "work_id": "kobaryo-keychain-portrait-40",
-      "version": "1.0.0",
-      "design_revision": "11",
-      "changes": "沿用已公开的定稿，加入版本号、署名和像素暗水印。",
-      "released_on": "2026-12-21",
-      "source_date": "2026-12-14",
-      "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "Dada Life · Sausage Fattener 插件形象",
+      "source_url": "https://dadalife.com/sausage-fattener/"
     },
     {
       "id": "doroc-jaken-dual-props-60-v4",
@@ -649,7 +605,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "《邪剑》MV · DJ Myosuke · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=eM9A8ixRDlQ"
     },
     {
       "id": "djmax-cursor-clear-40-v1",
@@ -688,7 +647,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-delu-40-v1",
@@ -727,7 +689,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-diein-40-v1",
@@ -766,7 +731,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-dieintower-40-v1",
@@ -805,7 +773,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-fail-40-v1",
@@ -844,7 +815,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-jormungandr-40-v1",
@@ -883,7 +857,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-kohiodoshi-40-v1",
@@ -922,7 +899,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-lena-40-v1",
@@ -961,7 +941,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-piyo-40-v1",
@@ -1000,7 +983,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-play-40-v1",
@@ -1039,7 +1025,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-server-40-v1",
@@ -1078,7 +1067,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-sui-40-v1",
@@ -1117,7 +1109,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-cursor-typos-40-v1",
@@ -1156,7 +1151,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/"
     },
     {
       "id": "djmax-thinking-play-front-40-v4",
@@ -1201,7 +1199,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "DJMAX《thinking!》MV · 原画 LUXEL · 动效 MoDEKU",
+      "source_url": "https://www.bilibili.com/video/BV1baNdzqEsB/"
     },
     {
       "id": "djmax-thinking-clear-front-40-v7",
@@ -1247,7 +1248,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "DJMAX《thinking!》MV · 原画 LUXEL · 动效 MoDEKU",
+      "source_url": "https://www.bilibili.com/video/BV1baNdzqEsB/"
     },
     {
       "id": "djmax-thinking-fail-front-40-v8",
@@ -1296,7 +1300,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "DJMAX《thinking!》MV · 原画 LUXEL · 动效 MoDEKU",
+      "source_url": "https://www.bilibili.com/video/BV1baNdzqEsB/"
     },
     {
       "id": "djmax-ladymade-star-cover-right-40-v6",
@@ -1353,7 +1360,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "DJMAX《Ladymade Star》MV 及封面 · ESTi",
+      "source_url": "https://www.bilibili.com/video/BV1ijtD6rENX/"
     },
     {
       "id": "djmax-ladymade-star-qipao-right-40-v6",
@@ -1407,7 +1417,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "DJMAX《Ladymade Star》MV 及封面 · ESTi",
+      "source_url": "https://www.bilibili.com/video/BV1ijtD6rENX/"
     },
     {
       "id": "djmax-ladymade-star-qipao-left-40-v6",
@@ -1461,7 +1474,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "DJMAX《Ladymade Star》MV 及封面 · ESTi",
+      "source_url": "https://www.bilibili.com/video/BV1ijtD6rENX/"
     },
     {
       "id": "djmax-ladymade-star-cover-left-40-v7",
@@ -1517,7 +1533,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-14",
       "source_commit": "cb910454abed1f8fc128292c7f742b134cf54460",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "adapted",
+      "source_credit": "DJMAX《Ladymade Star》MV 及封面 · ESTi",
+      "source_url": "https://www.bilibili.com/video/BV1ijtD6rENX/"
     },
     {
       "id": "kobaryo-32-classic-outline-glasses-v19",
@@ -1565,7 +1584,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-15",
       "source_commit": "3089f73ca993b6e748a442c24b6f0fb2f3ccae8c",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-32-sailor-outline-glasses-v19",
@@ -1613,7 +1635,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-15",
       "source_commit": "3089f73ca993b6e748a442c24b6f0fb2f3ccae8c",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "kobaryo-40-classic-outline-glasses-v19",
@@ -1661,7 +1686,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-15",
       "source_commit": "3089f73ca993b6e748a442c24b6f0fb2f3ccae8c",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-40-sailor-outline-glasses-v19",
@@ -1709,7 +1737,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-15",
       "source_commit": "3089f73ca993b6e748a442c24b6f0fb2f3ccae8c",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "djmax-nightmare-diein-front-40-v4",
@@ -1761,7 +1792,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-15",
       "source_commit": "6a89b03bad4815598771c8b2f3e48e165b18ee99",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "DJMAX《Nightmare》MV · M2U · 影像 Nox",
+      "source_url": "https://www.bilibili.com/video/BV1C24y1x7fV/"
     },
     {
       "id": "djmax-nightmare-diein-front-52-v4",
@@ -1813,7 +1847,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-15",
       "source_commit": "6a89b03bad4815598771c8b2f3e48e165b18ee99",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "DJMAX《Nightmare》MV · M2U · 影像 Nox",
+      "source_url": "https://www.bilibili.com/video/BV1C24y1x7fV/"
     },
     {
       "id": "sewerslvt-bandages-front-40-v4",
@@ -1856,7 +1893,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "c728db93d717938a7eb3ac2bb11f860f62ddb9a8",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "Sewerslvt · Jvnko 角色形象",
+      "source_url": "https://sewerslvt.bandcamp.com/"
     },
     {
       "id": "sewerslvt-qipao-front-40-v7a",
@@ -1901,7 +1941,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "c728db93d717938a7eb3ac2bb11f860f62ddb9a8",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "Sewerslvt · Jvnko 角色形象",
+      "source_url": "https://sewerslvt.bandcamp.com/"
     },
     {
       "id": "sewerslvt-porcelain-front-40-v6",
@@ -1947,7 +1990,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "c728db93d717938a7eb3ac2bb11f860f62ddb9a8",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "Sewerslvt · Jvnko 角色形象",
+      "source_url": "https://sewerslvt.bandcamp.com/"
     },
     {
       "id": "djmax-die-in-diein-original-front-52-v2",
@@ -1999,7 +2045,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "98ad75dce9c32102aa79414e97966d1a830699d3",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "DJMAX《DIE IN》MV · TAK × Sobrem",
+      "source_url": "https://www.bilibili.com/video/BV1QCkkzwERt/"
     },
     {
       "id": "djmax-die-in-diein-original-front-40-v6",
@@ -2053,7 +2102,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "98ad75dce9c32102aa79414e97966d1a830699d3",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "DJMAX《DIE IN》MV · TAK × Sobrem",
+      "source_url": "https://www.bilibili.com/video/BV1QCkkzwERt/"
     },
     {
       "id": "rance10-crook-front-32-v4",
@@ -2104,7 +2156,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "234546c8fdb251fa7722c42d50092ef0fe7f709a",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-maria-front-32-v4",
@@ -2155,7 +2210,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "234546c8fdb251fa7722c42d50092ef0fe7f709a",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-shizuka-front-32-v4",
@@ -2206,7 +2264,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "234546c8fdb251fa7722c42d50092ef0fe7f709a",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-sill-front-32-v5",
@@ -2259,7 +2320,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "234546c8fdb251fa7722c42d50092ef0fe7f709a",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-rance-front-32-v5",
@@ -2309,7 +2373,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "234546c8fdb251fa7722c42d50092ef0fe7f709a",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "djmax-marine-my-jealousy-60-v5",
@@ -2360,7 +2427,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "b6fa5b0e0c9f3c77f47d443dedff3ec2f58b5a48",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "DJMAX《My Jealousy》MV · GoQ",
+      "source_url": "https://www.bilibili.com/video/BV1J7af6mEN2/"
     },
     {
       "id": "djmax-marine-to-jealousy-60-v2",
@@ -2410,7 +2480,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "b6fa5b0e0c9f3c77f47d443dedff3ec2f58b5a48",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "DJMAX《To. Jealousy》MV · Mamo.C、Dthmns、DumpingLIFE",
+      "source_url": "https://www.bilibili.com/video/BV1C3U3z5Evp/"
     },
     {
       "id": "djmax-marine-my-jealousy-32-v2",
@@ -2460,7 +2533,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "b6fa5b0e0c9f3c77f47d443dedff3ec2f58b5a48",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "DJMAX《My Jealousy》MV · GoQ",
+      "source_url": "https://www.bilibili.com/video/BV1J7af6mEN2/"
     },
     {
       "id": "djmax-marine-to-jealousy-32-v3",
@@ -2511,7 +2587,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-19",
       "source_commit": "b6fa5b0e0c9f3c77f47d443dedff3ec2f58b5a48",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "DJMAX《To. Jealousy》MV · Mamo.C、Dthmns、DumpingLIFE",
+      "source_url": "https://www.bilibili.com/video/BV1C3U3z5Evp/"
     },
     {
       "id": "rance10-kenshin-front-32-v2",
@@ -2562,7 +2641,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "e58ec489226b1e9dd2503660d25d16a2b7d35d91",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-athena-front-32-v4",
@@ -2614,7 +2696,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "e58ec489226b1e9dd2503660d25d16a2b7d35d91",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-feliss-front-32-v2",
@@ -2669,7 +2754,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "e58ec489226b1e9dd2503660d25d16a2b7d35d91",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-lia-front-32-b-v3",
@@ -2724,7 +2812,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "e58ec489226b1e9dd2503660d25d16a2b7d35d91",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-kanami-front-32-v2",
@@ -2777,7 +2868,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "e58ec489226b1e9dd2503660d25d16a2b7d35d91",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-sheila-front-32-v1",
@@ -2830,7 +2924,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "ef3b331fdda6be86d7e06bd49ddc3dd99373fd89",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-reset-front-32-v1",
@@ -2882,7 +2979,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "ef3b331fdda6be86d7e06bd49ddc3dd99373fd89",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-kou-front-32-v1",
@@ -2935,7 +3035,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "ef3b331fdda6be86d7e06bd49ddc3dd99373fd89",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-urza-front-32-v1",
@@ -2988,7 +3091,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "ef3b331fdda6be86d7e06bd49ddc3dd99373fd89",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-rizna-front-32-v1",
@@ -3041,7 +3147,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "ef3b331fdda6be86d7e06bd49ddc3dd99373fd89",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance6-magic-front-32-v2",
@@ -3095,7 +3204,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "c20e44c81da32a3be7441c7b16bccfb9a58acf87",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 6》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance6/chara/"
     },
     {
       "id": "rance10-pastel-front-32-v1",
@@ -3148,7 +3260,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "c20e44c81da32a3be7441c7b16bccfb9a58acf87",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-isoroku-front-32-v1",
@@ -3201,7 +3316,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "c20e44c81da32a3be7441c7b16bccfb9a58acf87",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-patton-front-32-v1",
@@ -3254,7 +3372,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "c20e44c81da32a3be7441c7b16bccfb9a58acf87",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-magic-front-32-v2",
@@ -3310,7 +3431,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "c20e44c81da32a3be7441c7b16bccfb9a58acf87",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "rance10-leila-front-32-v1",
@@ -3363,7 +3487,10 @@
       "released_on": "2026-12-21",
       "source_date": "2026-12-20",
       "source_commit": "c20e44c81da32a3be7441c7b16bccfb9a58acf87",
-      "pattern_license": "fufubean-patterns-1.0"
+      "pattern_license": "fufubean-patterns-1.0",
+      "source_kind": "inspired",
+      "source_credit": "AliceSoft《兰斯 10》角色立绘",
+      "source_url": "https://www.alicesoft.com/rance10/chara/"
     },
     {
       "id": "kobaryo-32-classic-outline-glasses-v13",
@@ -3410,7 +3537,10 @@
       "changes": "参考封面造型重绘正面小像，保留深色描边。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-32-sailor-outline-glasses-v13",
@@ -3457,7 +3587,10 @@
       "changes": "参考封面造型重绘正面小像，保留深色描边。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "kobaryo-40-classic-outline-glasses-v13",
@@ -3504,7 +3637,10 @@
       "changes": "参考封面造型重绘正面小像，保留深色描边。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-40-sailor-outline-glasses-v13",
@@ -3551,7 +3687,10 @@
       "changes": "参考封面造型重绘正面小像，保留深色描边。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "kobaryo-32-classic-outline-glasses-v14",
@@ -3598,7 +3737,10 @@
       "changes": "调整狼尾发束，抬高肩线，收窄上身。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-32-sailor-outline-glasses-v14",
@@ -3645,7 +3787,10 @@
       "changes": "调整狼尾发束，抬高肩线，收窄上身。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "kobaryo-40-classic-outline-glasses-v14",
@@ -3692,7 +3837,10 @@
       "changes": "调整狼尾发束，抬高肩线，收窄上身。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-40-sailor-outline-glasses-v14",
@@ -3739,7 +3887,10 @@
       "changes": "调整狼尾发束，抬高肩线，收窄上身。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "kobaryo-32-classic-outline-glasses-v15",
@@ -3786,7 +3937,10 @@
       "changes": "将向外翘的侧发收向脸颊，调整肩部轮廓。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-32-sailor-outline-glasses-v15",
@@ -3833,7 +3987,10 @@
       "changes": "将向外翘的侧发收向脸颊，调整肩部轮廓。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "kobaryo-40-classic-outline-glasses-v15",
@@ -3880,7 +4037,10 @@
       "changes": "将向外翘的侧发收向脸颊，调整肩部轮廓。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-40-sailor-outline-glasses-v15",
@@ -3927,7 +4087,10 @@
       "changes": "将向外翘的侧发收向脸颊，调整肩部轮廓。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "kobaryo-32-classic-outline-glasses-v16",
@@ -3974,7 +4137,10 @@
       "changes": "把蓝色挑染放到肩后，露出衣装。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-32-sailor-outline-glasses-v16",
@@ -4021,7 +4187,10 @@
       "changes": "把蓝色挑染放到肩后，露出衣装。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "kobaryo-40-classic-outline-glasses-v16",
@@ -4068,7 +4237,10 @@
       "changes": "把蓝色挑染放到肩后，露出衣装。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-40-sailor-outline-glasses-v16",
@@ -4115,7 +4287,10 @@
       "changes": "把蓝色挑染放到肩后，露出衣装。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "kobaryo-32-classic-outline-glasses-v17",
@@ -4162,7 +4337,10 @@
       "changes": "微调发梢弧度，让肩部轮廓更舒展。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-32-sailor-outline-glasses-v17",
@@ -4209,7 +4387,10 @@
       "changes": "微调发梢弧度，让肩部轮廓更舒展。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "kobaryo-40-classic-outline-glasses-v17",
@@ -4256,7 +4437,10 @@
       "changes": "微调发梢弧度，让肩部轮廓更舒展。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER WORLD REBOOT》封面 · 插画与设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd005/"
     },
     {
       "id": "kobaryo-40-sailor-outline-glasses-v17",
@@ -4303,7 +4487,10 @@
       "changes": "微调发梢弧度，让肩部轮廓更舒展。",
       "pattern_license": "fufubean-patterns-1.0",
       "author": "kashimiya",
-      "model": "gpt-6.3-astra"
+      "model": "gpt-6.3-astra",
+      "source_kind": "inspired",
+      "source_credit": "Kobaryo《SUPER KEY GENERATOR》封面 · 插画 ﾒﾄ · 设计 窓壁九真好キ",
+      "source_url": "https://hitnex.net/hnxcd003/"
     },
     {
       "id": "arcaea-saya-front-32-v1.0.0",
@@ -4351,7 +4538,10 @@
       "design_revision": "1",
       "series": "Arcaea",
       "collection": "arcaea-01",
-      "accepted_local_date": "2026-12-21"
+      "accepted_local_date": "2026-12-21",
+      "source_kind": "inspired",
+      "source_credit": "lowiro《Arcaea》人设 · 基础立绘 シエラ",
+      "source_url": "https://arcaea.lowiro.com/"
     },
     {
       "id": "arcaea-shirabe-front-32-v1.0.0",
@@ -4399,7 +4589,10 @@
       "design_revision": "2",
       "series": "Arcaea",
       "collection": "arcaea-01",
-      "accepted_local_date": "2026-12-21"
+      "accepted_local_date": "2026-12-21",
+      "source_kind": "inspired",
+      "source_credit": "lowiro《Arcaea》人设 · 基础立绘 未早",
+      "source_url": "https://arcaea.lowiro.com/"
     },
     {
       "id": "arcaea-ilith-front-32-v1.0.0",
@@ -4449,7 +4642,10 @@
       "design_revision": "2",
       "series": "Arcaea",
       "collection": "arcaea-01",
-      "accepted_local_date": "2026-12-21"
+      "accepted_local_date": "2026-12-21",
+      "source_kind": "inspired",
+      "source_credit": "lowiro《Arcaea》人设 · 基础立绘 nonokuro",
+      "source_url": "https://arcaea.lowiro.com/"
     },
     {
       "id": "arcaea-tairitsu-front-32-v1.0.0",
@@ -4498,7 +4694,10 @@
       "design_revision": "3",
       "series": "Arcaea",
       "collection": "arcaea-01",
-      "accepted_local_date": "2026-12-21"
+      "accepted_local_date": "2026-12-21",
+      "source_kind": "inspired",
+      "source_credit": "lowiro《Arcaea》人设 · 基础立绘 すずなし",
+      "source_url": "https://arcaea.lowiro.com/"
     },
     {
       "id": "arcaea-hikari-front-32-v1.0.0",
@@ -4546,7 +4745,10 @@
       "design_revision": "1",
       "series": "Arcaea",
       "collection": "arcaea-01",
-      "accepted_local_date": "2026-12-21"
+      "accepted_local_date": "2026-12-21",
+      "source_kind": "inspired",
+      "source_credit": "lowiro《Arcaea》人设 · 基础立绘 すずなし",
+      "source_url": "https://arcaea.lowiro.com/"
     },
     {
       "id": "cytus2-vanessa-front-32-v1.0.0",
@@ -4598,7 +4800,10 @@
       "design_revision": "3",
       "series": "Cytus II",
       "collection": "cytus2-01",
-      "accepted_local_date": "2026-12-22"
+      "accepted_local_date": "2026-12-22",
+      "source_kind": "inspired",
+      "source_credit": "Rayark《Cytus II》人设 · 基础立绘 Zavir鱷魚",
+      "source_url": "https://rayark.com/g/cytus2/"
     },
     {
       "id": "cytus2-ivy-front-32-v1.0.0",
@@ -4648,7 +4853,10 @@
       "design_revision": "2",
       "series": "Cytus II",
       "collection": "cytus2-01",
-      "accepted_local_date": "2026-12-22"
+      "accepted_local_date": "2026-12-22",
+      "source_kind": "inspired",
+      "source_credit": "Rayark《Cytus II》人设",
+      "source_url": "https://rayark.com/g/cytus2/"
     },
     {
       "id": "cytus2-robo-head-front-32-v1.0.0",
@@ -4700,7 +4908,10 @@
       "design_revision": "1",
       "series": "Cytus II",
       "collection": "cytus2-01",
-      "accepted_local_date": "2026-12-22"
+      "accepted_local_date": "2026-12-22",
+      "source_kind": "inspired",
+      "source_credit": "Rayark《Cytus II》人设",
+      "source_url": "https://rayark.com/g/cytus2/"
     },
     {
       "id": "cytus2-neko-front-32-v1.0.0",
@@ -4752,7 +4963,10 @@
       "design_revision": "1",
       "series": "Cytus II",
       "collection": "cytus2-01",
-      "accepted_local_date": "2026-12-22"
+      "accepted_local_date": "2026-12-22",
+      "source_kind": "inspired",
+      "source_credit": "Rayark《Cytus II》人设",
+      "source_url": "https://rayark.com/g/cytus2/"
     },
     {
       "id": "cytus2-paff-front-32-v1.0.0",
@@ -4807,7 +5021,1004 @@
       "design_revision": "6",
       "series": "Cytus II",
       "collection": "cytus2-01",
-      "accepted_local_date": "2026-12-22"
+      "accepted_local_date": "2026-12-22",
+      "source_kind": "inspired",
+      "source_credit": "Rayark《Cytus II》人设",
+      "source_url": "https://rayark.com/g/cytus2/"
+    },
+    {
+      "id": "sleepy-animal-60-v1.0.1",
+      "title": "抱被酣睡",
+      "author": "kashimiya",
+      "model": "gpt-6.1-sol",
+      "n": 60,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 9,
+      "colors_used": 9,
+      "total_beads": 3600,
+      "outline": "reference",
+      "tags": [
+        "用户供图",
+        "图生图纸",
+        "睡觉",
+        "被子",
+        "浅色系",
+        "60格",
+        "保留背景",
+        "棕色描边"
+      ],
+      "mode": "image",
+      "matrix_sha256": "4bbb836a7750d441d78a928141c7fb948ca5767474f7a43bafd09bfbe9634239",
+      "pattern": "library/finished/sleepy-animal-60-v1.0.1/pattern.json",
+      "chart": "library/finished/sleepy-animal-60-v1.0.1/pattern.png",
+      "preview": "library/finished/sleepy-animal-60-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "sleepy-animal-60",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "sleepy-animal-60-v1",
+      "source_kind": "direct",
+      "source_credit": "网络头像",
+      "series": "小动物"
+    },
+    {
+      "id": "usao-pink-rabbit-40-v1.0.1",
+      "title": "USAO · 红帽粉兔",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 6,
+      "colors_used": 6,
+      "total_beads": 566,
+      "outline": "none",
+      "tags": [
+        "USAO",
+        "图生图纸",
+        "头像",
+        "原图转格",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "841f31e1a42637b6b5c8e86e3623e666088dc01c6bfa71c97c26ef0c3279f1e5",
+      "pattern": "library/finished/usao-pink-rabbit-40-v1.0.1/pattern.json",
+      "chart": "library/finished/usao-pink-rabbit-40-v1.0.1/pattern.png",
+      "preview": "library/finished/usao-pink-rabbit-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "usao-pink-rabbit-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "usao-pink-rabbit-40-v1",
+      "source_kind": "direct",
+      "source_credit": "USAO 公开头像（X @USAO926）",
+      "source_url": "https://www.youtube.com/@USAO926",
+      "series": "音乐人头像"
+    },
+    {
+      "id": "joe-fight-portrait-60-v1.0.1",
+      "title": "Joe Fight · 失真肖像",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 60,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 3,
+      "colors_used": 3,
+      "total_beads": 2284,
+      "outline": "reference",
+      "tags": [
+        "Joe Fight",
+        "图生图纸",
+        "头像",
+        "失真肖像还原",
+        "60格",
+        "DJ Myosuke",
+        "耳机",
+        "黑白"
+      ],
+      "mode": "image",
+      "matrix_sha256": "16e5cb350a9782c30f2d7e47f9883a0dfae496ced77b5f534b14859e2eb2b491",
+      "pattern": "library/finished/joe-fight-portrait-60-v1.0.1/pattern.json",
+      "chart": "library/finished/joe-fight-portrait-60-v1.0.1/pattern.png",
+      "preview": "library/finished/joe-fight-portrait-60-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "joe-fight-portrait-60",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "joe-fight-portrait-60-v1",
+      "source_kind": "direct",
+      "source_credit": "Joe Fight 公开头像（X @joe__fight）",
+      "source_url": "https://www.youtube.com/@JoeFight",
+      "series": "音乐人头像"
+    },
+    {
+      "id": "joe-fight-chibi-32-v1.0.1",
+      "title": "Joe Fight · Q 版头像",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 32,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 3,
+      "colors_used": 3,
+      "total_beads": 665,
+      "outline": "reference",
+      "tags": [
+        "Joe Fight",
+        "图生图纸",
+        "头像",
+        "Q 版头像",
+        "32格",
+        "DJ Myosuke",
+        "耳机",
+        "黑白"
+      ],
+      "mode": "image",
+      "matrix_sha256": "35dfe2ead8a25194715ef1cded7acef801d1167ad74a66bbc2f85f85fd05c49d",
+      "pattern": "library/finished/joe-fight-chibi-32-v1.0.1/pattern.json",
+      "chart": "library/finished/joe-fight-chibi-32-v1.0.1/pattern.png",
+      "preview": "library/finished/joe-fight-chibi-32-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "joe-fight-chibi-32",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "joe-fight-chibi-32-v2",
+      "source_kind": "adapted",
+      "source_credit": "Joe Fight 公开头像（X @joe__fight）· 工坊 Q 版改编",
+      "source_url": "https://www.youtube.com/@JoeFight",
+      "series": "音乐人头像"
+    },
+    {
+      "id": "doroc-jaken-avatar-32-v1.0.1",
+      "title": "Doroc · 呆脸小头像",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 32,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 7,
+      "colors_used": 7,
+      "total_beads": 682,
+      "outline": "reference",
+      "tags": [
+        "Doroc",
+        "DJ Myosuke",
+        "からめる",
+        "邪剑",
+        "邪剣・ガルドヴァザーグ",
+        "傻子 Doroc 小头像",
+        "截图提炼",
+        "32格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "c8c385bb8334ec3b57cb0f1036755734cd1cecae8ae8ca8a6589fd0338d9da41",
+      "pattern": "library/finished/doroc-jaken-avatar-32-v1.0.1/pattern.json",
+      "chart": "library/finished/doroc-jaken-avatar-32-v1.0.1/pattern.png",
+      "preview": "library/finished/doroc-jaken-avatar-32-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "doroc-jaken-avatar-32",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "doroc-jaken-avatar-32-v7",
+      "source_kind": "adapted",
+      "source_credit": "《邪剑》MV · DJ Myosuke · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=eM9A8ixRDlQ",
+      "series": "邪剑"
+    },
+    {
+      "id": "doroc-jaken-cheering-40-v1.0.1",
+      "title": "Doroc · 双拳欢呼",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 7,
+      "colors_used": 7,
+      "total_beads": 1044,
+      "outline": "reference",
+      "tags": [
+        "Doroc",
+        "DJ Myosuke",
+        "からめる",
+        "邪剑",
+        "邪剣・ガルドヴァザーグ",
+        "双拳欢呼",
+        "截图半身改编",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "242ba00a1b490cefda229c74d0fc16be365426c1fc11ff0e6902665f5ffda6d6",
+      "pattern": "library/finished/doroc-jaken-cheering-40-v1.0.1/pattern.json",
+      "chart": "library/finished/doroc-jaken-cheering-40-v1.0.1/pattern.png",
+      "preview": "library/finished/doroc-jaken-cheering-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "doroc-jaken-cheering-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "doroc-jaken-cheering-40-v6",
+      "source_kind": "adapted",
+      "source_credit": "《邪剑》MV · DJ Myosuke · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=eM9A8ixRDlQ",
+      "series": "邪剑"
+    },
+    {
+      "id": "miku-kaiju-monster-head-32-v1.0.1",
+      "title": "《想成为怪兽》 · 绿色怪兽头像",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 32,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 3,
+      "colors_used": 3,
+      "total_beads": 465,
+      "outline": "reference",
+      "tags": [
+        "想成为怪兽",
+        "怪獣になりたい",
+        "Sakuzyo",
+        "初音未来",
+        "からめる",
+        "绿色怪兽头像",
+        "32格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "b8d3c298a7b9d728abe731e608bdc6c097a03bdbbc9c6c4d3c8cbe7f080ca99d",
+      "pattern": "library/finished/miku-kaiju-monster-head-32-v1.0.1/pattern.json",
+      "chart": "library/finished/miku-kaiju-monster-head-32-v1.0.1/pattern.png",
+      "preview": "library/finished/miku-kaiju-monster-head-32-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "miku-kaiju-monster-head-32",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "miku-kaiju-monster-head-32-v1",
+      "source_kind": "adapted",
+      "source_credit": "《想成为怪兽》MV · Sakuzyo、初音未来 · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=TbakFPc4ZTw",
+      "series": "想成为怪兽"
+    },
+    {
+      "id": "miku-kaiju-long-armed-monster-40-v1.0.1",
+      "title": "《想成为怪兽》 · 长臂怪兽",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 3,
+      "colors_used": 3,
+      "total_beads": 479,
+      "outline": "reference",
+      "tags": [
+        "想成为怪兽",
+        "怪獣になりたい",
+        "Sakuzyo",
+        "初音未来",
+        "からめる",
+        "长臂怪兽",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "337b54dc87fc781061f7dc93ceb4f17385d8622f739d72ce7c4f3ad448b541da",
+      "pattern": "library/finished/miku-kaiju-long-armed-monster-40-v1.0.1/pattern.json",
+      "chart": "library/finished/miku-kaiju-long-armed-monster-40-v1.0.1/pattern.png",
+      "preview": "library/finished/miku-kaiju-long-armed-monster-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "miku-kaiju-long-armed-monster-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "miku-kaiju-long-armed-monster-40-v2",
+      "source_kind": "adapted",
+      "source_credit": "《想成为怪兽》MV · Sakuzyo、初音未来 · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=TbakFPc4ZTw",
+      "series": "想成为怪兽"
+    },
+    {
+      "id": "miku-kaiju-laser-60-dot-v1.0.1",
+      "title": "《想成为怪兽》 · 喷射激光",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 60,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 6,
+      "colors_used": 6,
+      "total_beads": 852,
+      "outline": "reference",
+      "tags": [
+        "想成为怪兽",
+        "怪獣になりたい",
+        "Sakuzyo",
+        "初音未来",
+        "からめる",
+        "喷射激光",
+        "60格",
+        "豆豆眼"
+      ],
+      "mode": "image",
+      "matrix_sha256": "5b0a7a934e3006dc2e3bbd8c078206d9fc6b9b95f7d26a8c320467ba5efd6ebf",
+      "pattern": "library/finished/miku-kaiju-laser-60-dot-v1.0.1/pattern.json",
+      "chart": "library/finished/miku-kaiju-laser-60-dot-v1.0.1/pattern.png",
+      "preview": "library/finished/miku-kaiju-laser-60-dot-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "miku-kaiju-laser-60-dot",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "miku-kaiju-laser-60-dot-v4",
+      "source_kind": "adapted",
+      "source_credit": "《想成为怪兽》MV · Sakuzyo、初音未来 · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=TbakFPc4ZTw",
+      "series": "想成为怪兽"
+    },
+    {
+      "id": "miku-kaiju-fists-march-52-dot-v1.0.1",
+      "title": "《想成为怪兽》 · 举拳行走",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 52,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 11,
+      "colors_used": 11,
+      "total_beads": 836,
+      "outline": "reference",
+      "tags": [
+        "想成为怪兽",
+        "怪獣になりたい",
+        "Sakuzyo",
+        "初音未来",
+        "からめる",
+        "举拳行走",
+        "52格",
+        "豆豆眼"
+      ],
+      "mode": "image",
+      "matrix_sha256": "647d3067cbcf8eb2a73903c9562aabfce457a9b9c1136b0b7bedf1eb8ee7a74f",
+      "pattern": "library/finished/miku-kaiju-fists-march-52-dot-v1.0.1/pattern.json",
+      "chart": "library/finished/miku-kaiju-fists-march-52-dot-v1.0.1/pattern.png",
+      "preview": "library/finished/miku-kaiju-fists-march-52-dot-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "miku-kaiju-fists-march-52-dot",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "miku-kaiju-fists-march-52-dot-v5",
+      "source_kind": "adapted",
+      "source_credit": "《想成为怪兽》MV · Sakuzyo、初音未来 · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=TbakFPc4ZTw",
+      "series": "想成为怪兽"
+    },
+    {
+      "id": "sausage-fattener-48-v1.0.1",
+      "title": "大香肠饱和器 · 怒脸香肠",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 48,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 7,
+      "colors_used": 7,
+      "total_beads": 640,
+      "outline": "reference",
+      "tags": [
+        "Dada Life",
+        "Sausage Fattener",
+        "大香肠饱和器",
+        "音频插件",
+        "怒脸",
+        "48格",
+        "单体"
+      ],
+      "mode": "text",
+      "matrix_sha256": "b65389c2028726d277dda593287534fc9c33ca155f3bfca102f77ae60e81ceae",
+      "pattern": "library/finished/sausage-fattener-48-v1.0.1/pattern.json",
+      "chart": "library/finished/sausage-fattener-48-v1.0.1/pattern.png",
+      "preview": "library/finished/sausage-fattener-48-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "sausage-fattener-48",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "sausage-fattener-48-v2",
+      "source_kind": "direct",
+      "source_credit": "Dada Life · Sausage Fattener 插件形象",
+      "source_url": "https://dadalife.com/sausage-fattener/",
+      "series": "音乐插件"
+    },
+    {
+      "id": "doroc-jaken-dual-props-60-v1.0.1",
+      "title": "Doroc · 邪剑与火箭筒 · 实拼修订",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 60,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 14,
+      "colors_used": 14,
+      "total_beads": 1205,
+      "outline": "reference",
+      "tags": [
+        "Doroc",
+        "DJ Myosuke",
+        "からめる",
+        "邪剑",
+        "邪剣・ガルドヴァザーグ",
+        "邪剑与火箭筒",
+        "截图动作转格",
+        "60格",
+        "实拼回录",
+        "手改"
+      ],
+      "mode": "image",
+      "matrix_sha256": "5278aeedba37e2957c21be61eb2954348865873a12327c7915682f2c16daea46",
+      "pattern": "library/finished/doroc-jaken-dual-props-60-v1.0.1/pattern.json",
+      "chart": "library/finished/doroc-jaken-dual-props-60-v1.0.1/pattern.png",
+      "preview": "library/finished/doroc-jaken-dual-props-60-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "doroc-jaken-dual-props-60",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "doroc-jaken-dual-props-60-v4",
+      "source_kind": "adapted",
+      "source_credit": "《邪剑》MV · DJ Myosuke · 影像 からめる",
+      "source_url": "https://www.youtube.com/watch?v=eM9A8ixRDlQ",
+      "series": "邪剑"
+    },
+    {
+      "id": "djmax-cursor-clear-40-v1.0.1",
+      "title": "DJMAX · CLEAR",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 12,
+      "colors_used": 12,
+      "total_beads": 508,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "CLEAR",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "6e35b7fab2a5120394a969d10880240a123e87cb4799f6aef8c3bb1a0e4c38c2",
+      "pattern": "library/finished/djmax-cursor-clear-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-clear-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-clear-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-clear-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-clear-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-delu-40-v1.0.1",
+      "title": "DJMAX · DELU",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 12,
+      "colors_used": 10,
+      "total_beads": 580,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "DELU",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "f597aa254f7470af3bebab8514aa0cb413da26555104c49aff686362dfe008be",
+      "pattern": "library/finished/djmax-cursor-delu-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-delu-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-delu-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-delu-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-delu-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-diein-40-v1.0.1",
+      "title": "DJMAX · DIEIN",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 12,
+      "colors_used": 11,
+      "total_beads": 587,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "DIEIN",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "b7ffdf32783fd27ae13700b41fedb19504d906ec1386e61e683ab36d3905fe57",
+      "pattern": "library/finished/djmax-cursor-diein-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-diein-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-diein-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-diein-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-diein-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-dieintower-40-v1.0.1",
+      "title": "DJMAX · DIEINTOWER",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 13,
+      "colors_used": 13,
+      "total_beads": 606,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "DIEINTOWER",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "825ba847c12322b7c7f743c54ce643f7917b6a9897c45bf9d476703fb065907b",
+      "pattern": "library/finished/djmax-cursor-dieintower-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-dieintower-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-dieintower-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-dieintower-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-dieintower-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-fail-40-v1.0.1",
+      "title": "DJMAX · FAIL",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 12,
+      "colors_used": 10,
+      "total_beads": 491,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "FAIL",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "ab5729624ab92b96a185fcb0d646c8a01460b0301eb47308e479ca8ffce6ce92",
+      "pattern": "library/finished/djmax-cursor-fail-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-fail-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-fail-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-fail-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-fail-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-jormungandr-40-v1.0.1",
+      "title": "DJMAX · JORMUNGANDR",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 14,
+      "colors_used": 14,
+      "total_beads": 512,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "JORMUNGANDR",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "2a3dcb080fdb82805c9cbfb7e8110017e4e9eb112ff9d8105e6299ae779ce016",
+      "pattern": "library/finished/djmax-cursor-jormungandr-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-jormungandr-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-jormungandr-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-jormungandr-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-jormungandr-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-kohiodoshi-40-v1.0.1",
+      "title": "DJMAX · KOHIODOSHI",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 12,
+      "colors_used": 11,
+      "total_beads": 401,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "KOHIODOSHI",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "db14ceec8a99b3eac0ee4769edae8b0136a387e4166ee439a0a941967af1eeba",
+      "pattern": "library/finished/djmax-cursor-kohiodoshi-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-kohiodoshi-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-kohiodoshi-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-kohiodoshi-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-kohiodoshi-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-lena-40-v1.0.1",
+      "title": "DJMAX · LENA",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 12,
+      "colors_used": 9,
+      "total_beads": 442,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "LENA",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "27914f56702d7bbab4b75cd1261553e2656b23531db949642fc9c53b87ee7f54",
+      "pattern": "library/finished/djmax-cursor-lena-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-lena-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-lena-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-lena-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-lena-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-piyo-40-v1.0.1",
+      "title": "DJMAX · PIYO",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 12,
+      "colors_used": 5,
+      "total_beads": 87,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "PIYO",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "50f0202722cecb71d77d668ad101b5ba901e5e6ea4a00f98d5b6d9e440b8fa6d",
+      "pattern": "library/finished/djmax-cursor-piyo-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-piyo-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-piyo-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-piyo-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-piyo-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-play-40-v1.0.1",
+      "title": "DJMAX · PLAY",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 12,
+      "colors_used": 12,
+      "total_beads": 328,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "PLAY",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "a9b820a976f942bbe1b3aadf02365b2e05fd855a991127a3e471ccb1deafd3b9",
+      "pattern": "library/finished/djmax-cursor-play-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-play-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-play-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-play-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-play-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-server-40-v1.0.1",
+      "title": "DJMAX · SERVER",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 13,
+      "colors_used": 13,
+      "total_beads": 363,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "SERVER",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "5c763df25d24fccff73473e36616ae519eb879b2a21decbf5a0a3510eff62f94",
+      "pattern": "library/finished/djmax-cursor-server-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-server-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-server-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-server-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-server-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-sui-40-v1.0.1",
+      "title": "DJMAX · SUI",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 12,
+      "colors_used": 12,
+      "total_beads": 400,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "SUI",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "2e742858e90a8be2416ef6d7ea13eea46ad57b539c612d94626c083720dbd423",
+      "pattern": "library/finished/djmax-cursor-sui-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-sui-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-sui-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-sui-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-sui-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
+    },
+    {
+      "id": "djmax-cursor-typos-40-v1.0.1",
+      "title": "DJMAX · TYPOS",
+      "author": "kashimiya",
+      "model": "gpt-6.2-astra",
+      "n": 40,
+      "palette": {
+        "id": "mard-221-community",
+        "version": "1.0.0"
+      },
+      "max_colors": 13,
+      "colors_used": 13,
+      "total_beads": 428,
+      "outline": "reference",
+      "tags": [
+        "DJMAX",
+        "TYPOS",
+        "光标",
+        "鼠标指针",
+        "像素人物",
+        "40格"
+      ],
+      "mode": "image",
+      "matrix_sha256": "03e2bd608037a061226385b30bc5328352cc6fdefeb83f1f9ca1129354a65202",
+      "pattern": "library/finished/djmax-cursor-typos-40-v1.0.1/pattern.json",
+      "chart": "library/finished/djmax-cursor-typos-40-v1.0.1/pattern.png",
+      "preview": "library/finished/djmax-cursor-typos-40-v1.0.1/preview.png",
+      "feedback": "accepted",
+      "work_id": "djmax-cursor-typos-40",
+      "version": "1.0.1",
+      "released_on": "2026-12-22",
+      "changes": "图纸页脚、PNG 信息和暗水印补充素材来源，拼法与用豆不变。",
+      "pattern_license": "fufubean-patterns-1.0",
+      "previous_id": "djmax-cursor-typos-40-v1",
+      "source_kind": "direct",
+      "source_credit": "DJMAX 光标 · B 站用户 Ttic3 分享",
+      "source_url": "https://www.bilibili.com/video/BV1EBjP6DEVZ/",
+      "series": "DJMAX 光标"
     }
   ]
 }

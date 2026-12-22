@@ -6,8 +6,10 @@ It does not require the PNG text chunks, a server, a key, or any user account.
 import hashlib
 import json
 from pathlib import Path
+import re
 import struct
 import unicodedata
+from urllib.parse import urlsplit
 import zlib
 
 import numpy as np
@@ -21,6 +23,8 @@ MAGIC = b"FFB1"
 STRIP = (640, 16)
 LOCAL_PREFERENCES = Path(__file__).resolve().parents[3] / "library/preferences.local.json"
 FIELDS = {"author": ("图纸作者", 48), "model": ("制图模型", 80)}
+SOURCE_KINDS = ("direct", "adapted", "inspired")
+SOURCE_FIELDS = {"source_kind": "SourceKind", "source_credit": "Source", "source_url": "SourceURL"}
 
 
 def matrix_hash(pattern):
@@ -30,7 +34,7 @@ def matrix_hash(pattern):
 
 
 def validate_field(key, value):
-    label, limit = FIELDS[key]
+    label, limit = ("素材来源", 80) if key == "source_credit" else FIELDS[key]
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"请填写{label}（--{key}）。")
     value = value.strip()
@@ -43,6 +47,35 @@ def validate_field(key, value):
     if value.casefold() in ("未知", "待填", "待填写", "未填写", "unknown", "tbd", "null", "n/a"):
         raise ValueError(f"定稿前请确认{label}，不要填写占位符。")
     return value
+
+
+def source_fields(pattern, *, draft=False):
+    """Export only deliberate public credit, never the private brief or input path."""
+    kind = pattern.get("source_kind")
+    mode = (pattern.get("brief") or {}).get("mode") or pattern.get("mode")
+    if kind is None and mode in ("image", "sample-grid", "cursor", "cur", "ani"):
+        kind = "direct"
+    if kind is not None and kind not in SOURCE_KINDS:
+        raise ValueError("素材类型须为 direct、adapted 或 inspired。")
+    result = {"source_kind": kind} if kind else {}
+    value, url = pattern.get("source_credit"), pattern.get("source_url")
+    if not value:
+        if url or (kind == "direct" and not draft):
+            raise ValueError("请先询问用户素材来源并填写 --source-credit。用户确实不清楚时填“不明来源”。")
+        return result
+    credit = validate_field("source_credit", value)
+    if (credit in ("用户供图", "用户提供", "原图", "未知来源") or
+            re.search(r"(?i)(?:[a-z]:[\\/]|\\|file:|^/|^\.\.?/|\.(?:png|jpe?g|gif|webp|cur|ani)$)", credit)):
+        raise ValueError("请填写可公开的素材来源，不要用供图说明、文件名或本机路径。")
+    result["source_credit"] = credit
+    if url is not None:
+        if not isinstance(url, str) or len(url)>300 or re.search(r"[\s\\\x00-\x1f\x7f]", url):
+            raise ValueError("请填写不超过 300 字的公开来源链接。")
+        parts = urlsplit(url)
+        if parts.scheme not in ("https", "http") or not parts.hostname or parts.username is not None:
+            raise ValueError("素材链接须为公开的 HTTP 或 HTTPS 地址。")
+        result["source_url"] = url
+    return result
 
 
 def local_author():
@@ -73,7 +106,7 @@ def required(pattern):
 
 def metadata(pattern):
     info = required(pattern)
-    release = {}
+    release = {SOURCE_FIELDS[k]: v for k,v in source_fields(pattern, draft=True).items()}
     if isinstance(pattern.get("version"), str):
         release["Version"] = pattern["version"]
     for src, dest in (("work_id","WorkID"),("design_revision","DesignRevision"),
@@ -87,7 +120,7 @@ def metadata(pattern):
 def mark(pattern, matrix_sha256, draft=False):
     release = {k: pattern[k] for k in ("work_id", "version", "released_on", "design_revision", "pattern_license")
                if pattern.get(k) is not None and not (k == "version" and type(pattern[k]) is int)}
-    return {"schema": MARK_VERSION, **required(pattern), "skill": SKILL,
+    return {"schema": MARK_VERSION, **required(pattern), **source_fields(pattern, draft=draft), "skill": SKILL,
             "software": SOFTWARE, "pattern_id": pattern["id"],
             "matrix_sha256": matrix_sha256, "draft": bool(draft), **release}
 

@@ -327,6 +327,13 @@ def validate_pattern(pattern, palette, pattern_path=None, allow_empty=False):
             report.update(credits.required(pattern))
         except ValueError as exc:
             warning('CREDIT-01', str(exc) + ' 定稿导出和入库前须补全。')
+        try:
+            source=credits.source_fields(pattern)
+            report.update(source)
+            if source.get('source_kind')=='adapted' and not source.get('source_credit'):
+                warning('SOURCE-01','保留原作动作或构图的改编建议标注素材来源。')
+        except ValueError as exc:
+            error('SOURCE-01',str(exc))
     n = pattern.get('n')
     grid = pattern.get('grid')
     if type(n) is not int or not 1 <= n <= 300:
@@ -463,6 +470,7 @@ def image_to_pattern(image, n, palette, max_colors=12, pixel_art=False, alpha_th
                 if code is None and any(0<=r+dr<n and 0<=c+dc<n and original[r+dr][c+dc] is not None for dr,dc in NEIGHBORS):
                     pattern['grid'][r][c]=outline_code
         operations.append({'action':'outer-four-neighbor-outline','code':outline_code})
+    pattern['source_kind']='direct'
     pattern['operations']=operations
     return pattern
 
@@ -492,6 +500,7 @@ def sample_grid(image, n, box, occupied_mask, palette, max_colors=12):
     pattern=new_pattern(n,palette,max_colors=max_colors,outline='reference')
     for (r,c),code in zip(positions,codes):
         pattern['grid'][r][c]=code
+    pattern['source_kind']='direct'
     pattern['operations']=[{'action':'sample-known-grid','box':box,'manual_reference_review_required':True}]
     return pattern
 
@@ -644,6 +653,13 @@ def render_chart(pattern,palette,out,cell=None,explicit_font=None,draft=False,pa
         draw.text((margin,note_y+i*42),line,font=fit_text(draw,line,width-margin*2-reserved,25,False,explicit_font),fill='#697680')
     attribution={}
     if attributed:
+        if pattern.get('source_credit'):
+            source='素材来源   '+credits.source_fields(pattern,draft=draft)['source_credit']
+            space=width-2*margin-draw.textlength(notes[0],font=font(25,explicit=explicit_font))-30
+            face=fit_text(draw,source,space,25,False,explicit_font)
+            if face.size<16 or draw.textlength(source,font=face)>space:
+                raise ValueError('来源说明过长，请精简公开署名，链接另填 --source-url。')
+            draw.text((width-margin,note_y),source,font=face,fill='#484064',anchor='ra')
         draw.text((width-margin,note_y+42),label,font=label_font,fill='#645487',anchor='ra')
         attribution=credits.metadata(pattern)
         attribution.update(Title=title,watermark=credits.MARK_VERSION)
@@ -727,6 +743,7 @@ def record_pattern(pattern_path,chart,preview,library_path,palette,feedback='unr
            'chart':chart.relative_to(repo).as_posix(),'preview':preview.relative_to(repo).as_posix(),
            'feedback':feedback,'notes':pattern.get('review_notes',[]),'sources':pattern.get('brief',{}).get('sources',[])}
     entry.update(versions.fields(pattern))
+    entry.update(credits.source_fields(pattern))
     if index.get('final_only'):
         versions.validate(pattern,public=True)
         folder = repo / 'library' / 'finished' / pattern['id']
@@ -741,7 +758,8 @@ def record_pattern(pattern_path,chart,preview,library_path,palette,feedback='unr
     if index.get('final_only'):
         if not existing:
             versions.check_next(entry,index['patterns'])
-        elif (versions.fields(existing)!=versions.fields(entry) or credits.required(existing)!=attribution):
+        elif (versions.fields(existing)!=versions.fields(entry) or credits.required(existing)!=attribution
+              or credits.source_fields(existing)!=credits.source_fields(pattern)):
             raise ValueError('已发布版的署名或版本记录不可改写，请创建新的修订版。')
         if entry.get('previous_id'):
             prev=next(p for p in index['patterns'] if p['id']==entry['previous_id'])
@@ -773,6 +791,9 @@ def main(argv=None):
     atlas=sub.add_parser('palette-chart');atlas.add_argument('--out',required=True)
     record=sub.add_parser('record');record.add_argument('pattern');record.add_argument('--chart',required=True);record.add_argument('--preview',required=True);record.add_argument('--library',required=True);record.add_argument('--feedback',default='unreviewed')
     for command in (convert,sample,render):
+        command.add_argument('--source-kind',choices=credits.SOURCE_KINDS,help='直接转图 direct、二创改编 adapted 或仅参考人设 inspired')
+        command.add_argument('--source-credit',help='可公开的素材来源。直接转图先问用户，确实不清楚时填“不明来源”')
+        command.add_argument('--source-url',help='可选的公开原链接')
         command.add_argument('--author',help='图纸作者的公开署名，优先于矩阵和本机默认值')
         command.add_argument('--model',help='实际制图模型，可填多个。没有使用模型请写“纯手工”')
     render.add_argument('--previous',type=Path,help='上一正式版的 pattern.json，须使用不同 ID')
@@ -794,6 +815,14 @@ def main(argv=None):
         return 2 if result['metadata']=='conflict' or result.get('pattern_matches') is False else 0
     def prepare_credits(pattern):
         credits.apply(pattern,author=args.author,model=args.model)
+        for field in credits.SOURCE_FIELDS:
+            value=getattr(args,field)
+            if value is not None:
+                pattern[field]=value.strip()
+        try:
+            pattern.update(credits.source_fields(pattern))
+        except ValueError as exc:
+            print(f'素材来源提醒：{exc}',file=sys.stderr)
         try:
             credits.required(pattern)
         except ValueError as exc:
@@ -851,7 +880,8 @@ def main(argv=None):
                 existing=next((r for r in read_json(index)['patterns'] if r['id']==folder.name),None)
                 if existing and versions.public_entry(existing) and (args.draft or pattern['id']!=existing['id']
                         or matrix_hash(pattern)!=existing['matrix_sha256'] or versions.fields(pattern)!=versions.fields(existing)
-                        or credits.required(pattern)!=credits.required(existing)):
+                        or credits.required(pattern)!=credits.required(existing)
+                        or credits.source_fields(pattern)!=credits.source_fields(existing)):
                     raise ValueError('已发布的图纸不可就地改写。请用新 ID、新目录和 --previous 创建下一版。')
         report=render_chart(pattern,palette,args.out,args.cell,args.font,args.draft,args.pattern)
         if args.preview:render_preview(pattern,palette,args.preview)

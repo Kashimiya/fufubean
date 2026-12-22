@@ -25,10 +25,22 @@ python skills/bead-patterns/scripts/bead.py read-mark work/my-pattern-v1/pattern
 
 完整定稿应返回 `copies=6`、`metadata=match`，指定矩阵时还应有 `pattern_matches=true`。只去掉 PNG 文字信息可读到 `metadata=absent`。转成 JPEG、平台压缩、缩放或裁掉页边可能令水印失效。水印不加密，可能被伪造。它只能辅助核对来源，不能证明权属、核验每个图像像素或代替转载授权。
 
+## 素材来源与转图
+
+在矩阵顶层填写 `source_kind`、`source_credit` 和可选的 `source_url`。对应命令行参数是 `--source-kind`、`--source-credit`、`--source-url`，适用于 `convert`、`sample-grid` 和 `render`。不要把私有的 `brief.sources`、文件路径、图片哈希或 Git 提交号当作公开署名。
+
+| 创作方式 | 标注规则 |
+| --- | --- |
+| `direct` 直接转图、逐格复刻或轻微调整 | 必填。先问用户来源，确实不知道时填写「不明来源」。转换、采样默认此类，手工复刻及光标等文件同样适用 |
+| `adapted` 有明显重绘或改编，保留原动作或构图 | 建议标注，尽可能给出作品名、创作者与原链接 |
+| `inspired` 只借用人设，动作及构图重新创作 | 可选，保留已有署名和许可要求 |
+
+来源写简短、可公开的单行文字，例如「网络头像」或「DJMAX 光标，由 B 站用户 Ttic3 分享」。公开链接只用 HTTP 或 HTTPS。原作作者、分享者、图纸作者各自注明。缺来源可以保存待核对的矩阵和草图，直接转图须补齐来源才能正式导出和归档。交付时检查图纸页脚、PNG 信息和暗水印。更新已发布图纸的印刷内容时另发补丁版，保持旧文件不变。
+
 ## 图片转图纸
 
 ```powershell
-python skills/bead-patterns/scripts/bead.py convert input.png --size 40 --max-colors 8 --outline none --title "我的图纸" --id my-pattern-v1 --author "图纸作者笔名" --model "实际制图模型" --out work/my-pattern-v1/pattern.json
+python skills/bead-patterns/scripts/bead.py convert input.png --size 40 --max-colors 8 --outline none --title "我的图纸" --id my-pattern-v1 --author "图纸作者笔名" --model "实际制图模型" --source-credit "本人拍摄" --out work/my-pattern-v1/pattern.json
 python skills/bead-patterns/scripts/bead.py validate work/my-pattern-v1/pattern.json --report work/my-pattern-v1/report.json
 python skills/bead-patterns/scripts/bead.py render work/my-pattern-v1/pattern.json --out work/my-pattern-v1/pattern.png --preview work/my-pattern-v1/preview.png
 ```
