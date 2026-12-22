@@ -101,6 +101,11 @@ comparison.*
 !/library/sets/arcaea-01/lookbook.png
 !/library/sets/arcaea-01/materials.png
 !/library/sets/arcaea-01/arcaea-01.zip
+!/library/sets/arcaea-02/
+/library/sets/arcaea-02/*
+!/library/sets/arcaea-02/lookbook.png
+!/library/sets/arcaea-02/materials.png
+!/library/sets/arcaea-02/arcaea-02.zip
 !/library/sets/cytus2-01/
 /library/sets/cytus2-01/*
 !/library/sets/cytus2-01/lookbook.png
