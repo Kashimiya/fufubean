@@ -20,10 +20,13 @@
     const img = new Image();
     img.src = record.thumb;
     await img.decode();
-    const make = () => {
+    const make = (density=1) => {
       const c = document.createElement("canvas");
-      c.width=record.width; c.height=record.height;
-      return c.getContext("2d");
+      c.width=record.width*density; c.height=record.height*density;
+      const layer=c.getContext("2d");
+      layer.imageSmoothingEnabled=false;
+      layer.scale(density,density);
+      return layer;
     };
     const base = make(), prop = make();
     base.drawImage(img,0,0);
@@ -54,26 +57,36 @@
       rig=name;
       move(0,13,6,15); move(15,13,6,15);
     } else if(name==="piyo" && is(11,12)) rig=name;
-    // Paint at the original grid resolution. Overpainting after scaling can
-    // leave a thin antialiased sliver of the original lash at non-integer zoom.
+    // Precompose the whole head before it moves. At the stage's 2x density,
+    // half-cell curves stay crisp without leaving any original lashes behind.
     const faces={};
-    if(rig==="marine") for(const mood of ["blink","happy"]) {
-      const face=make();
+    if(rig==="marine") for(const mood of ["blink","happy","sing"]) {
+      const face=make(2);
       face.drawImage(base.canvas,0,0);
       face.fillStyle="#7ec5f9";
       face.fillRect(10,11,1,1); face.fillRect(20,11,1,1);
       face.fillStyle="#ffe4d3";
       face.fillRect(11,11,3,3); face.fillRect(17,11,3,3);
       face.fillStyle="#364a89";
-      for(const x of [12,17]) {
-        face.fillRect(x,mood==="happy"?12:13,2,1);
-        if(mood==="happy") {
-          face.fillRect(x-1,13,1,1); face.fillRect(x+2,13,1,1);
+      // Leave row 13 entirely skin-coloured between the eyes and mouth.
+      for(const x of [11,17]) {
+        face.fillRect(x+.5,mood==="blink"?12:11.5,2,1);
+        if(mood!=="blink") {
+          face.fillRect(x,12,1,1); face.fillRect(x+2,12,1,1);
         }
       }
-      if(mood==="happy") {
-        face.fillStyle="#f47195";
-        face.fillRect(15,14,1,1);
+      if(mood!=="blink") {
+        face.fillStyle="#ffacc0";
+        face.fillRect(11,14,2,1); face.fillRect(18,14,2,1);
+        if(mood==="sing") {
+          face.fillStyle="#d6436b";
+          face.fillRect(14,14,3,1);
+          face.fillStyle="#f47591";
+        } else {
+          face.fillStyle="#eb5481";
+          face.fillRect(14,14,1,1); face.fillRect(16,14,1,1);
+        }
+        face.fillRect(14.5,14.5,2,1);
       }
       faces[mood]=face.canvas;
     }
@@ -228,11 +241,11 @@
     function actor(i,x,size,bounce=0,opts={}) {
       const a=lineup[i];
       if (!a) return;
-      const {prop,rig}=a;
+      const {img,prop,rig}=a;
       const t=since;
       const react=hovered===i && moving();
       const blink=(time+.75*i)%3.75<.15, cheer=opts.cheer || react;
-      const img=a.faces[cheer?"happy":blink?"blink":""] || a.img;
+      const head=a.faces[opts.sing?"sing":cheer?"happy":blink?"blink":""] || img;
       const scale=size/img.height, bw=img.width*scale;
       const dy=react ? 1.5+abs(sin(time*7))*2 : 0;
       const breath=sin(time*3.1+i*2.1)>.32?1:0;
@@ -255,7 +268,7 @@
       const joint=floor(img.height*.72);
       ctx.drawImage(img,0,joint-1,img.width,img.height-joint+1,0,joint-1,img.width,img.height-joint+1);
       ctx.translate(0,breath);
-      ctx.drawImage(img,0,0,img.width,joint,0,0,img.width,joint);
+      ctx.drawImage(head,0,0,head.width,joint*head.height/img.height,0,0,img.width,joint);
       expression(rig,blink,cheer);
       if(rig==="rance") sword(t,a,opts.lift || 0,opts.light);
       ctx.restore();
@@ -292,11 +305,14 @@
       const tap=(t%.32)/.32;
       if(t<1) for(let i=0;i<4;i++) box(rance+14+i*3,floorY-2-i+(i%2),2,1,"#ffffed");
       const yc=actor(0,cat,23,1.8*beat,{cheer:cheering});
-      const ym=actor(1,marine,34,2+sin(time*3)*1.25+jump(t,3.46,.56,4.5)+beat*3,{wave:cheering,cheer:t>3.75 && t<8});
+      const speaking=t>=3.58 && t<5.62;
+      const ym=actor(1,marine,34,2+sin(time*3)*1.25+jump(t,3.46,.56,4.5)+beat*3,{
+        wave:cheering, cheer:t>=3.58 && t<8, sing:speaking && (t-3.58)%.32<.18
+      });
       const yr=actor(2,rance,35,jump(t,.68,.38,3)+(t<.68?tap*(1-tap)*9:beat),{lift:lifted,light:cheering});
       if(t<1) note(marine+17,ym+1+sin(time*4),"#e35093");
       if(t>=1.03 && t<3.55) say(home,yr,"Marine，看我的剑！");
-      if(t>=3.58 && t<5.62) say(marine,ym,"好棒的应援棒 ♪");
+      if(speaking) say(marine,ym,"好棒的应援棒 ♪");
       if(t>=6.06 && t<8.35) say(home,yr,"这可是魔剑啊！");
       if(cheering) {
         for(let j=0;j<5;j++) {
