@@ -44,6 +44,8 @@ Sewerslvt 系列的散发绷带、紫绣旗袍和青花旗袍三款拼豆图纸�
 
 [《Arcaea》](https://arcaea.lowiro.com/) 第二期的五款拼豆图纸参考搭档的基础立绘。据 Arcaea 中文维基记载，シエラ绘制了[红](https://wiki.arcaea.cn/红)、[爱托](https://wiki.arcaea.cn/爱托)和[露娜](https://wiki.arcaea.cn/露娜)，softmode 绘制了[忘却](https://wiki.arcaea.cn/忘却)，そゐち绘制了[彩梦](https://wiki.arcaea.cn/彩梦)。角色及原作美术的权利归 lowiro 和各自权利人。套装仅收录拼豆同人改编，不含原立绘。
 
+[《Arcaea》](https://arcaea.lowiro.com/) 圣诞特辑收录五款拼豆同人图纸。据 Arcaea 中文维基记载，シエラ绘制了[爱托与露娜的冬日立绘](https://wiki.arcaea.cn/爱托_%26_露娜（冬日）)，YunYang 绘制了[野乃香的冬日立绘](https://wiki.arcaea.cn/野乃香（冬日）)。[光](https://wiki.arcaea.cn/光)和[对立](https://wiki.arcaea.cn/对立)的角色形象参考すずなし绘制的基础立绘，圣诞服装为本套图纸的同人设计。角色及原作美术的权利归 lowiro 和各自权利人。套装不含原立绘。
+
 [《Cytus II》](https://rayark.com/g/cytus2/) 第一期收录了 [PAFF](https://wiki.biligame.com/cytus2/PAFF)、[NEKO#ΦωΦ](https://wiki.biligame.com/cytus2/NEKO)、[ROBO_Head](https://wiki.biligame.com/cytus2/ROBO_Head)、[Ivy](https://wiki.biligame.com/cytus2/Ivy) 和 [Vanessa](https://wiki.biligame.com/cytus2/Vanessa) 五款拼豆同人图纸。造型参考基础立绘、角色海报及 Q 版插图。据《音乐世界 Cytus II》中文维基记载，Vanessa 的基础立绘由 Zavir鱷魚 绘制。角色、商标及原作美术权利归 Rayark Inc.（雷亚游戏）及各自权利人所有。套装不含原画。
 
 [《Cytus II》](https://rayark.com/g/cytus2/) 第二期收录了 [Xenon](https://wiki.biligame.com/cytus2/Xenon)、[ConneR](https://wiki.biligame.com/cytus2/ConneR)、[Cherry](https://wiki.biligame.com/cytus2/Cherry)、[JOE](https://wiki.biligame.com/cytus2/JOE)、[Nora](https://wiki.biligame.com/cytus2/Nora) 五款拼豆同人图纸。造型参考游戏基础立绘、角色海报和 Q 版插图。角色、商标及原作美术权利归 Rayark Inc.（雷亚游戏）及各自权利人所有。套装不含原画。
