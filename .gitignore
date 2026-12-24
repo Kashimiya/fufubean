@@ -121,3 +121,8 @@ comparison.*
 !/library/sets/cytus2-02/lookbook.png
 !/library/sets/cytus2-02/materials.png
 !/library/sets/cytus2-02/cytus2-02.zip
+!/library/sets/cytus2-christmas-01/
+/library/sets/cytus2-christmas-01/*
+!/library/sets/cytus2-christmas-01/lookbook.png
+!/library/sets/cytus2-christmas-01/materials.png
+!/library/sets/cytus2-christmas-01/cytus2-christmas-01.zip
