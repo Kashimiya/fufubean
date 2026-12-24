@@ -52,6 +52,8 @@ ln -s "$PWD/skills/bead-patterns" "$skills_dir/bead-patterns"
 
 按角色、系列、格数或色号搜索，点「开始拼豆」逐色高亮并记录进度。收藏多款后可合并用豆清单、导出 CSV。收藏和进度保存在当前浏览器。
 
+点首页小剧场的列表按钮可以选集，点角色可以打开对应图纸。冬日特辑可直接观看 [Arcaea《五个人，一片回忆》](https://kashimiya.github.io/fufubean/#show=arcaea) 和 [Cytus II《留给你的一拍》](https://kashimiya.github.io/fufubean/#show=cytus2)。关闭场景动效时，按重播可以单独播放一遍。
+
 点击版本号可查看发布时间、改动说明和对应公开记录，逐格对照并下载喜欢的版本。[试试 Kobaryo 水手服的版本记录](https://kashimiya.github.io/fufubean/#art=kobaryo-32-sailor-outline-glasses-v19&editions=1)。图纸比对在浏览器本机运行，支持色号矩阵和图片，结果仅供人工复核。
 
 <details>

@@ -51,3 +51,10 @@ Sewerslvt 系列的散发绷带、紫绣旗袍和青花旗袍三款拼豆图纸�
 [《Cytus II》](https://rayark.com/g/cytus2/) 第二期收录了 [Xenon](https://wiki.biligame.com/cytus2/Xenon)、[ConneR](https://wiki.biligame.com/cytus2/ConneR)、[Cherry](https://wiki.biligame.com/cytus2/Cherry)、[JOE](https://wiki.biligame.com/cytus2/JOE)、[Nora](https://wiki.biligame.com/cytus2/Nora) 五款拼豆同人图纸。造型参考游戏基础立绘、角色海报和 Q 版插图。角色、商标及原作美术权利归 Rayark Inc.（雷亚游戏）及各自权利人所有。套装不含原画。
 
 [《Cytus II》](https://rayark.com/g/cytus2/) 圣诞特辑收录 NEKO#ΦωΦ、ROBO_Head、Nora 和 PAFF 四款拼豆同人图纸。NEKO 的服装参考 Zavir鱷魚 绘制的 [For You the Bellz Toll](https://wiki.biligame.com/cytus2/For_You_the_Bellz_Toll) 曲绘。PAFF 的演出服参考[雷亚官方视频封面](https://www.youtube.com/watch?v=N_08CdLcFCg)及張世楷绘制的 [Winter Games](https://wiki.biligame.com/cytus2/Winter_Games) 曲绘。[ROBO_Head](https://wiki.biligame.com/cytus2/ROBO_Head) 的发条鼓手和 [Nora](https://wiki.biligame.com/cytus2/Nora) 的红鼻驯鹿造型为本套图纸的同人设计。角色、商标及原作美术权利归 Rayark Inc.（雷亚游戏）及各自权利人所有。
+
+## 冬日拼豆小剧场
+
+两幕小剧场均为工坊创作的节日番外，使用上文两套圣诞特辑的拼豆作品。情节和对白为原创，未使用游戏原声、立绘或剧情画面。角色、名称与世界观的权利归各自权利人。
+
+- [《五个人，一片回忆》](https://kashimiya.github.io/fufubean/#show=arcaea)取材于 [Arcaea 的记忆与玻璃世界](https://arcaea.lowiro.com/zh/story)。爱托和露娜的冬日搭档技能让回忆率从 30% 起步，见[搭档资料](https://wikiwiki.jp/arcaea/パートナー/恒常%28Page3%29#etolunaw)。野乃香与科达的设定参考 [Arcaea 官方介绍](https://x.com/arcaea_jp/status/1946359748674121834)。
+- [《留给你的一拍》](https://kashimiya.github.io/fufubean/#show=cytus2)取材于 [Cytus II 的虚拟网络](https://play.google.com/store/apps/details?id=com.rayark.cytus2)。电台与角色关系参考 [ROBO_Head](https://wiki.biligame.com/cytus2/ROBO_Head)、[Nora](https://wiki.biligame.com/cytus2/Nora)、[NEKO](https://wiki.biligame.com/cytus2/NEKO) 和 [PAFF](https://wiki.biligame.com/cytus2/PAFF) 的角色资料。Nora 的台词由初号机传达。

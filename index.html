@@ -37,13 +37,14 @@
       if (!d.motion) d.motion = matches("(prefers-reduced-motion: reduce)") ? "off" : "on";
     })();
   </script>
-  <link rel="stylesheet" href="gallery/style.css?v=20261224.2">
+  <link rel="stylesheet" href="gallery/style.css?v=20261224.5">
   <link rel="stylesheet" href="gallery/editions.css?v=20261222.2">
   <link rel="stylesheet" href="gallery/winter.css?v=20261224.2">
   <script defer src="gallery/catalog.js?v=20261224.41"></script>
   <script defer src="gallery/winter.js?v=20261224.2"></script>
   <script defer src="gallery/scenery.js?v=20261224.1"></script>
-  <script defer src="gallery/theater.js?v=20261224.2"></script>
+  <script defer src="gallery/winter-plays.js?v=20261224.5"></script>
+  <script defer src="gallery/theater.js?v=20261224.5"></script>
   <script defer src="gallery/board.js?v=20261221.3"></script>
   <script defer src="gallery/drop.js?v=20261224.2"></script>
   <script defer src="gallery/editions.js?v=20261221.2"></script>
@@ -253,11 +254,18 @@
           <div id="hotspots"></div>
           <div class="combo-counter" id="score" hidden aria-hidden="true"><span id="combo"></span><span>COMBO</span></div>
           <div id="speech" class="speech" hidden></div>
+          <div id="winter-line" hidden><b></b><span></span></div>
+          <div id="winter-cue" aria-hidden="true" hidden></div>
+          <div id="winter-meter" aria-hidden="true">
+            <span></span><div><i></i><i></i><i></i><i></i></div>
+          </div>
           <div class="stage-controls">
             <button type="button" id="replay" title="重播小剧场" aria-label="重播小剧场"><i data-icon="repeat"></i><span>小剧场</span></button>
+            <button type="button" id="choose-show" aria-controls="playbill" aria-expanded="false" title="小剧场选集" aria-label="小剧场选集"><i data-icon="list"></i></button>
             <button type="button" id="next-show" title="下一幕" aria-label="下一幕"><i data-icon="next"></i></button>
             <button type="button" id="pause" aria-label="暂停动效" title="暂停动效"><i data-icon="pause"></i></button>
           </div>
+          <div id="playbill" role="group" aria-label="选择剧目" hidden></div>
         </div>
       </div>
     </section>

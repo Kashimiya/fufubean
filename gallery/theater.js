@@ -108,6 +108,7 @@
     let W=124, H=68, floorY, time=.5, since=0, previous=0, frame=0;
     let show=0, hovered=-1, sparkleStart=-10, once=false;
     let lineup=[];
+    const playbill=$("playbill"), chooser=$("choose-show");
     const dark = () => root.tone==="dark";
     const moving = () => root.motion==="on";
 
@@ -247,18 +248,37 @@
     function actor(i,x,size,bounce=0,opts={}) {
       const a=lineup[i];
       if (!a) return;
-      const {img,prop,rig}=a;
+      const {img}=a;
       const t=since;
       const react=hovered===i && moving();
       const blink=(time+.75*i)%3.75<.15, cheer=opts.cheer || react;
-      const head=a.faces[opts.sing?"sing":cheer?"happy":blink?"blink":""] || img;
       const scale=size/img.height, bw=img.width*scale;
       const dy=react ? 1.5+abs(sin(time*7))*2 : 0;
-      const breath=sin(time*3.1+i*2.1)>.32?1:0;
       const px=round((x-bw/2)*2)/2;
       const py=round((floorY-size-bounce-dy)*2)/2;
       shadow(x,max(6,round(bw*.42-bounce*.08)));
       ctx.save(); ctx.translate(px,py); ctx.scale(scale,scale);
+      if(a.perform) a.perform(ctx,t,{...opts,cheer,blink:!opts.speaking && (t+.71*i)%4.35<.12});
+      else classicActor(a,i,t,blink,cheer,opts);
+      ctx.restore();
+      const hit=spots.children[i];
+      if(hit){
+        // Ignore small bobs, but let the target travel with a flying character.
+        const top=round(floorY-size-max(0,bounce-3)-2);
+        const key=[round(x),top,round(size),W,H].join();
+        hit.hidden=false;
+        if(hit.dataset.bounds!==key){
+          hit.dataset.bounds=key;
+          Object.assign(hit.style,{left:px/W*100+"%",top:top/H*100+"%",width:bw/W*100+"%",height:(size+3)/H*100+"%"});
+        }
+      }
+      if(react) heart(x,py-5,.72);
+      return py;
+    }
+    function classicActor(a,i,t,blink,cheer,opts) {
+      const {img,prop,rig}=a;
+      const head=a.faces[opts.sing?"sing":cheer?"happy":blink?"blink":""] || img;
+      const breath=sin(time*3.1+i*2.1)>.32?1:0;
       if(rig==="marine" || rig==="play" || rig==="kaiju") {
         const wings=rig==="marine";
         const yy=wings?21:rig==="play"?18:13, xx=wings?8:rig==="play"?6:4;
@@ -277,20 +297,6 @@
       ctx.drawImage(head,0,0,head.width,joint*head.height/img.height,0,0,img.width,joint);
       expression(rig,blink,cheer);
       if(rig==="rance") sword(t,a,opts.lift || 0,opts.light);
-      ctx.restore();
-      const hit=spots.children[i];
-      if(hit){
-        // Ignore small bobs, but let the target travel with a flying character.
-        const top=round(floorY-size-max(0,bounce-3)-2);
-        const key=[round(x),top,round(size),W,H].join();
-        hit.hidden=false;
-        if(hit.dataset.bounds!==key){
-          hit.dataset.bounds=key;
-          Object.assign(hit.style,{left:px/W*100+"%",top:top/H*100+"%",width:bw/W*100+"%",height:(size+3)/H*100+"%"});
-        }
-      }
-      if(react) heart(x,py-5,.72);
-      return py;
     }
     function say(x,y,words) {
       talk.hidden=false;
@@ -465,12 +471,18 @@
       show=(index+scripts.length)%scripts.length;
       since=start;
       hovered=-1;
-      lineup=scripts[show].parts.map(key=>sprites[key]);
-      $("score").hidden=scripts[show].run!==rhythm;
-      cast.dataset.show=scripts[show].id;
-      cast.setAttribute("aria-label","拼豆小剧场 · "+scripts[show].label);
-      $("replay").title="重播小剧场 · "+scripts[show].label;
+      const script=scripts[show];
+      lineup=script.parts.map(key=>sprites[key]);
+      $("score").hidden=script.run!==rhythm;
+      $("winter-line").hidden=$("winter-cue").hidden=true;
+      cast.dataset.show=script.id;
+      cast.setAttribute("aria-label","拼豆小剧场 · "+script.label);
+      $("replay").querySelector("span").textContent=script.series || "小剧场";
+      $("replay").title="重播小剧场 · "+script.label;
       $("next-show").title="下一幕 · "+scripts[(show+1)%scripts.length].label;
+      $("replay").setAttribute("aria-label",$("replay").title);
+      $("next-show").setAttribute("aria-label",$("next-show").title);
+      Array.from(playbill.children).forEach((item,i)=>item.setAttribute("aria-pressed",i===show));
       spots.replaceChildren(...lineup.map((part,i)=>{
         const b = button("",null,"查看"+part.record.title+"的图纸");
         b.addEventListener("pointerenter",()=>{hovered=i;});
@@ -490,13 +502,13 @@
       previous=now;
       time+=dt;
       if(ready) since+=dt;
-      if(once && since>=12.2) stopPreview();
+      if(once && since>=(scripts[show].still || 12.2)) stopPreview();
       // Do not replace a character under a pointer or keyboard focus.
-      if (since>20 && hovered<0 && moving()) select(show+1,0);
+      if (since>(scripts[show].duration || 20) && hovered<0 && moving()) select(show+1,0);
       else draw();
     }
     function sync() {
-      active=shown && !document.hidden && !document.querySelector("dialog[open]") && (moving() || once);
+      active=shown && playbill.hidden && !document.hidden && !document.querySelector("dialog[open]") && (moving() || once);
       cancelAnimationFrame(frame);
       previous=0;
       if(active) frame=requestAnimationFrame(tick);
@@ -516,14 +528,14 @@
         const rect=cast.getBoundingClientRect();
         const step=min(rect.width/121,rect.height/65);
         W=max(1,round(rect.width/step)); H=max(1,round(rect.height/step));
-        const padding=height-rect.height>120 ? 35 : height*.073;
+        const padding=matchMedia("(max-width:740px)").matches ? 36 : height*.073;
         floorY=round(H-padding/step);
         actors.width=W*2; actors.height=H*2;
         ctx.scale(2,2); ctx.imageSmoothingEnabled=false;
       }
       if(moving()) once=false;
       if(once) previewControl(true);
-      else if(!moving() && since<1) since=12.6;
+      else if(!moving() && since<1) since=scripts[show].still || 12.6;
       sync();
       draw();
     }
@@ -544,12 +556,39 @@
       if(once) previewControl(true);
       select(index,0); sync();
     }
-    function newOpening() {
+    function newOpening(requested) {
       if (!ready) return;
       const events=window.BeadEvents;
-      select(events.opening(scripts,events.current()),moving() ? .08 : 12.6);
+      const found=scripts.findIndex(s=>s.id===requested);
+      const index=found<0?events.opening(scripts,events.current()):found;
+      select(index,moving() ? .08 : scripts[index].still || 12.6);
       sync();
     }
+    function toggleBill(open,focus=false) {
+      playbill.hidden=!open;
+      chooser.setAttribute("aria-expanded",open);
+      if(open)playbill.children[show].focus({preventScroll:true});
+      else if(focus)chooser.focus({preventScroll:true});
+      sync();
+    }
+    chooser.onclick=()=>{ if(ready)toggleBill(playbill.hidden); };
+    playbill.addEventListener("keydown",e=>{
+      const step={ArrowRight:1,ArrowLeft:-1,ArrowUp:-2,ArrowDown:2}[e.key];
+      if(!step)return;
+      e.preventDefault();
+      const options=Array.from(playbill.children);
+      options[(options.indexOf(e.target)+step+options.length)%options.length].focus({preventScroll:true});
+    });
+    document.addEventListener("keydown",e=>{
+      if(!playbill.hidden && e.key==="Escape"){e.preventDefault();toggleBill(false,true);}
+    });
+    for(const event of ["pointerdown","focusin"])document.addEventListener(event,e=>{
+      if(!playbill.hidden && !playbill.contains(e.target) && !chooser.contains(e.target))toggleBill(false);
+    });
+    const requestedShow=()=>new URLSearchParams(location.hash.slice(1)).get("show");
+    window.addEventListener("hashchange",e=>{
+      if(requestedShow() && !new URLSearchParams(new URL(e.oldURL).hash.slice(1)).has("art"))newOpening(requestedShow());
+    });
     $("replay").onclick=()=>play(show);
     $("next-show").onclick=()=>play(show+1);
     new ResizeObserver(refresh).observe($("banner"));
@@ -558,17 +597,48 @@
     document.querySelectorAll("dialog").forEach(dialog=>modals.observe(dialog,{attributes:true,attributeFilter:["open"]}));
     document.addEventListener("visibilitychange",sync);
     refresh();
-    Promise.all(Object.entries(roles).map(async ([key,prefix])=>{
+    const winter=window.makeWinterPlays({$,ctx,actor,box,glint,heart,glitter,jump,clamp,ease,
+      stage:()=>({W,H,floorY})});
+    async function loadPlays() {
+      const extras=await Promise.all(winter.map(async script=>{
+        // A missing or withdrawn member takes this act out of rotation.
+        const records=script.parts.map(key=>current.find(r=>r.work_id===script.works[key] &&
+          r.current && !r.legacy && (r.feedback==="accepted" || r.published)));
+        if(records.some(r=>!r))return null;
+        try {
+          const actors=await Promise.all(records.map((r,i)=>prepare(script.parts[i],r)));
+          for(const part of actors){
+            part.perform=script.rig(part);
+            sprites[part.name]=part;
+          }
+          return script;
+        } catch {
+          console.warn("无法加载小剧场所需的图纸",script.label);
+          return null;
+        }
+      }));
+      scripts.push(...extras.filter(Boolean));
+    }
+    const original=Object.entries(roles).map(async ([key,prefix])=>{
       const r=current.find(r=>r.id.startsWith(prefix));
       if(r) sprites[key]=await prepare(key,r);
-    })).then(()=>{
+    });
+    Promise.all([...original,loadPlays()]).then(()=>{
       // Approved-only archives omit the example cat. Keep the rest of the cast usable.
       sprites.cat ||= sprites.piyo;
       const first=Object.values(sprites)[0];
       if(!first) { cast.hidden=true; return; }
       for(const key of Object.keys(roles)) sprites[key] ||= first;
+      playbill.replaceChildren(...scripts.map((script,i)=>{
+        const option=button("",script.label);
+        const image=document.createElement("img");
+        image.src=sprites[script.parts[0]].record.thumb;image.alt="";image.className="pixel";
+        option.prepend(image);
+        option.onclick=()=>{toggleBill(false,true);play(i);};
+        return option;
+      }));
       ready=true;
-      newOpening();
+      newOpening(requestedShow());
     });
     return {refresh,stopPreview,newOpening,celebrate() { if(moving()) sparkleStart=time; }};
   };
