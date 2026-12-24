@@ -37,18 +37,18 @@
       if (!d.motion) d.motion = matches("(prefers-reduced-motion: reduce)") ? "off" : "on";
     })();
   </script>
-  <link rel="stylesheet" href="gallery/style.css?v=20261222.3">
+  <link rel="stylesheet" href="gallery/style.css?v=20261224.2">
   <link rel="stylesheet" href="gallery/editions.css?v=20261222.2">
-  <link rel="stylesheet" href="gallery/winter.css?v=20261224.1">
+  <link rel="stylesheet" href="gallery/winter.css?v=20261224.2">
   <script defer src="gallery/catalog.js?v=20261224.1"></script>
-  <script defer src="gallery/winter.js?v=20261224.1"></script>
+  <script defer src="gallery/winter.js?v=20261224.2"></script>
   <script defer src="gallery/scenery.js?v=20261224.1"></script>
-  <script defer src="gallery/theater.js?v=20261224.1"></script>
+  <script defer src="gallery/theater.js?v=20261224.2"></script>
   <script defer src="gallery/board.js?v=20261221.3"></script>
-  <script defer src="gallery/drop.js?v=20261220.3"></script>
+  <script defer src="gallery/drop.js?v=20261224.2"></script>
   <script defer src="gallery/editions.js?v=20261221.2"></script>
   <script defer src="gallery/compare.js?v=20261221.2"></script>
-  <script defer src="gallery/app.js?v=20261224.1"></script>
+  <script defer src="gallery/app.js?v=20261224.2"></script>
 </head>
 <body>
   <a class="skip" href="#works">跳到图纸</a>
@@ -59,8 +59,28 @@
   <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <!-- Both wordmarks use the same hand-lettered curves. -->
+      <path id="cane-f" d="M8 28V13C8-2 17-11 31-11S54-2 54 11C54 22 37 22 37 12C37 7 35 5 31 5S26 8 26 14V28H35C46 28 46 43 35 43H26V67C26 80 8 80 8 67V43H6C-4 43-4 28 6 28Z"/>
+      <clipPath id="cane-edge"><use href="#cane-f"/></clipPath>
+      <linearGradient id="cane-red" x2="0" y2="1">
+        <stop stop-color="#ff5365"/><stop offset=".47" stop-color="#ed183b"/><stop offset="1" stop-color="#c40d36"/>
+      </linearGradient>
+      <linearGradient id="cane-gloss" gradientUnits="userSpaceOnUse" x1="8" x2="26">
+        <stop stop-color="#861037" stop-opacity=".26"/><stop offset=".23" stop-color="#fff" stop-opacity=".28"/>
+        <stop offset=".59" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#9b1139" stop-opacity=".23"/>
+      </linearGradient>
+      <g id="peppermint" clip-path="url(#cane-edge)" fill-rule="nonzero">
+        <path fill="url(#cane-red)" d="M-4-12H55V78H-4z"/>
+        <!-- Wrap the stripes round the bend, then follow the stem. -->
+        <path fill="#fffaf0" d="M3 14L9 1l22 7-5 9z M19-12l12-2 5 21-7 2z M46-11l10 9-19 15-5-7z
+          M4 22Q16 22 28 14V24Q16 32 4 31Z M4 40Q16 40 28 32V42Q16 50 4 49Z
+          M4 58Q16 58 28 50V60Q16 68 4 67Z M4 76Q16 76 28 68V80H4Z"/>
+        <path fill="url(#cane-gloss)" d="M8 15H26V77H8z"/>
+        <path fill="#fff" opacity=".82" d="M12 12Q14-6 32-7C34-7 34-4 32-4Q17-3 15 12C15 14 12 14 12 12ZM40-3Q49 1 49 9C49 11 46 11 46 9Q45 3 39 0Z"/>
+      </g>
       <g id="fu-pair" fill-rule="evenodd">
-        <path d="M9 26V24C9 7 19 0 34 0c10 0 15 4 15 10 0 5-3 9-8 8-6-2-12-1-12 6v2h7c5 0 8 3 8 8s-3 8-8 8h-7v22c0 8-4 12-11 12S8 72 8 64V42H7c-5 0-8-3-8-8s3-8 8-8Z"/>
+        <path class="plain-f" d="M9 26V24C9 7 19 0 34 0c10 0 15 4 15 10 0 5-3 9-8 8-6-2-12-1-12 6v2h7c5 0 8 3 8 8s-3 8-8 8h-7v22c0 8-4 12-11 12S8 72 8 64V42H7c-5 0-8-3-8-8s3-8 8-8Z"/>
+        <use class="candy-f" href="#cane-f"/>
+        <use class="candy-ink" href="#peppermint"/>
         <path d="M45 33c0-7 4-11 10-11 7 0 10 4 10 11v19c0 4 2 7 6 7 5 0 7-4 7-9V32c0-7 4-10 10-10s10 3 10 10v32c0 7-3 11-10 11-5 0-8-2-9-6-4 5-10 7-16 7-12 0-18-8-18-21Z"/>
       </g>
       <g id="fu-word" transform="translate(13 5) skewX(-9)">
@@ -116,7 +136,7 @@
       <div class="identity">
         <button type="button" id="mascot" aria-label="播放头像彩蛋" title="点我试试 ♪"><img class="pixel" width="44" height="44" src="gallery/brand.svg?v=sailor32" alt=""></button>
         <a href="index.html" class="home" aria-label="fufubean 拼豆工坊首页">
-          <svg viewBox="0 0 452 92" aria-hidden="true" focusable="false"><use href="#fu-word" fill="var(--accent)"/><use href="#bean-word" fill="currentColor"/></svg>
+          <svg viewBox="0 0 452 92" aria-hidden="true" focusable="false"><use class="fu-color" href="#fu-word" fill="var(--accent)"/><use href="#bean-word" fill="currentColor"/></svg>
         </a>
       </div>
       <nav class="tabs" aria-label="浏览范围">
@@ -207,12 +227,11 @@
                 <use href="#fufubean-mark" stroke="#fff" stroke-width="18"/>
                 <use href="#fufubean-mark" stroke="#43315e" stroke-width="10" fill="#43315e" y="6"/>
                 <use href="#fufubean-mark" stroke="#43315e" stroke-width="10" fill="#43315e"/>
-                <use href="#fu-word" fill="url(#syrup)"/>
+                <use class="fu-color" href="#fu-word" fill="url(#syrup)"/>
                 <use href="#bean-word" fill="url(#cream)"/>
-                <path d="M31 22q4-9 15-9m86 2q5-6 14-6" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
+                <path class="plain-f" d="M31 22q4-9 15-9m86 2q5-6 14-6" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
               </g>
             </svg>
-            <span class="winter-only santa-hat" aria-hidden="true"></span>
           </h1>
           <p id="collection-stats">MARD 221 色板</p>
           <div class="search-row">

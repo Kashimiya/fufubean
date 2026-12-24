@@ -51,11 +51,16 @@
   clip-path:none; left:auto; right:-4%; top:-4%; transform:rotate(18deg);
   image-rendering:pixelated; animation:none; filter:drop-shadow(0 3px 0 #51173940);
 }
-.santa-hat {
-  display:block; position:absolute; top:-25%; left:-5%; width:21%; height:69%;
-  transform:rotate(-17deg) scaleX(-1); background:var(--winter-hat) center/contain no-repeat;
-  image-rendering:pixelated; pointer-events:none; filter:drop-shadow(0 3px 0 #51173944);
+.plain-f { display:var(--classic-letter,inline); }
+.candy-f {
+  display:var(--holiday-letter,none);
+  stroke:var(--cane-outline,inherit); stroke-width:var(--cane-outline-width,inherit);
 }
+.candy-ink { display:var(--holiday-ink,none); }
+:root[data-theme="noel"] { --classic-letter:none; --holiday-letter:inline; }
+:root[data-theme="noel"] .fu-color { --holiday-ink:inline; }
+:root[data-theme="noel"] .home .fu-color { --cane-outline:#d62647; --cane-outline-width:3; }
+:root[data-theme="noel"] #mascot.showtime { grid-template-rows:minmax(0,1fr); }
 :root[data-theme="noel"] #random {
   background:#c72243; color:#fff; border:2px solid #ffdf90;
   box-shadow:inset 0 -3px 0 #9f203d,0 3px #58213955;
@@ -169,4 +174,46 @@
 }
 @media(max-width:365px) {
   :root[data-theme="noel"] .art-zone::before { height:25px; width:15px; }
+}
+
+/* A narrow band of beadwork travels between the two live page views. */
+@property --sweep-radius {
+  syntax:"<length>";
+  inherits:false;
+  initial-value:0px;
+}
+.snow-change::view-transition { pointer-events:none; }
+.snow-change::view-transition-group(root) { animation:none; }
+.snow-change::view-transition-image-pair(root) {
+  isolation:isolate;
+  background:#214258 var(--winter-shimmer) repeat 0 0 / 64px 64px;
+}
+.bead-change, .bead-change :is(.mast,.card,.art-zone,.series-option,.card-title,.eyebrow,.byline,.credits) {
+  transition:color .32s,background-color .4s,border-color .35s,box-shadow .35s;
+}
+.bead-trail {
+  position:fixed; inset:0; z-index:32; pointer-events:none;
+  background:var(--winter-shimmer) repeat 0 0 / 64px 64px;
+  mask-image:radial-gradient(circle at var(--sweep-from),
+    transparent calc(var(--sweep-radius) - 34px), black calc(var(--sweep-radius) - 22px),
+    black calc(var(--sweep-radius) - 8px), transparent var(--sweep-radius));
+}
+.snow-change::view-transition-old(root),.snow-change::view-transition-new(root) {
+  mix-blend-mode:normal;
+  animation-duration:.78s;
+  animation-timing-function:cubic-bezier(.37,.05,.37,1);
+  animation-fill-mode:both;
+}
+.snow-change::view-transition-old(root) {
+  animation-name:unthread;
+  mask-image:radial-gradient(circle at var(--sweep-from),transparent var(--sweep-radius),black calc(var(--sweep-radius) + 12px));
+}
+.snow-change::view-transition-new(root) { animation-name:unfold; }
+@keyframes unthread {
+  from { --sweep-radius:0px; }
+  to { --sweep-radius:calc(var(--sweep-to) + 34px); }
+}
+@keyframes unfold {
+  from { clip-path:circle(0 at var(--sweep-from)); }
+  to { clip-path:circle(var(--sweep-to) at var(--sweep-from)); }
 }

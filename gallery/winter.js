@@ -324,9 +324,22 @@
     ]
   };
   const art=Object.fromEntries(Object.entries(stamps).map(([key,rows])=>[key,stamp(rows)]));
+  // Compose just the transient Easter egg. The original chart stays untouched.
+  function santaPortrait(portrait) {
+    const {width:w,height:h}=portrait;
+    const rise=round(h*.39), pad=round(w*.09);
+    const c=canvasOf(w+2*pad,h+rise), ctx=c.getContext("2d");
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(portrait,pad,rise);
+    const width=round(w*.8), height=round(width*art.hat.height/art.hat.width);
+    ctx.translate(round(c.width*.5),rise+round(h*.16));
+    ctx.rotate(.17);
+    ctx.drawImage(art.hat,-round(width*.41),-round(height*.8),width,height);
+    return c;
+  }
   function decorations(style) {
     const tile=(key,c)=>style.setProperty("--winter-"+key,'url("'+c.toDataURL()+'")');
-    for(const key of ["orb","cane","bell","stocking","pine","holly","hat"])tile(key,art[key]);
+    for(const key of ["orb","cane","bell","stocking","pine","holly"])tile(key,art[key]);
     const motif=paint(canvasOf(156,96),156,96);
     motif.ctx.globalAlpha=.09;
     motif.ctx.drawImage(art.flake,20,19);motif.ctx.drawImage(art.flake,98,67);
@@ -343,6 +356,20 @@
       wool.box(x+5,4,2,2,"#ffdd80");
     }
     tile("wool",wool.ctx.canvas);
+    const shimmer=paint(canvasOf(40,40),40,40);
+    for(let j=0;j<4;j++)for(let i=0;i<4;i++) {
+      const x=i*10+5,y=j*10+5;
+      if((i===1 && j===2) || (i===3 && j===0)) {
+        shimmer.spark(x,y,4,"#fff19b");
+      } else {
+        const color=bulbs[(i+2*j)%bulbs.length];
+        shimmer.oval(x,y+1,3,3,"#15294c");
+        shimmer.oval(x,y,3,3,color);
+        shimmer.box(x-2,y-2,2,1,snow);
+        shimmer.oval(x,y,1,1,"#3e415f");
+      }
+    }
+    tile("shimmer",shimmer.ctx.canvas);
     const ledge=paint(canvasOf(110,15),110,15);
     for(let x=0;x<110;x++){
       const y=6+round(2*sin(x*.12)+1.45*cos(x*.24));
@@ -475,7 +502,63 @@
     document.addEventListener("visibilitychange",sync);
     const observer=new MutationObserver(sync);
     document.querySelectorAll("dialog").forEach(m=>observer.observe(m,{attributes:true,attributeFilter:["open"]}));
-    return {refresh};
+    let reveal, ripple;
+    function changeTheme(target,apply) {
+      // A pending snapshot already reveals the live page. Reuse it for a
+      // second selection rather than racing two browser captures.
+      if(reveal) { apply(); return; }
+      ripple?.cancel();
+      const winter=target==="noel" || root.dataset.theme==="noel";
+      if(!winter || root.dataset.motion==="off" || document.hidden) {
+        apply();
+        return;
+      }
+      const button=$("theme-toggle").getBoundingClientRect();
+      const x=round(button.left+button.width/2),y=round(button.top+button.height/2);
+      const reach=Math.ceil(Math.hypot(max(x,innerWidth-x),max(y,innerHeight-y)));
+      const origin=x+"px "+y+"px";
+      // Avoid snapping a long, scrolled list (unstable on mobile WebKit).
+      // Gecko can also paint the bead backing over both snapshots.
+      if(scrollY>0 || !document.startViewTransition || CSS.supports("-moz-appearance:none")) {
+        const trail=CSS.registerProperty && Element.prototype.animate &&
+          CSS.supports("mask-image:radial-gradient(black,transparent)");
+        root.classList.toggle("bead-change",!!trail);
+        apply(); // Keep the live landscape wipe.
+        if(!trail)return;
+        const band=document.createElement("div");
+        band.className="bead-trail";
+        band.setAttribute("aria-hidden","true");
+        band.style.setProperty("--sweep-from",origin);
+        document.body.append(band);
+        const wave=band.animate([{"--sweep-radius":"0px"},{"--sweep-radius":reach+44+"px"}],
+          {duration:740,easing:"cubic-bezier(.37,.05,.37,1)"});
+        ripple=wave;
+        wave.onfinish=wave.oncancel=()=>{
+          band.remove();
+          if(ripple===wave) {
+            root.classList.remove("bead-change");
+            ripple=null;
+          }
+        };
+        return;
+      }
+      root.style.setProperty("--sweep-from",origin);
+      root.style.setProperty("--sweep-to",reach+"px");
+      root.classList.add("snow-change");
+      const current=document.startViewTransition(apply);
+      reveal=current;
+      // A hidden tab or a resized viewport can skip the animation.
+      // The update callback and finished promise still run in that case.
+      current.ready.catch(()=>{});
+      current.finished.finally(()=>{
+        if(reveal!==current)return;
+        root.classList.remove("snow-change");
+        root.style.removeProperty("--sweep-from");
+        root.style.removeProperty("--sweep-to");
+        reveal=null;
+      });
+    }
+    return {refresh,changeTheme};
   }
-  window.BeadWinter={mount,landscape};
+  window.BeadWinter={mount,landscape,santaPortrait};
 })();

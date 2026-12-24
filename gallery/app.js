@@ -125,8 +125,12 @@
     opt.addEventListener("click", () => {
       userTheme = id;
       chosenDuring = events.current()?.id;
-      updateLook(); saveLook(); hideTheme(true);
-      theatre?.celebrate();
+      saveLook();
+      hideTheme(true);
+      if (root.theme!==id) winter.changeTheme(id,()=>{
+        updateLook();
+        theatre?.celebrate();
+      });
     });
     themeButtons.push(opt);
   }

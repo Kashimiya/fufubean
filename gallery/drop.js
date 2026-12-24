@@ -91,12 +91,25 @@
     let sound=read("drop-sound",true)!==false;
     let audio, track, clip, source, scheduled, raf, dwell, started, running=false, generation=0;
     let stamps,origin,center,width,height,scale,pieces,flashes,shakes;
-    let hover=false;
+    let joe, winterJoe;
     const random=(lo,hi)=>lo+(hi-lo)*Math.random();
     const colors=["#6beeff","#fff","#ffdc56","#ff548d","#d699ff"];
     const swap=active=>{
       button.classList.toggle("showtime",active);
-      const path=active?records[0].thumb:normal;
+      let path=normal;
+      if(active) {
+        if(document.documentElement.dataset.theme==="noel") {
+          if(!winterJoe) {
+            const image=window.BeadWinter.santaPortrait(stamps[0]);
+            winterJoe={image,url:image.toDataURL()};
+          }
+          joe=winterJoe.image;
+          path=winterJoe.url;
+        } else {
+          joe=stamps[0];
+          path=records[0].thumb;
+        }
+      }
       if(avatar.getAttribute("src")===path) return;
       avatar.src=path;
       if(favicon) {
@@ -118,8 +131,7 @@
       shakes?.forEach(a=>a.cancel());
       stage.hidden=true;
       stage.width=stage.height=1;
-      button.classList.remove("silent");
-      swap(hover);
+      swap(false);
     }
     setting.setAttribute("aria-checked",sound);
     setting.onclick=()=>{
@@ -129,14 +141,14 @@
       if(!sound) silence();
     };
 
-    function triggerAudio(clicked) {
+    function triggerAudio() {
       const Context=window.AudioContext || window.webkitAudioContext;
-      if(!sound || (!clicked && !navigator.userActivation?.hasBeenActive)) return;
+      if(!sound) return;
       try {
         if(!Context) {
           clip ||= wavClip();
           clip.currentTime=0;
-          clip.play().catch(()=>{ if(!clicked && running) button.classList.add("silent"); });
+          clip.play().catch(()=>{});
           return;
         }
         if(!audio || audio.state==="closed") {
@@ -252,42 +264,33 @@
       if(pump>.1) {
         for(const d of [-1,1]) {
           ctx.globalAlpha=pump*.52;
-          stamp(stamps[0],x+d*pump*scale*.21,y,size,tilt);
+          stamp(joe,x+d*pump*scale*.21,y,size,tilt);
         }
       }
       ctx.globalAlpha=1;
-      stamp(stamps[0],x,y,size,tilt);
+      stamp(joe,x,y,size,tilt);
       raf=requestAnimationFrame(play);
     }
-    async function start(clicked) {
+    async function start() {
       stop();
       if(document.hidden || document.querySelector("dialog[open]")) return;
-      swap(true);
-      if(!motion() && !clicked) return;
       const id=generation;
       running=true;
-      triggerAudio(clicked);
-      if(!clicked && sound && !clip && (!source || audio.state!=="running")) button.classList.add("silent");
+      triggerAudio();
       try { stamps=await images; } catch { stop(); return; }
       if(id!==generation) return;
+      swap(true);
       if(!motion()) { dwell=setTimeout(stop,Math.ceil((intro+last+.72)*1000)); return; }
       setup();
       started=performance.now();
       raf=requestAnimationFrame(play);
     }
-    button.addEventListener("pointerenter",e=>{
-      if(e.pointerType!=="mouse") return;
-      hover=true;
-      if(!running) { swap(true); dwell=setTimeout(()=>start(false),200); }
-    });
-    button.addEventListener("pointerleave",e=>{
-      if(e.pointerType!=="mouse") return;
-      hover=false;
-      if(!running) { clearTimeout(dwell); swap(false); }
-    });
-    button.addEventListener("click",()=>start(true));
+    button.addEventListener("click",start);
+    new MutationObserver(()=>{
+      if(running && stamps) swap(true);
+    }).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
     document.addEventListener("keydown",e=>{ if(e.key==="Escape" && running) stop(); });
-    document.addEventListener("visibilitychange",()=>{ if(document.hidden) { hover=false; stop(); } });
+    document.addEventListener("visibilitychange",()=>{ if(document.hidden) stop(); });
     window.addEventListener("pagehide",stop);
     window.addEventListener("resize",()=>{ if(running) stop(); });
     document.querySelectorAll("dialog").forEach(el=>el.addEventListener("beforetoggle",()=>{if(running) stop();}));

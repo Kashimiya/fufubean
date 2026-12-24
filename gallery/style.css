@@ -111,7 +111,6 @@ ul { list-style:none; padding:0; }
 #mascot { position:relative; display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:10px; }
 .identity img { width:44px; height:auto; pointer-events:none; filter:drop-shadow(0 2px 0 #6b447a21); }
 #mascot.showtime img { filter:drop-shadow(1px 0 white) drop-shadow(-1px 0 white) drop-shadow(0 1px white) drop-shadow(0 -1px white); }
-#mascot.silent::after { content:"点我开声 ♪"; position:absolute; top:calc(100% + 5px); left:-3px; background:var(--ink); color:var(--surface); white-space:nowrap; padding:5px 9px; font-size:.75rem; font-weight:700; border-radius:8px; }
 #impact { position:fixed; inset:0; width:100%; height:100%; z-index:39; pointer-events:none; }
 .tabs { display:flex; align-self:stretch; gap:clamp(14px,2.4vw,36px); }
 .tabs button { position:relative; padding:0 2px; display:flex; align-items:center; gap:7px; font-size:.97rem; font-weight:650; white-space:nowrap; color:var(--sub); }
@@ -467,7 +466,6 @@ progress::-moz-progress-bar { background:var(--accent); border-radius:10px; }
   .card:hover,.card:focus-within { border-color:color-mix(in srgb,var(--accent) 55%,var(--line)); box-shadow:0 7px 22px #39266514; }
   .soft:hover,.download:hover,.primary:hover { color:var(--surface); background:var(--accent); }
   .stage-controls button:hover { background:var(--soft); color:var(--action); }
-  [data-motion="on"] #mascot:hover img { animation:nod .48s ease; }
   [data-motion="on"] .series-option:hover img { animation:nod .4s ease; }
   [data-motion="on"] #random:hover .dice { animation:roll .55s ease-out; }
   [data-motion="on"] :is(.art-button,.cast-member):hover img { animation:hop .5s cubic-bezier(.26,.7,.5,1); }

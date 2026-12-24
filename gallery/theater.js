@@ -132,6 +132,10 @@
       return () => {
         const elapsed=time-start;
         if(elapsed>.61 || !moving()) return null;
+        // The winter banner includes a knitted border. Map the old frame
+        // onto the new canvas even when its logical pixel grid has changed.
+        grid.save();
+        grid.scale(grid.canvas.width/w,grid.canvas.height/h);
         for(let j=0;j<h;j+=size) for(let i=0;i<w;i+=size) {
           const delay=.29*(1-i/w)+.1*j/h+.026*sin(i*2.31+j*1.27);
           const t=clamp((elapsed-delay)/.18,0,1);
@@ -150,6 +154,7 @@
             grid.fillRect(i+3,j+3,2,2);
           }
         }
+        grid.restore();
         return true;
       };
     }
@@ -497,12 +502,15 @@
       if(active) frame=requestAnimationFrame(tick);
       else draw();
     }
-    let painted="";
+    let painted="", palette="";
     function refresh() {
       const {width,height}=$("banner").getBoundingClientRect();
-      const key=[width,height,root.theme,root.tone].join();
+      const nextPalette=[root.theme,root.tone].join();
+      const key=[width,height,nextPalette].join();
       if(key!==painted) {
-        transition=active && moving() && painted.startsWith(width+","+height+",") ? beadWipe() : null;
+        const changing=palette && palette!==nextPalette && !document.documentElement.classList.contains("snow-change");
+        transition=active && moving() && changing ? beadWipe() : null;
+        palette=nextPalette;
         painted=key;
         paint=window.paintLandscape($("landscape"),$("ambient"),root.theme,dark());
         const rect=cast.getBoundingClientRect();
