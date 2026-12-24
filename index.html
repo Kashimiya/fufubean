@@ -18,17 +18,20 @@
   <title>fufubean · 拼豆工坊</title>
   <link rel="icon" href="gallery/workshop.ico?v=sailor32" type="image/x-icon">
   <link rel="icon" href="gallery/brand.svg?v=sailor32" type="image/svg+xml">
+  <script src="gallery/events.js?v=20261224.1"></script>
   <script>
     // Apply the stored palette before the first paint, including offline.
     (() => {
       const d = document.documentElement.dataset;
+      let appearance;
       try {
-        const {theme, mode, motion, view} = JSON.parse(localStorage.getItem("beads:appearance") || "{}");
-        if (["sakura","soda","orbit","maple"].includes(theme)) d.theme = theme;
+        appearance = JSON.parse(localStorage.getItem("beads:appearance") || "{}");
+        const {mode, motion, view} = appearance;
         if (["light","dark"].includes(mode)) d.mode = mode;
         if (typeof motion === "boolean") d.motion = motion ? "on" : "off";
         if (view === "list") d.view = view;
       } catch {}
+      d.theme = window.BeadEvents.themeFor(appearance,window.BeadEvents.current());
       const matches = query => window.matchMedia(query).matches;
       d.tone = d.mode === "auto" ? (matches("(prefers-color-scheme: dark)") ? "dark" : "light") : d.mode;
       if (!d.motion) d.motion = matches("(prefers-reduced-motion: reduce)") ? "off" : "on";
@@ -36,17 +39,23 @@
   </script>
   <link rel="stylesheet" href="gallery/style.css?v=20261222.3">
   <link rel="stylesheet" href="gallery/editions.css?v=20261222.2">
+  <link rel="stylesheet" href="gallery/winter.css?v=20261224.1">
   <script defer src="gallery/catalog.js?v=20261224.1"></script>
-  <script defer src="gallery/scenery.js?v=20261220"></script>
-  <script defer src="gallery/theater.js?v=20261222.3"></script>
+  <script defer src="gallery/winter.js?v=20261224.1"></script>
+  <script defer src="gallery/scenery.js?v=20261224.1"></script>
+  <script defer src="gallery/theater.js?v=20261224.1"></script>
   <script defer src="gallery/board.js?v=20261221.3"></script>
   <script defer src="gallery/drop.js?v=20261220.3"></script>
   <script defer src="gallery/editions.js?v=20261221.2"></script>
   <script defer src="gallery/compare.js?v=20261221.2"></script>
-  <script defer src="gallery/app.js?v=20261222.3"></script>
+  <script defer src="gallery/app.js?v=20261224.1"></script>
 </head>
 <body>
   <a class="skip" href="#works">跳到图纸</a>
+  <div class="winter-only winter-world" aria-hidden="true">
+    <canvas id="snow-valley" class="pixel"></canvas>
+    <canvas id="snowfall" class="pixel"></canvas>
+  </div>
   <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <!-- Both wordmarks use the same hand-lettered curves. -->
@@ -123,6 +132,13 @@
         <div class="appearance">
           <button type="button" id="theme-toggle" aria-controls="theme-panel" aria-expanded="false" aria-label="切换主题" title="切换主题">
             <svg class="theme-symbol" aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
+              <g class="noel">
+                <path fill="#754045" d="M8 15h4v5H8z"/>
+                <path fill="#12574b" d="M9 2h2v2h2v2h2v2h-1v1h2v2h1v2h-2v1h2v1h2v3H1v-3h2v-1h2v-1H3v-2h1V9h2V8H5V6h2V4h2z"/>
+                <path fill="#35b585" d="M9 4h2v2h2v2H7V6h2zM7 9h6v1h2v2H5v-2h2zM6 13h7v1h2v1h2v1H3v-1h2v-1h1z"/>
+                <path fill="#ffce4b" d="M9 0h2v1h2v2h-2v2H9V3H7V1h2zM5 14h2v2H5zM11 9h2v2h-2z"/>
+                <path fill="#ff5063" d="M8 6h2v2H8zM6 11h2v2H6zM12 14h3v2h-3z"/>
+              </g>
               <g class="sakura">
                 <path fill="#cc507c" d="M7 0h2v1h2V0h2v1h1v4h5v1h1v4h-2v2h-2v2h1v3h-2v2h-4v-2H9v2H5v-2H3v-3h1v-2H2v-2H0V6h1V5h5V1h1Z"/>
                 <path fill="#ff91b3" d="M7 2h2v1h2V2h2v5h5v2h-2v2h-3v2h2v3h-2v1h-2v-3H9v3H7v-1H5v-3h2v-2H4V9H2V7h5Z"/>
@@ -165,6 +181,7 @@
         <button type="button" id="mode-toggle" class="icon-only" aria-label="切换深浅模式"><i data-icon="moon"></i></button>
       </div>
     </div>
+    <canvas id="light-string" class="winter-only pixel" aria-hidden="true"></canvas>
   </header>
   <main>
     <section class="banner" id="banner" aria-labelledby="gallery-title">
@@ -195,6 +212,7 @@
                 <path d="M31 22q4-9 15-9m86 2q5-6 14-6" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
               </g>
             </svg>
+            <span class="winter-only santa-hat" aria-hidden="true"></span>
           </h1>
           <p id="collection-stats">MARD 221 色板</p>
           <div class="search-row">
@@ -275,6 +293,7 @@
   </main>
 
   <footer class="wrap credits">
+    <canvas class="winter-only pixel" id="winter-post" aria-hidden="true"></canvas>
     <div class="policy-line"><a href="#terms">图纸使用公约</a> · 非商业拼制免费，转载前须征得图纸作者同意并注明作者与 Skill。另有许可的作品以其标注为准。</div>
     <div class="credit-line">
       <span>fufubean · 拼豆工坊</span>

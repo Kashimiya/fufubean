@@ -1,0 +1,172 @@
+/* Winter is a full workshop skin. The chart and all pattern colours stay exact. */
+:root:not([data-theme="noel"]) .winter-only { display:none; }
+:root[data-theme="noel"] {
+  --paper:#edf7fa; --surface:#fffdf7; --ink:#142f45; --sub:#4b6475;
+  --muted:#617480; --line:#c7dbe3; --neutral:#e3f0f3;
+  --accent:#d3294c; --action:#b81d40; --soft:#ffeaeb; --pop:#e5355e;
+  --pine:#096153; --mint:#d9f2e8; --shelf:#eff7fbee;
+  --title-hi:#ff907e; --title-lo:#f33250;
+  --shadow:0 4px 0 #99bccc66,0 7px 16px #2a57641c;
+}
+:root[data-theme="noel"][data-tone="dark"] {
+  --paper:#0d2235; --surface:#172e43; --ink:#fff8e8; --sub:#becfe1;
+  --muted:#a5c2d7; --line:#355469; --neutral:#203f56;
+  --accent:#ff8392; --action:#ff99a0; --soft:#502f43; --pop:#ff8697;
+  --pine:#74e5c3; --mint:#124841;
+  --shelf:#0e2237e8; --sky-dot:#ccedff47;
+  --shadow:0 4px 0 #091a32a6,0 8px 27px #0002;
+}
+:root[data-theme="noel"] body { isolation:isolate; background:none; }
+.winter-world { display:contents; }
+.winter-world canvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
+#snow-valley { z-index:-1; }
+#snowfall { z-index:0; }
+#light-string { position:absolute; left:0; top:calc(100% - 2px); width:100%; height:26px; pointer-events:none; z-index:-1; transition:height .18s; }
+.mast.scrolled #light-string { height:12px; }
+:root[data-theme="noel"] .theme-symbol .noel { display:inline; }
+:root[data-theme="noel"] .mast {
+  border-top:3px solid var(--pine); background:var(--surface);
+  box-shadow:0 2px 0 #0e414bd6,0 4px 9px #1e254b24;
+}
+:root[data-theme="noel"] .mast .topbar { height:calc(var(--bar) - 3px); }
+:root[data-theme="noel"] .tabs button[aria-pressed="true"]::after {
+  background:repeating-linear-gradient(-56deg,var(--accent) 0 5px,#fff6de 5px 8px);
+}
+:root[data-theme="noel"] .home { color:var(--pine); }
+:root[data-theme="noel"] #theme-toggle { color:var(--pine); background:var(--mint); border-color:transparent; }
+.theme-option.featured-theme { grid-column:1/-1; }
+.theme-options:not(:has(.featured-theme)) .theme-option:last-child:nth-child(odd) { grid-column:1/-1; }
+.theme-option.featured-theme::after {
+  content:"节日推荐"; margin-right:9px; font-size:.72rem; font-weight:700;
+  background:var(--soft); color:var(--action); padding:3px 8px; border-radius:8px;
+}
+.theme-option.featured-theme .icon { order:1; margin-left:0; }
+.theme-option.featured-theme span+span { margin-right:auto; }
+:root[data-theme="noel"] .banner { background:#172653; }
+:root[data-theme="noel"] .hero { color:#fff; }
+:root[data-theme="noel"] #collection-stats { color:#fffbe8; text-shadow:0 1px 2px #172944,0 0 6px #192855; }
+:root[data-theme="noel"] h1::before { display:none; }
+:root[data-theme="noel"] h1::after {
+  background:var(--winter-holly) center/contain no-repeat; width:13%; height:52%;
+  clip-path:none; left:auto; right:-4%; top:-4%; transform:rotate(18deg);
+  image-rendering:pixelated; animation:none; filter:drop-shadow(0 3px 0 #51173940);
+}
+.santa-hat {
+  display:block; position:absolute; top:-25%; left:-5%; width:21%; height:69%;
+  transform:rotate(-17deg) scaleX(-1); background:var(--winter-hat) center/contain no-repeat;
+  image-rendering:pixelated; pointer-events:none; filter:drop-shadow(0 3px 0 #51173944);
+}
+:root[data-theme="noel"] #random {
+  background:#c72243; color:#fff; border:2px solid #ffdf90;
+  box-shadow:inset 0 -3px 0 #9f203d,0 3px #58213955;
+}
+:root[data-theme="noel"] .dice { color:#c72243; }
+:root[data-theme="noel"] #search-form { box-shadow:0 3px 0 #58213955; }
+:root[data-theme="noel"] .stage-controls { background:#103c41ed; box-shadow:0 0 0 1px #ffdd98a3; }
+:root[data-theme="noel"] .stage-controls button { color:#fffbe6; }
+:root[data-theme="noel"] .stage-controls button:hover { background:#216054; }
+:root[data-theme="noel"] .speech { background:#fffaf0; color:#8c203d; }
+:root[data-theme="noel"] .speech::after { background:#fffaf0; }
+:root[data-theme="noel"] .banner::after {
+  content:""; display:block; height:16px; background:var(--winter-wool) repeat-x center/auto 100%;
+  image-rendering:pixelated; pointer-events:none;
+}
+:root[data-theme="noel"] .works { padding-bottom:28px; }
+:root[data-theme="noel"] .works::before {
+  content:""; position:absolute; z-index:-1; inset:0 -15px -14px; border-radius:0 0 24px 24px;
+  background:linear-gradient(to bottom,var(--paper),transparent 205px),var(--shelf);
+  box-shadow:0 0 36px #0b335316;
+}
+:root[data-theme="noel"] .works {
+  background-image:var(--winter-motif); background-position:center 14px;
+}
+:root[data-theme="noel"] #chips button[aria-pressed="true"],:root[data-theme="noel"] #series-toggle.chosen {
+  color:var(--surface); background:var(--pine); border-color:var(--pine);
+  box-shadow:0 3px 0 color-mix(in srgb,var(--pine) 20%,transparent);
+}
+:root[data-theme="noel"] .section-star {
+  clip-path:none; background:var(--winter-pine) no-repeat center/contain;
+  image-rendering:pixelated; height:31px;
+}
+:root[data-theme="noel"] #result-count { background:var(--mint); color:var(--pine); }
+:root[data-theme="noel"] .card {
+  border-color:color-mix(in srgb,var(--line) 72%,var(--surface));
+  box-shadow:var(--shadow);
+}
+:root[data-theme="noel"] .card:hover { border-color:var(--accent); }
+:root[data-theme="noel"] :is(.art-zone,#detail-preview) {
+  background-image:radial-gradient(circle,#ffffffbf 1px,transparent 1.24px),
+    linear-gradient(135deg,color-mix(in srgb,var(--tint) 33%,var(--surface)),var(--tile) 76%);
+  background-size:14px 14px,cover;
+}
+:root[data-theme="noel"][data-tone="dark"] :is(.art-zone,#detail-preview) {
+  background-image:radial-gradient(circle,var(--sky-dot) .83px,transparent 1.2px),
+    linear-gradient(155deg,var(--surface),var(--tile) 56%,color-mix(in srgb,var(--tint) 22%,var(--neutral)));
+}
+:root[data-theme="noel"] .card { --ornament:var(--winter-orb); }
+:root[data-theme="noel"] .card:nth-child(4n+2) { --ornament:var(--winter-stocking); }
+:root[data-theme="noel"] .card:nth-child(4n+3) { --ornament:var(--winter-bell); }
+:root[data-theme="noel"] .card:nth-child(4n) { --ornament:var(--winter-cane); }
+:root[data-theme="noel"] .art-zone::before,
+:root[data-theme="noel"] #detail-preview::before {
+  content:""; pointer-events:none; position:absolute; top:0; left:12px;
+  width:24px; height:42px; image-rendering:pixelated; transform-origin:50% 0;
+  background:var(--ornament,var(--winter-bell)) no-repeat center bottom/contain,
+    linear-gradient(#bc834d,#f0ad4a) no-repeat center top/2px 58%;
+}
+:root[data-theme="noel"] .card:has(.status) .art-zone::before,
+:root[data-theme="noel"][data-view="list"] .card:not(.bundle) .art-zone::before { display:none; }
+:root[data-theme="noel"] .art-zone::after {
+  content:""; position:absolute; inset:auto 0 -1px; height:23px; pointer-events:none;
+  background:var(--winter-ledge) center bottom/100% 100% no-repeat; image-rendering:pixelated;
+}
+:root[data-theme="noel"][data-tone="dark"] .art-zone::after { opacity:.77; }
+:root[data-theme="noel"][data-view="list"] .card:not(.bundle) .art-zone::after { display:none; }
+:root[data-theme="noel"] .card .eyebrow { color:var(--pine); }
+:root[data-theme="noel"] .version-tag { background:var(--mint); color:var(--pine); }
+:root[data-theme="noel"] .version-tag:hover { text-decoration:underline; }
+:root[data-theme="noel"] .card .download { color:var(--action); background:var(--soft); border:1px dashed color-mix(in srgb,var(--accent) 47%,transparent); }
+:root[data-theme="noel"] .card .download:hover { background:var(--action); color:var(--surface); }
+:root[data-theme="noel"] .notice-head {
+  background-color:var(--mint);
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--pine) 17%,transparent) 1px,transparent 1.25px);
+  border-top:10px solid transparent;
+  border-image:var(--winter-wool) 10 0 0 repeat;
+}
+:root[data-theme="noel"] #notice-edition { color:var(--pine); }
+:root[data-theme="noel"] .credits {
+  padding:0 24px 38px; margin-top:96px; position:relative; background:var(--surface);
+  border:0; border-radius:13px 13px 0 0; box-shadow:0 6px 18px #0e1c3222;
+}
+:root[data-theme="noel"] .credits::before {
+  content:""; display:block; height:16px; margin:0 -24px 16px;
+  background:var(--winter-wool) repeat-x center/auto 100%; image-rendering:pixelated;
+}
+#winter-post { position:absolute; bottom:100%; left:0; width:100%; height:92px; pointer-events:none; }
+:root[data-theme="noel"] #back-top { background:var(--soft); border:2px solid var(--action); }
+@media(hover:hover) {
+  :root[data-theme="noel"][data-motion="on"] .card:hover .art-zone::before { animation:pendulum 1.3s ease-in-out infinite; }
+}
+@keyframes pendulum { 25% {transform:rotate(13deg)} 75% {transform:rotate(-13deg)} }
+@media(min-width:741px) {
+  :root[data-theme="noel"] .intro { margin-top:18px; }
+  :root[data-theme="noel"] .search-row { width:95%; }
+}
+@media(max-width:740px) {
+  :root[data-theme="noel"] .intro { margin-top:31px; }
+  :root[data-theme="noel"] .hero { box-sizing:content-box; padding-bottom:26px; }
+  :root[data-theme="noel"] .mast .topbar { grid-template-rows:52px 44px; }
+  :root[data-theme="noel"] .works::before { inset-inline:-6px; }
+  :root[data-theme="noel"] .banner::after,:root[data-theme="noel"] .credits::before { height:12px; }
+  :root[data-theme="noel"] .art-zone::before { width:18px; height:32px; left:8px; }
+  :root[data-theme="noel"] .art-zone::after { height:16px; }
+  #light-string { height:19px; }
+  :root[data-theme="noel"] .credits { padding-inline:12px; }
+  :root[data-theme="noel"] .credits::before { margin-inline:-12px; }
+}
+@media(max-width:385px) {
+  :root[data-theme="noel"] .intro { margin-top:28px; }
+}
+@media(max-width:365px) {
+  :root[data-theme="noel"] .art-zone::before { height:25px; width:15px; }
+}

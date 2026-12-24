@@ -98,10 +98,10 @@
     const actors=$("actors"), ctx=actors.getContext("2d"), cast=$("featured");
     const talk=$("speech"), spots=$("hotspots");
     const scripts = [
-      {parts:["cat","marine","rance"], label:"兰斯的应援剑"},
-      {parts:["kaiju","piyo","doroc"], label:"谁动了我的黄豆"},
-      {parts:["clear","play","fail"], label:"三人打歌会"},
-      {parts:["shizuka","diein","sill"], label:"召唤六翼天使"}
+      {id:"encore",run:encore,parts:["cat","marine","rance"], label:"兰斯的应援剑"},
+      {id:"snack",run:snack,parts:["kaiju","piyo","doroc"], label:"谁动了我的黄豆"},
+      {id:"rhythm",run:rhythm,parts:["clear","play","fail"], label:"三人打歌会"},
+      {id:"spell",run:spell,parts:["shizuka","diein","sill"], label:"召唤六翼天使"}
     ];
     const sprites = {};
     let paint=()=>{}, ready=false, shown=true, active=true;
@@ -125,7 +125,8 @@
         sakura:["#ff9fc4","#ffddd5","#fff6a6"],
         soda:["#9ff0ff","#65e6ca","#f9fbbe"],
         orbit:["#ac9ffa","#ffbbe3","#fff0ae"],
-        maple:["#ff996e","#ffd893","#d86273"]
+        maple:["#ff996e","#ffd893","#d86273"],
+        noel:["#ff415f","#ffd258","#57dbb2"]
       }[root.theme];
       const start=time, size=8;
       return () => {
@@ -446,14 +447,13 @@
         glitter(middle,c+9,t-4.12,21);
       } else spots.children[1].hidden=true;
     }
-    const episodes=[encore,snack,rhythm,spell];
     function draw() {
       paint(time);
       if(transition && !transition()) transition=null;
       if(!ready) return;
       ctx.clearRect(0,0,W,H);
       talk.hidden=true;
-      episodes[show](since);
+      scripts[show].run(since);
       if(time-sparkleStart<1) for(let i=1;i<4;i++) glitter(W*i/4,H*.65,time-sparkleStart,18);
     }
     function select(index,start) {
@@ -461,7 +461,8 @@
       since=start;
       hovered=-1;
       lineup=scripts[show].parts.map(key=>sprites[key]);
-      $("score").hidden=episodes[show]!==rhythm;
+      $("score").hidden=scripts[show].run!==rhythm;
+      cast.dataset.show=scripts[show].id;
       cast.setAttribute("aria-label","拼豆小剧场 · "+scripts[show].label);
       $("replay").title="重播小剧场 · "+scripts[show].label;
       $("next-show").title="下一幕 · "+scripts[(show+1)%scripts.length].label;
@@ -479,7 +480,7 @@
     function tick(now) {
       if(!active) return;
       frame=requestAnimationFrame(tick);
-      if(previous && now-previous<(episodes[show]===rhythm?15:1000/24)) return;
+      if(previous && now-previous<(scripts[show].run===rhythm?15:1000/24)) return;
       const dt=previous?min((now-previous)/1000,.1):0;
       previous=now;
       time+=dt;
@@ -535,6 +536,12 @@
       if(once) previewControl(true);
       select(index,0); sync();
     }
+    function newOpening() {
+      if (!ready) return;
+      const events=window.BeadEvents;
+      select(events.opening(scripts,events.current()),moving() ? .08 : 12.6);
+      sync();
+    }
     $("replay").onclick=()=>play(show);
     $("next-show").onclick=()=>play(show+1);
     new ResizeObserver(refresh).observe($("banner"));
@@ -553,9 +560,8 @@
       if(!first) { cast.hidden=true; return; }
       for(const key of Object.keys(roles)) sprites[key] ||= first;
       ready=true;
-      select(0,moving() ? .08 : 12.6);
-      sync();
+      newOpening();
     });
-    return {refresh,stopPreview,celebrate() { if(moving()) sparkleStart=time; }};
+    return {refresh,stopPreview,newOpening,celebrate() { if(moving()) sparkleStart=time; }};
   };
 })();

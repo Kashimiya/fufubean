@@ -68,16 +68,17 @@
 
   // Appearance and motion are independent. Respect the system until the user
   // explicitly chooses a setting, and apply changes without reloading the grid.
-  const skies = new Map([
-    ["sakura", "樱花晴空"], ["soda", "苏打海湾"],
-    ["orbit", "星糖列车"], ["maple", "枫糖小镇"]
-  ]);
+  const events = window.BeadEvents, skies = events.themes;
+  const winter = window.BeadWinter.mount($);
+  let activeEvent = events.current(), rollover;
+  const appearance = read("appearance", {});
+  let userTheme = appearance.theme, chosenDuring = appearance.chosenDuring;
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
   const systemStill = matchMedia("(prefers-reduced-motion: reduce)");
-  let motionPreference = read("appearance", {})?.motion;
+  let motionPreference = appearance.motion;
   let theatre;
   const saveLook = () => write("appearance", {
-    theme:root.theme, mode:root.mode, view:root.view, motion:motionPreference
+    theme:userTheme, chosenDuring, mode:root.mode, view:root.view, motion:motionPreference
   });
   function popup(id, onShow) {
     const trigger = $(id+"-toggle"), panel = $(id+"-panel");
@@ -114,6 +115,7 @@
       node.dataset.tone = root.tone;
     }
   }
+  const themeButtons=[];
   for (const [id,name] of skies) {
     const opt = button("theme-option");
     opt.dataset.theme = id;
@@ -121,20 +123,29 @@
     art.append(el("canvas","pixel"), el("canvas","pixel"));
     opt.append(art,el("span","",name),icon("check"));
     opt.addEventListener("click", () => {
-      root.theme = id;
+      userTheme = id;
+      chosenDuring = events.current()?.id;
       updateLook(); saveLook(); hideTheme(true);
       theatre?.celebrate();
     });
-    $("theme-options").append(opt);
+    themeButtons.push(opt);
   }
+  function orderThemes() {
+    const featured=themeButtons.find(b=>b.dataset.theme===activeEvent?.theme);
+    for (const b of themeButtons) b.classList.toggle("featured-theme",b===featured);
+    $("theme-options").replaceChildren(...themeButtons);
+    if (featured) $("theme-options").prepend(featured);
+  }
+  orderThemes();
   function updateLook() {
+    root.theme = events.themeFor({theme:userTheme,chosenDuring},activeEvent);
     root.tone = root.mode === "auto" ? (systemDark.matches ? "dark" : "light") : root.mode;
     if (typeof motionPreference === "boolean") root.motion = motionPreference ? "on" : "off";
     else root.motion = systemStill.matches ? "off" : "on";
     const night = root.tone === "dark", paused = root.motion === "off";
     $("theme-name").textContent = skies.get(root.theme);
     $("theme-toggle").setAttribute("aria-label", "切换主题，当前为" + skies.get(root.theme));
-    for (const b of $("theme-options").children) b.setAttribute("aria-pressed", b.dataset.theme === root.theme);
+    for (const b of themeButtons) b.setAttribute("aria-pressed", b.dataset.theme === root.theme);
     if (!$("theme-panel").hidden) drawSkies();
     for (const b of all(".mode-switch button")) b.setAttribute("aria-pressed", b.dataset.mode === root.mode);
     const toggle = $("mode-toggle");
@@ -148,8 +159,23 @@
     const grid = root.view !== "list";
     for (const b of all("[data-layout]")) b.setAttribute("aria-pressed", b.dataset.layout === (grid ? "grid" : "list"));
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
+    winter.refresh();
     theatre?.refresh();
   }
+  function checkEvent() {
+    const next=events.current();
+    if (activeEvent!==next) {
+      activeEvent=next;
+      orderThemes();
+      updateLook();
+      theatre?.newOpening();
+    }
+    clearTimeout(rollover);
+    rollover=setTimeout(checkEvent,events.untilMidnight()+50);
+  }
+  window.addEventListener("pageshow",checkEvent);
+  document.addEventListener("visibilitychange",()=>{ if (!document.hidden) checkEvent(); });
+  checkEvent();
   function setMode(mode) { root.mode = mode; updateLook(); saveLook(); }
   function toggleMotion(event) {
     if (event.currentTarget===$("pause") && theatre?.stopPreview()) return;
@@ -420,6 +446,11 @@
     for (const btn of all("[data-like]")) favoriteButton(btn,byId.get(btn.dataset.like));
   }
   window.addEventListener("storage", e => {
+    if (e.key==="beads:appearance" || e.key===null) {
+      const next=read("appearance",{});
+      userTheme=next.theme; chosenDuring=next.chosenDuring;
+      updateLook();
+    }
     if (e.key?.startsWith("beads:progress:") || e.key===null) {
       data.forEach(loadProgress);
       if (!$("board").open) render();

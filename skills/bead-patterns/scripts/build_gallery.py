@@ -24,6 +24,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[3]
 INTERFACE = ('index.html', 'gallery/app.js', 'gallery/style.css', 'gallery/workshop.ico',
+             'gallery/events.js', 'gallery/winter.js', 'gallery/winter.css',
              'gallery/scenery.js', 'gallery/theater.js', 'gallery/board.js', 'gallery/drop.js',
              'gallery/brand.svg', 'gallery/editions.js', 'gallery/compare.js',
              'gallery/editions.css', 'PATTERN-LICENSE.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md',

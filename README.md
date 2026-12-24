@@ -68,6 +68,10 @@ python -m unittest discover -s tests
 
 新套装在 `build_gallery.py` 的 `SETS` 中登记。更换工坊头像时，修改 `build_workshop_icon.py` 中的 `MASCOT` 作品 ID 并运行该脚本，统一生成导航头像和标签页图标。
 
+**活动装扮与开场剧目**　在 [gallery/events.js](gallery/events.js) 的 `calendar` 中为每期活动设置独立的 `id`、起止日期 `from` 和 `through`、主题 `theme` 和开场组 `openingGroup`。日期按北京时间计算，包含首尾两天。多个活动重叠时取第一项。活动自动展示的主题不写入个人偏好。活动期间手动选过的主题会保留到下次活动。
+
+剧目定稿后，在 [gallery/theater.js](gallery/theater.js) 的 `scripts` 注册独立的 `id`、演出函数、角色与标题，并设置对应的 `group`。匹配活动的剧目默认等概率开场。活动还可用 `openings` 按剧目 ID 指定权重，0 表示不参与开场。无活动或没有符合条件的剧目时从全体随机。重播、下一幕和后续轮播保留原有顺序。可用 `node --test tests/events.test.cjs` 检查日期、偏好和抽取规则。
+
 </details>
 
 ## 许可

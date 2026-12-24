@@ -10,6 +10,7 @@
   }
 
   window.paintLandscape = function (canvas, ambient, theme, night) {
+    if (theme==="noel") return window.BeadWinter.landscape(canvas,ambient,night);
     const {width, height} = canvas.getBoundingClientRect();
     if (!width || !height) return () => {};
     const tall = width / height < 1.95;
