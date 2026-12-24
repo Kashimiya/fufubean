@@ -43,9 +43,17 @@ def reprint(root):
         p = bead.read_json(pp)
         entry.update(bead.credits.required(p))
         report = bead.validate_pattern(p, palette, pp)
-        if (not report['passed'] or p['id'] != pid or report['matrix_sha256'] != entry['matrix_sha256']
+        # A pre-margin edition must keep its original chart and coordinates.
+        # Changing the canvas requires a separate revision, never an in-place reprint.
+        edge_only = {e['rule'] for e in report['errors']} == {'GRID-02'}
+        if ((not report['passed'] and not edge_only) or p['id'] != pid or report['matrix_sha256'] != entry['matrix_sha256']
                 or report['total_beads'] != entry['total_beads'] or report['colors_used'] != entry['colors_used']):
             raise ValueError(f'索引与矩阵不一致 {pid}')
+        if edge_only:
+            if not original.is_file():
+                raise ValueError(f'旧版图纸缺失 {pid}')
+            print(f'{pid} 沿用已存档的顶格图纸。调整画布请另存新版。')
+            continue
         # Old preview files may predate the credit fields. Keep their original
         # scale and files, even when only the chart attribution has changed.
         preview = (root / entry['preview']).resolve()

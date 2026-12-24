@@ -6,6 +6,14 @@
     "palette_version": "1.0.0",
     "output": "high-resolution-png",
     "square_grid": true,
+    "canvas_layout": {
+      "rules": ["GRID-02", "GRID-03"],
+      "size_means": "canvas",
+      "preference": "格数通常指整张画布。图案含描边、头饰和道具，按实际外接矩形居中，四边都要留空，不能顶格。",
+      "series": ["兰斯", "Arcaea", "Cytus II"],
+      "default_character_canvas": 40,
+      "scope": "这三个系列后续同风格小人默认用 40×40 画布，沿用约 32 格的主体比例。已有图只平移补空格。其他作品或用户明确指定的尺寸按当次要求。"
+    },
     "major_grid_interval": 5,
     "chart_readability": {
       "rule": "EXPORT-02",
@@ -16,7 +24,12 @@
     "fusing_review": {
       "rule": "FUSE-01",
       "preference": "画稿时同时检查熔后是否还能看清耳缝、发梢与衣袖。用户在板上手改的格子要回录到可下载图纸。",
-      "scope": "按各部位的造型决定留空或实心隔色。H1 是本次 Doroc 的实际选择。"
+      "scope": "按各部位的造型决定留空或实心隔色。封闭小孔和窄缝按 FUSE-02 处理。"
+    },
+    "enclosed_gaps": {
+      "rule": "FUSE-02",
+      "preference": "作画时尽量避免四周被豆包围的小镂空。必须保留的小孔或封闭窄缝用 H1 填实，计入色数和用量。与画布边缘相通的背景留空。",
+      "fill_code": "H1"
     },
     "small_chibi_faces": {
       "rule": "DETAIL-03",
@@ -42,6 +55,11 @@
         "preference": "自然成对的部件尽量保持相同的高度、宽度与轮廓走向。按 STYLE-03 分别核对两侧描边收口，使外形好认，也方便数豆。",
         "exceptions": "特殊发型、单边配件、表情、动作、固有色和光影保留原有差别。"
       }
+    },
+    "arm_prop_pose": {
+      "rule": "POSE-01",
+      "scope": "人物用手臂与道具互动时",
+      "preference": "按人物比例安排臂长、关节与发力方式。道具通常靠近身体，允许适当遮挡头发或衣身，避免为够到道具而拉长手臂。"
     },
     "scoped_revisions": {
       "rule": "REV-01"

@@ -254,6 +254,39 @@ def approved(records):
             selected.append(dict(prior, current=True))
     return selected
 
+def refresh_saved(work):
+    """Write only the locally saved pieces. Keep paths, thumbnails and PNGs under work/."""
+    work = work.resolve()
+    catalog = work / 'library/saved.js'
+    entries = read_json(work / 'library/index.json')['patterns']
+    records = []
+    for order, entry in enumerate(entries):
+        if (entry.get('feedback') != 'saved' or entry.get('gallery_visibility') == 'archive-only'
+                or entry.get('superseded_by') or entry.get('production_status') in ('superseded', 'history-only')):
+            continue
+        paths = [(work / entry[k]).resolve() for k in ('pattern', 'preview', 'chart')]
+        if not all(p.is_file() and p.is_relative_to(work) for p in paths):
+            raise ValueError(f'暂存作品路径不可用：{entry["id"]}')
+        source, preview, chart = paths
+        pattern = read_json(source)
+        fields = verify_credits(entry, pattern, chart, preview)
+        image, colors, (width, height), origin = artwork(pattern['grid'], preview)
+        if sum(c[2] for c in colors) != entry['total_beads'] or len(colors) != entry['colors_used']:
+            raise ValueError(f'暂存作品用量与索引不符：{entry["id"]}')
+        png = chart.read_bytes()
+        offline = catalog.parent / 'png' / (hashlib.sha256(png).hexdigest() + '.js')
+        replace_if_different(offline, b'document.currentScript.beadPNG="' + base64.b64encode(png) + b'";\n')
+        records.append(dict(id=entry['id'], title=entry['title'], **fields, series=entry.get('series') or '独立作品',
+                            tags=entry.get('tags', []), n=entry['n'], **versions.fields(pattern),
+                            matrix_sha256=entry['matrix_sha256'],
+                            date=entry.get('saved_local_date', ''), order=order, feedback='saved', current=True,
+                            thumb=image, width=width, height=height, origin=origin, qty=entry['total_beads'], colors=colors,
+                            chart=chart.relative_to(work.parent).as_posix(), offline=offline.relative_to(work.parent).as_posix()))
+    if records or catalog.exists():
+        data = json.dumps(records, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        replace_if_different(catalog, b'document.currentScript.beadSaved=' + data + b';\n')
+    return records
+
 def refresh(root):
     root = root.resolve()
     records = collect(root)
@@ -305,6 +338,11 @@ def main():
     parser.add_argument('--approved-archive', type=Path, help='仅导出已确认作品，含新稿待确认期间明确保留的旧版。')
     args = parser.parse_args()
     root = args.root.resolve()
+    if root.name == 'work' and (root.parent / 'gallery/app.js').is_file():
+        if args.archive or args.approved_archive:
+            parser.error('暂存目录仅供本地查看。请从主作品库导出公开包。')
+        print(f'{len(refresh_saved(root))} locally saved patterns.')
+        return
     records = refresh(root)
     if args.archive:
         package(root, args.archive.resolve(), records)

@@ -51,6 +51,7 @@ python skills/bead-patterns/scripts/bead.py render work/my-pattern-v1/pattern.js
 
 | 参数 | 含义 |
 | --- | --- |
+| `--padding 4` | `convert` 在描边外每边留出的空格数，至少 1 格。默认约画布边长的 10%，40 格画布默认 4 格 |
 | `--pixel-art` | 已有像素画最近邻采样，保留硬边 |
 | `--alpha-threshold 128` | 1–255；低于阈值留空 |
 | `--outline dark --outline-code H6` | 在原形外侧空格增加一格四邻接描边，预留一圈空间，计入预算 |
@@ -62,6 +63,22 @@ python skills/bead-patterns/scripts/bead.py render work/my-pattern-v1/pattern.js
 
 普通图片缩小后仍需重整色块与五官；工具不自动完成角色语义、背景分割或姿势迁移。
 
+## 画布与图案尺寸
+
+`n` 和 `--size` 通常指整张方格画布。校验报告的 `footprint.width`、`height` 是含描边、道具和所有实放豆的外接矩形宽高。`footprint.margins` 的 `left`、`right`、`top`、`bottom` 是四边的整列、整行空格数。透明豆和白豆也计入图案，只有 `null` 才留空。空白模板的 `footprint` 为 `null`。
+
+新图建议每侧预留约一成，描边也放在预留范围以内。例如画布 40×40 格、图案 30×32 格，左右各留 5 格，上下各留 4 格。触边触发 GRID-02 错误。两侧相差超过 1 格触发 GRID-03 提示。格线外加白边无法解决顶格。
+
+已有色号矩阵可用以下命令另存本地修订稿。选用新 ID 和未占用的输出路径。
+
+```powershell
+python skills/bead-patterns/scripts/bead.py reframe work/original/pattern.json --size 40 --id figure-40-layout-v1 --out work/figure-40/pattern.json
+python skills/bead-patterns/scripts/bead.py validate work/figure-40/pattern.json --report work/figure-40/report.json
+python skills/bead-patterns/scripts/bead.py render work/figure-40/pattern.json --out work/figure-40/pattern.png --preview work/figure-40/preview.png
+```
+
+`reframe` 只平移全部占格，保留内部空格与每颗豆的色号。余数留在右侧或下侧。尺寸不足时命令给出最小画布并停止。新稿用 `layout_contract.center_reference` 将参考矩阵放到同一画布，默认锁住全部色号和空格。必须保留参考文件。另存稿不继承旧发布日期。公开版本换格数时沿用原 `work_id`，在确认后用 `--previous` 和 `--bump major` 建立新版，保留旧版。
+
 ## 矩阵格式
 
 ```json
@@ -71,12 +88,18 @@ python skills/bead-patterns/scripts/bead.py render work/my-pattern-v1/pattern.js
   "title": "小图示例",
   "author": "图纸作者笔名",
   "model": "实际制图模型",
-  "n": 3,
+  "n": 5,
   "palette": {"id":"mard-221-community","version":"1.0.0"},
   "max_colors": 3,
   "outline": "none",
   "piece_mode": "single",
-  "grid": [[null,"H6",null],["H6","H2","H6"],[null,"E18",null]]
+  "grid": [
+    [null,null,null,null,null],
+    [null,null,"H6",null,null],
+    [null,"H6","H2","H6",null],
+    [null,null,"E18",null,null],
+    [null,null,null,null,null]
+  ]
 }
 ```
 
@@ -147,7 +170,9 @@ python skills/bead-patterns/scripts/bead.py record library/finished/my-pattern-v
 
 `record`验证矩阵、图纸与预览的对应关系，文件须位于该工作仓库内。索引仅存相对路径与元数据，不复制用户原图。通过校验的无草图标识 PNG 才能作为最终图归档。默认反馈为 `unreviewed`，用户指定暂存旧稿时记为 `saved`，作品库显示「已暂存」。用户认可定稿后记为 `accepted`，要求返工记为 `needs-revision`，决定不收录记为 `not-selected`。不收录的版本留作历史，从当前图集、预览和交付包中撤下。只更新反馈时可直接编辑索引的对应条目。改动矩阵时使用新版本 ID。
 
-完整校验输出内的 `passed` 仅指机器检查；`manual_checks`仍需执行。人工看图的结论存入矩阵 `review_notes` 与案例记录中。
+完整校验输出内的 `passed` 仅指机器检查，`manual_checks` 仍需执行。人工看图的结论存入矩阵 `review_notes` 与案例记录中。
+
+遇到 `FUSE-02` 时，查看该警告的 `regions`。每处列出 `size` 和 `cells`，坐标为从 1 开始的 `[行,列]`。脚本只定位封闭空区，保留原矩阵。按[封闭小孔与 H1](fusing.md#封闭小孔与-h1)逐处处理后再次运行 `validate`。
 
 ## 作品库页面
 

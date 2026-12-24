@@ -59,12 +59,13 @@ class EditionTests(unittest.TestCase):
             index = root/"library/index.json"
             bead.write_json(index,{"schema":"bead-library/v1","final_only": True,"patterns":[]})
             palette = bead.load_palette()
-            def release(sequence,previous=None,kind=None,change=None,n=4):
+            def release(sequence,previous=None,kind=None,change=None,n=6):
                 pid = "test-"+str(sequence)
                 folder = root/"library/finished"/pid
                 src,png,preview = [folder/p for p in ("pattern.json","pattern.png","preview.png")]
                 p = bead.new_pattern(n,palette,"测试",pid)
-                p["grid"][0][:sequence] = ["H2"]*sequence
+                start = (n-sequence)//2
+                p["grid"][n//2][start:start+sequence] = ["H2"]*sequence
                 p.update(author="署名测试",model="纯手工",series="测试系列")
                 bead.write_json(src,p)
                 args=["render",str(src),"--out",str(png),"--preview",str(preview),"--adopt-terms",
@@ -84,10 +85,10 @@ class EditionTests(unittest.TestCase):
             patch=release(2,first,"patch","补一颗")
             minor=release(3,patch,"minor","调整局部")
             with self.assertRaises(ValueError):
-                release(4,minor,"minor","更换规格",n=5)
-            release(4,minor,"major","更换规格",n=5)
+                release(4,minor,"minor","更换规格",n=7)
+            release(4,minor,"major","更换规格",n=7)
             with self.assertRaises(ValueError):
-                release(5,first,"patch","重复版本",n=5)
+                release(5,first,"patch","重复版本",n=7)
             batch=gallery.collect(root)
             self.assertEqual([r['version'] for r in batch],['1.0.0','1.0.1','1.1.0','2.0.0'])
             self.assertEqual([r["current"] for r in batch],[False,False,False,True])

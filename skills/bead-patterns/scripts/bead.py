@@ -32,6 +32,8 @@ else:
 DEFAULT_PALETTE = SKILL / 'assets/palettes/mard-221.v1.json'
 TEMPLATE = json.loads((SKILL / 'assets/template.json').read_text('utf-8'))
 RULES = json.loads((SKILL / 'assets/rules.json').read_text('utf-8'))
+MARGIN_RULE = next(r for r in RULES['rules'] if r['id'] == 'GRID-02')
+CENTER_RULE = next(r for r in RULES['rules'] if r['id'] == 'GRID-03')
 SCHEMA = 'bead-pattern/v1'
 NEIGHBORS = ((-1, 0), (1, 0), (0, -1), (0, 1))
 
@@ -47,10 +49,12 @@ def write_json(path, value):
     if (path.parts[-2:] == ('library', 'index.json') and isinstance(value, dict)
             and value.get('schema') == 'bead-library/v1'):
         root = path.resolve().parents[1]
-        if (root / 'gallery/app.js').is_file() and (root / 'index.html').is_file():
+        local = root.name == 'work' and (root.parent / 'gallery/app.js').is_file()
+        if local or ((root / 'gallery/app.js').is_file() and (root / 'index.html').is_file()):
             try:
                 # Use this skill's own builder even when the library is elsewhere.
-                refresh = runpy.run_path(str(SKILL / 'scripts/build_gallery.py'))['refresh']
+                action = 'refresh_saved' if local else 'refresh'
+                refresh = runpy.run_path(str(SKILL / 'scripts/build_gallery.py'))[action]
                 refresh(root)
             except Exception as exc:
                 warnings.warn(f'作品索引已保存，作品页未刷新（{exc}）。可用 build_gallery.py --root "{root}" 重试。',
@@ -212,13 +216,13 @@ def new_pattern(n, palette, title='拼豆图纸', identifier='pattern', max_colo
             'grid': [[None] * n for _ in range(n)]}
 
 
-def component_sets(grid):
+def component_sets(grid, *, empty=False):
+    """Four-neighbour components of beads, or of blank cells when empty=True."""
     n = len(grid)
-    remaining = {(r, c) for r in range(n) for c in range(n) if grid[r][c] is not None}
+    remaining = {(r, c) for r in range(n) for c in range(n) if (grid[r][c] is None) == empty}
     components = []
     while remaining:
-        start = min(remaining)
-        remaining.remove(start)
+        start = remaining.pop()
         queue = [start]
         found = {start}
         while queue:
@@ -231,6 +235,14 @@ def component_sets(grid):
                     queue.append(p)
         components.append(found)
     return sorted(components, key=lambda comp: (-len(comp), min(comp)))
+
+
+def enclosed_gaps(grid):
+    """Blank regions with no orthogonal route to the exterior, in chart coordinates."""
+    last = len(grid) - 1
+    return [{'size': len(region), 'cells': [[r+1, c+1] for r, c in sorted(region)]}
+            for region in component_sets(grid, empty=True)
+            if all(0 < r < last and 0 < c < last for r, c in region)]
 
 
 def articulation_points(grid):
@@ -275,13 +287,76 @@ def matrix_hash(pattern):
     return credits.matrix_hash(pattern)
 
 
+def grid_bounds(grid):
+    """Measure every occupied cell, including outlines, white and clear beads."""
+    n = len(grid)
+    left = top = n
+    right = bottom = -1
+    for y, row in enumerate(grid):
+        for x, code in enumerate(row):
+            if code is not None:
+                left, top = min(left, x), min(top, y)
+                right, bottom = max(right, x), max(bottom, y)
+    if right < 0:
+        return None
+    margins = dict(left=left, right=n-1-right, top=top, bottom=n-1-bottom)
+    return dict(width=right-left+1, height=bottom-top+1, margins=margins)
+
+
+def center_grid(grid, size):
+    """Translate a square matrix intact. Only the exterior blank margins may change."""
+    if type(size) is not int or not 1 <= size <= 300:
+        raise ValueError('画布格数须为 1 至 300 的整数。')
+    if not grid or any(len(row) != len(grid) for row in grid):
+        raise ValueError('原图须为非空正方形矩阵。')
+    bounds = grid_bounds(grid)
+    if not bounds:
+        raise ValueError('原图没有实放豆，无法居中。')
+    w, h = bounds['width'], bounds['height']
+    minimum = max(w, h) + 2*MARGIN_RULE['min_margin']
+    if size < minimum:
+        raise ValueError(f'图案占 {w}×{h} 格。四边留空至少需要 {minimum}×{minimum} 格画布，不能裁切或缩放原图。')
+    x, y = bounds['margins']['left'], bounds['margins']['top']
+    left, top = (size-w)//2, (size-h)//2
+    result = [[None]*size for _ in range(size)]
+    for i in range(h):
+        result[top+i][left:left+w] = grid[y+i][x:x+w]
+    return result
+
+
+def reframe_pattern(source, size, identifier, reference_path):
+    """Start a local layout revision, preserving the original work and attribution."""
+    if not identifier.strip() or identifier == source['id']:
+        raise ValueError('换画布须使用新的作品版本 ID。')
+    if source.get('n') != len(source['grid']):
+        raise ValueError('原标注尺寸与矩阵不符。')
+    result = dict(source)
+    for field in versions.FIELDS:
+        if field != 'pattern_license':
+            result.pop(field, None)
+    result.update(id=identifier, n=size, grid=center_grid(source['grid'], size),
+                  work_id=source.get('work_id') or versions.family(source['id']),
+                  layout_contract={'reference_pattern': Path(reference_path).as_posix(),
+                                   'center_reference': True, 'editable_regions': [],
+                                   'lock_outside_colors': True})
+    if 'tags' in source:
+        result['tags'] = [f'{size}格' if t == f"{source['n']}格" else t for t in source['tags']]
+    result['brief'] = dict(source.get('brief', {}), size=size, parent_id=source['id'])
+    return result
+
+
 def compare_layout(pattern, reference, contract):
     n = pattern['n']
-    if reference.get('n') != n:
-        return {'passed': False, 'error': '参考画布尺寸不同。', 'changed_outside_regions': []}
+    original_n = reference.get('n')
     ref = reference.get('grid')
-    if not isinstance(ref, list) or len(ref) != n or any(not isinstance(row, list) or len(row) != n for row in ref):
+    if not isinstance(ref, list) or len(ref) != original_n or any(not isinstance(row, list) or len(row) != original_n for row in ref):
         raise ValueError('参考矩阵不是有效的 n×n 网格。')
+    if contract.get('center_reference') is True:
+        if reference.get('palette') != pattern.get('palette'):
+            raise ValueError('仅调整画布时必须沿用原色板。')
+        ref = center_grid(ref, n)
+    elif original_n != n:
+        return {'passed': False, 'error': '参考画布尺寸不同。', 'changed_outside_regions': []}
     allowed = set()
     for box in contract.get('editable_regions', []):
         if len(box) != 4 or any(type(x) is not int for x in box):
@@ -351,6 +426,18 @@ def validate_pattern(pattern, palette, pattern_path=None, allow_empty=False):
         return report
     counts = Counter(value for row in grid for value in row if value is not None)
     total = sum(counts.values())
+    report['footprint'] = grid_bounds(grid)
+    if total:
+        m = report['footprint']['margins']
+        edges = [label for side,label in [('left','左'), ('right','右'), ('top','上'), ('bottom','下')]
+                 if m[side] < MARGIN_RULE['min_margin']]
+        if edges:
+            error('GRID-02', '图案触及' + '、'.join(edges) + '边。请平移居中或扩大画布，四边至少各留一格空白。')
+        if max(abs(m['left']-m['right']), abs(m['top']-m['bottom'])) > CENTER_RULE['tolerance']:
+            warning('GRID-03', CENTER_RULE['description'], margins=m)
+        for rule in RULES['rules']:
+            if rule['id'] in ('STRUCT-03', 'POSE-01'):
+                report['manual_checks'].append(f"{rule['id']} {rule['description']}")
     budget = pattern.get('max_colors')
     if type(budget) is not int or not 1 <= budget <= palette['count']:
         error('COLOR-02', '须记录合法的颜色上限。')
@@ -373,6 +460,14 @@ def validate_pattern(pattern, palette, pattern_path=None, allow_empty=False):
     cuts = articulation_points(grid)
     if cuts:
         warning('STRUCT-02', f'{len(cuts)}个单粒断点，需人工复核。', cells=[[r+1,c+1] for r,c in cuts])
+    if 0 < total < n*n:
+        gaps = enclosed_gaps(grid)
+        if gaps:
+            rule = next(r for r in RULES['rules'] if r['id'] == 'FUSE-02')
+            fill = rule['fill_code'] if palette['id'] == rule['palette_id'] else '本色板核实过的隔色豆'
+            count = sum(region['size'] for region in gaps)
+            warning(rule['id'], f'{len(gaps)} 处封闭空区，共 {count} 格。请逐处复核，先避免小孔和窄缝，必须保留时用 {fill} 填实。',
+                    regions=gaps)
     rare_threshold = next(r['threshold'] for r in RULES['rules'] if r['id'] == 'COLOR-03')
     rare = {c:count for c,count in counts.items() if count < rare_threshold}
     if rare:
@@ -427,15 +522,23 @@ def remove_edge_background(image, hex_value, tolerance):
 
 
 def image_to_pattern(image, n, palette, max_colors=12, pixel_art=False, alpha_threshold=128,
-                     outline='none', outline_code='H6', allowed=None, keep_largest=False):
+                     outline='none', outline_code='H6', allowed=None, keep_largest=False, padding=None):
     if type(n) is not int or not 1 <= n <= 300:
         raise ValueError('n必须是1至300的整数。')
     if not 1 <= alpha_threshold <= 255:
         raise ValueError('透明阈值须为1至255。')
     image = image.convert('RGBA')
-    margin = 1 if outline == 'dark' else 0
+    if padding is None:
+        padding = max(MARGIN_RULE['min_margin'], round(n*MARGIN_RULE['suggested_ratio']))
+    if type(padding) is not int or padding < MARGIN_RULE['min_margin']:
+        raise ValueError('画布四边至少各留一格空白。')
+    margin = padding + (1 if outline == 'dark' else 0)
     if n <= margin*2:
-        raise ValueError('画布太小，无法加描边。')
+        raise ValueError('扣除留白与描边后没有可用格，请增加画布尺寸。')
+    bbox = image.getchannel('A').point(lambda a: 255 if a >= alpha_threshold else 0).getbbox()
+    if not bbox:
+        raise ValueError('透明阈值下没有可转换的像素。')
+    image = image.crop(bbox)
     inner = n - margin*2
     ratio = min(inner/image.width, inner/image.height)
     size = (max(1,round(image.width*ratio)), max(1,round(image.height*ratio)))
@@ -470,6 +573,10 @@ def image_to_pattern(image, n, palette, max_colors=12, pixel_art=False, alpha_th
                 if code is None and any(0<=r+dr<n and 0<=c+dc<n and original[r+dr][c+dc] is not None for dr,dc in NEIGHBORS):
                     pattern['grid'][r][c]=outline_code
         operations.append({'action':'outer-four-neighbor-outline','code':outline_code})
+    if not mask.any():
+        raise ValueError('缩小后没有实放像素，请调整透明阈值或增加画布尺寸。')
+    pattern['grid'] = center_grid(pattern['grid'], n)
+    operations.append({'action':'center-on-canvas','padding':padding})
     pattern['source_kind']='direct'
     pattern['operations']=operations
     return pattern
@@ -590,14 +697,19 @@ def render_chart(pattern,palette,out,cell=None,explicit_font=None,draft=False,pa
         title=re.sub(r'\s*·\s*第[一二三四五六七八九十百0-9]+版(?=\s*(?:·|$))','',title).strip()
         title+='  ·  '+versions.label(pattern)
     draw.text((margin,44),title,font=fit_text(draw,title,width-margin*2,58,True,explicit_font),fill='#20282F')
-    subtitle=f"{n} × {n} 格    MARD 221    {report['colors_used']} 色    共 {report['total_beads']:,} 粒"
+    footprint=report['footprint']
+    dimensions=f"画布 {n} × {n} 格"
+    if footprint:
+        dimensions+=f"    图案 {footprint['width']} × {footprint['height']} 格"
+    subtitle=f"{dimensions}    MARD 221    {report['colors_used']} 色    共 {report['total_beads']:,} 粒"
     # Other brands are supported through custom palette JSON.
     subtitle=subtitle.replace('MARD 221',f"{palette.get('brand',palette['id'])} {palette['count']}")
-    draw.text((margin,131),subtitle,font=font(31,explicit=explicit_font),fill='#52606B')
+    subtitle_font=fit_text(draw,subtitle,width-2*margin-(480 if attributed else 0),31,False,explicit_font)
+    draw.text((margin,131),subtitle,font=subtitle_font,fill='#52606B')
     hint='逐格按色号放豆  ·  每 5 格为一个计数区'
     draw.text((margin,184),hint,font=font(26,explicit=explicit_font),fill='#697680')
     if attributed:
-        left_width=max(draw.textlength(subtitle,font=font(31,explicit=explicit_font)),
+        left_width=max(draw.textlength(subtitle,font=subtitle_font),
                        draw.textlength(hint,font=font(26,explicit=explicit_font)))
         available=width-2*margin-left_width-60
         for key,y in [('author',131),('model',184)]:
@@ -668,6 +780,7 @@ def render_chart(pattern,palette,out,cell=None,explicit_font=None,draft=False,pa
         draw.rectangle((margin,120,margin+590,177),fill='#FFE0DA')
         draw.text((margin+295,147),'草图 · 未完成校验',font=font(36,True,explicit_font),fill='#A12B25',anchor='mm')
     save_png(image,out,{'pattern_id':pattern['id'],'matrix_sha256':report['matrix_sha256'],
+                        'canvas_size':n,'footprint':json.dumps(footprint),
                         'palette':json.dumps(palette['key']), 'total_beads':report['total_beads'],
                         'colors_used':report['colors_used'],'draft':str(draft).lower(),
                         'sheet_style':TEMPLATE['sheet_style'],'legend_codes':json.dumps(colors),**attribution})
@@ -784,8 +897,14 @@ def main(argv=None):
     parser.add_argument('--font')
     sub=parser.add_subparsers(dest='command',required=True)
     validate=sub.add_parser('validate');validate.add_argument('pattern');validate.add_argument('--report')
+    reframe=sub.add_parser('reframe',help='将现有色号矩阵居中放到新画布，只调整四周空格')
+    reframe.add_argument('pattern',type=Path)
+    reframe.add_argument('--size',type=int,required=True)
+    reframe.add_argument('--id',required=True)
+    reframe.add_argument('--out',type=Path,required=True)
     render=sub.add_parser('render');render.add_argument('pattern');render.add_argument('--out',required=True);render.add_argument('--preview');render.add_argument('--cell',type=int);render.add_argument('--draft',action='store_true');render.add_argument('--report')
     convert=sub.add_parser('convert');convert.add_argument('image');convert.add_argument('--size',type=int,required=True);convert.add_argument('--out',required=True);convert.add_argument('--title',default='图片转拼豆');convert.add_argument('--id',default='converted-v1');convert.add_argument('--max-colors',type=int,default=12);convert.add_argument('--pixel-art',action='store_true');convert.add_argument('--alpha-threshold',type=int,default=128);convert.add_argument('--outline',choices=['dark','none'],default='none');convert.add_argument('--outline-code',default='H6');convert.add_argument('--allow-codes');convert.add_argument('--remove-bg');convert.add_argument('--bg-tolerance',type=int,default=16);convert.add_argument('--keep-largest',action='store_true');convert.add_argument('--crop',type=int,nargs=4,metavar=('X','Y','W','H'))
+    convert.add_argument('--padding',type=int,help='描边外每侧预留的空格数，至少 1 格，默认约为画布边长的 10%%')
     sample=sub.add_parser('sample-grid');sample.add_argument('image');sample.add_argument('--size',type=int,required=True);sample.add_argument('--box',type=float,nargs=4,required=True);sample.add_argument('--mask',required=True);sample.add_argument('--out',required=True);sample.add_argument('--max-colors',type=int,default=12)
     blank=sub.add_parser('template');blank.add_argument('--size',type=int,required=True);blank.add_argument('--out',required=True);blank.add_argument('--cell',type=int)
     atlas=sub.add_parser('palette-chart');atlas.add_argument('--out',required=True)
@@ -830,6 +949,19 @@ def main(argv=None):
         else:
             print(f"请核对公开署名：图纸作者 {pattern['author']} · 制图模型 {pattern['model']}",file=sys.stderr)
     palette=load_palette(args.palette,args.overrides)
+    if args.command=='reframe':
+        if args.out.exists():
+            raise ValueError('目标文件已存在，请另选新路径，保留原版。')
+        source=read_json(args.pattern)
+        reference=os.path.relpath(args.pattern.resolve(),args.out.resolve().parent)
+        pattern=reframe_pattern(source,args.size,args.id,reference)
+        report=validate_pattern(pattern,palette,args.out)
+        if not report['passed']:
+            raise ValueError('换画布校验失败。'+' '.join(e['message'] for e in report['errors']))
+        write_json(args.out,pattern)
+        print(json.dumps({'pattern':str(args.out),'n':args.size,'footprint':report['footprint'],
+                          'beads':report['total_beads'],'warnings':report['warnings']},ensure_ascii=False))
+        return 0
     if args.command=='validate':
         report=validate_pattern(read_json(args.pattern),palette,args.pattern)
         if args.report:write_json(args.report,report)
@@ -845,7 +977,7 @@ def main(argv=None):
         if args.remove_bg:
             if not 0<=args.bg_tolerance<=255:raise ValueError('背景容差须为0至255。')
             image=remove_edge_background(image,args.remove_bg,args.bg_tolerance)
-        pattern=image_to_pattern(image,args.size,palette,args.max_colors,args.pixel_art,args.alpha_threshold,args.outline,args.outline_code,args.allow_codes.split(',') if args.allow_codes else None,args.keep_largest)
+        pattern=image_to_pattern(image,args.size,palette,args.max_colors,args.pixel_art,args.alpha_threshold,args.outline,args.outline_code,args.allow_codes.split(',') if args.allow_codes else None,args.keep_largest,args.padding)
         pattern.update(id=args.id,title=args.title,brief={'mode':'image','source_sha256':hashlib.sha256(Path(args.image).read_bytes()).hexdigest(),'background_removed':bool(args.remove_bg),'created_local_date':datetime.now().astimezone().date().isoformat()})
         prepare_credits(pattern)
         write_json(args.out,pattern)
