@@ -172,6 +172,8 @@ python skills/bead-patterns/scripts/bead.py record library/finished/my-pattern-v
 
 完整校验输出内的 `passed` 仅指机器检查，`manual_checks` 仍需执行。人工看图的结论存入矩阵 `review_notes` 与案例记录中。
 
+校色用同一份 bead.load_palette() 结果生成预览、色卡、图纸和清单。MARD 报告的 display_profile 标识显示修订，materials 列出已知用途或材质。COLOR-04 标出 G1 的数量。FACE-01 的 cells 给出从 1 起的 [行,列]，只定位相邻的 F16，其他阴影按实物人工检查。手工放置 H1 透明豆时照常记录色号。
+
 遇到 `FUSE-02` 时，查看该警告的 `regions`。每处列出 `size` 和 `cells`，坐标为从 1 开始的 `[行,列]`。脚本只定位封闭空区，保留原矩阵。按[封闭小孔与 H1](fusing.md#封闭小孔与-h1)逐处处理后再次运行 `validate`。
 
 ## 作品库页面

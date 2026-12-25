@@ -579,10 +579,11 @@
     const dimensions = [...new Set(members.map(r=>r.n))].sort((a,b)=>a-b).join(" / ");
     const meta = el("p","meta");
     meta.append(el("span","",members.length+" 款"), el("span","",dimensions+" 格"), el("span","",fmt(members.reduce((a,r)=>a+r.qty,0))+" 粒"));
+    const revision = location.protocol === "file:" ? "" : "?v="+set.bytes;
     const materials = el("a","plain","备豆清单");
-    materials.prepend(icon("out")); materials.href = set.materials; materials.target = "_blank"; materials.rel = "noopener";
+    materials.prepend(icon("out")); materials.href = set.materials+revision; materials.target = "_blank"; materials.rel = "noopener";
     const link = el("a","download","下载套装");
-    link.prepend(icon("download")); link.href = set.zip; link.download = set.title+".zip";
+    link.prepend(icon("download")); link.href = set.zip+revision; link.download = set.title+".zip";
     link.title = "下载 "+set.title+" · ZIP "+(set.bytes/1048576).toFixed(1)+" MB";
     footer.append(materials,link);
     content.append(el("h3","",set.title),byline(members),meta,footer);
@@ -813,9 +814,18 @@
 
   // Details and the parts list share the exact same MARD quantities.
   const lines = rows => rows.map(([code,,qty])=>code+"\t"+qty).join("\n");
+  const materialLabel = code => ({H1:"H1 透明豆",H2:"H2 白豆",G1:"G1 偏黄",G18:"G18 浅肤参考"})[code] || code;
   function materials(node,colors) {
+    const note = $(node.id === "materials" ? "material-note" : "shopping-note");
+    const codes = new Set(colors.map(([code])=>code));
+    const hints = [];
+    if (codes.has("H1")) hints.push("H1 是透明豆，H2 是白豆，空格不放豆。");
+    if (codes.has("G1")) hints.push("G1 实物偏黄，浅肤可参考 G18。");
+    note.textContent = hints.join(" ");
+    note.hidden = !hints.length;
     node.replaceChildren(...colors.map(([code,hex,qty]) => {
       const li = el("li");
+      li.title = materialLabel(code);
       li.append(swatch(hex),el("span","",code),el("span","quantity",fmt(qty)+" 粒"));
       return li;
     }));
@@ -890,7 +900,7 @@
     termsNotice.showModal();
   }
   let preview = "pixel";
-  const surface = window.createBeadBoard({$,el,button,icon,read,write,fmt,swatch,toast,downloadLink,
+  const surface = window.createBeadBoard({$,el,button,icon,read,write,fmt,swatch,materialLabel,toast,downloadLink,
     openPanel:panel=>pushLayer("board",panel),closePanel:closeLayer});
   const editions = window.BeadEditions.setup({$,el,button,icon,downloadLink,editionsOf,decode:surface.decode,
     select(r,open){

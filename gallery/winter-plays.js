@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   const {sin,cos,PI,min,max,round,abs}=Math;
-  const ink="#211932",skin="#ffe4d3",white="#fffdf4",rose="#ff749d",gold="#ffdc61",cyan="#86faff";
+  const ink="#211932",skin="#ffe4d6",white="#fffdf4",rose="#ff749d",gold="#ffdc61",cyan="#86faff";
   const arcCast={
     luna:"arcaea-luna-winter-front-32", eto:"arcaea-eto-winter-front-32",
     nonoka:"arcaea-nonoka-winter-front-32", hikari:"arcaea-hikari-christmas-front-32",
@@ -15,8 +15,8 @@
   };
   // Never cut a new costume at the previous edition's joints.
   const masks={
-    luna:"991b2684",eto:"0774e7bd",nonoka:"0c78daf2",hikari:"f8d1f9c0",
-    tairitsu:"450486ab",neko:"3b3a457d",robo:"baa47e2d",nora:"aa4e14fa",paff:"57ace6bd"
+    luna:"67402ad5",eto:"1d56d391",nonoka:"f70e9e37",hikari:"ff337b14",
+    tairitsu:"4d9f478c",neko:"e6fd10de",robo:"baa47e2d",nora:"1517f089",paff:"2d5386e1"
   };
 
   function spriteLayer(image,copy=false) {
@@ -109,7 +109,7 @@
     } else if(name==="nonoka") {
       const coda=cut([27,17,5,3],[23,20,9,5],[24,25,8,4]);
       rect(body,"#1e334e",22,21,2,9);
-      rect(body,"#ffe4d3",22,23,2,2);
+      rect(body,"#ffe4d6",22,23,2,2);
       after=(g,t,o)=>{
         const y=-2-o.lift*21+sin(t*4);
         const x=o.lift*2;

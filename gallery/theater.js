@@ -65,7 +65,7 @@
       face.drawImage(base.canvas,0,0);
       face.fillStyle="#7ec5f9";
       face.fillRect(10,11,1,1); face.fillRect(20,11,1,1);
-      face.fillStyle="#ffe4d3";
+      face.fillStyle="#ffe4d6";
       face.fillRect(11,11,3,3); face.fillRect(17,11,3,3);
       face.fillStyle="#364a89";
       // Leave row 13 entirely skin-coloured between the eyes and mouth.
@@ -233,7 +233,7 @@
     function expression(rig, blink, excited) {
       if (rig==="rance" && blink) {
         for(const x of [14,21]) {
-          box(x,13,1,3,"#ffe4d3"); box(x-1,14,3,1,"#281719");
+          box(x,13,1,3,"#ffe4d6"); box(x-1,14,3,1,"#281719");
         }
       }
       if(rig==="cat" && (blink || excited)) {

@@ -30,6 +30,7 @@ else:
     import bead_versions as versions
 
 DEFAULT_PALETTE = SKILL / 'assets/palettes/mard-221.v1.json'
+MARD_MATERIALS = json.loads((SKILL / 'assets/mard-materials.json').read_text('utf-8'))
 TEMPLATE = json.loads((SKILL / 'assets/template.json').read_text('utf-8'))
 RULES = json.loads((SKILL / 'assets/rules.json').read_text('utf-8'))
 MARGIN_RULE = next(r for r in RULES['rules'] if r['id'] == 'GRID-02')
@@ -81,6 +82,18 @@ def load_palette(path=DEFAULT_PALETTE, overrides=None):
         if list(rgb(c['hex'])) != c['rgb']:
             raise ValueError(f"{c['code']} 的 HEX 与 RGB 不一致。")
     data['key'] = {'id': data['id'], 'version': data['version']}
+    # Keep the pinned codebook and matrix identities intact. Display estimates
+    # and physical properties are independently versioned, before user swatches.
+    if data['key'] == MARD_MATERIALS['base']:
+        data['display_profile'] = MARD_MATERIALS['id']
+        for color in colors:
+            hint = MARD_MATERIALS['chips'].get(color['code'], {})
+            if 'display' in hint:
+                color['reference_hex'] = color['hex']
+                color.update(hex=hint['display'], rgb=list(rgb(hint['display'])))
+            for key in ('material','meaning','use'):
+                if key in hint:
+                    color[key] = hint[key]
     if overrides:
         patch = read_json(overrides)
         if (patch.get('schema') != 'bead-palette-overrides/v1'
@@ -128,11 +141,13 @@ def match_colors(pixels, palette, max_colors=12, allowed=None):
     """Deterministic weighted palette-constrained k-means; no dithering."""
     if not isinstance(max_colors, int) or not 1 <= max_colors <= palette['count']:
         raise ValueError('颜色上限须在1至色板总数之间。')
-    candidates = palette['colors']
+    candidates = [c for c in palette['colors'] if c.get('material') != 'clear']
     if allowed is not None:
         if not allowed or len(set(allowed)) != len(allowed) or any(c not in palette['lookup'] for c in allowed):
             raise ValueError('允许色号列表为空、重复或含未知色号。')
-        candidates = [palette['lookup'][c] for c in allowed]
+        candidates = [palette['lookup'][c] for c in allowed if palette['lookup'][c].get('material') != 'clear']
+    if not candidates:
+        raise ValueError('普通 RGB 无法确定透明材质。请保留不透明候选色，再手动标出需要实际放透明豆的位置。')
     if len(pixels) == 0:
         return [], []
     labs = oklab(pixels)
@@ -427,6 +442,18 @@ def validate_pattern(pattern, palette, pattern_path=None, allow_empty=False):
     counts = Counter(value for row in grid for value in row if value is not None)
     total = sum(counts.values())
     report['footprint'] = grid_bounds(grid)
+    if palette.get('display_profile'):
+        report['display_profile'] = palette['display_profile']
+        report['materials'] = {k: palette['lookup'][k]['meaning'] for k in counts if 'meaning' in palette['lookup'][k]}
+        if counts.get('G1'):
+            warning('COLOR-04', 'G1 实物偏黄。逐处核对用途，浅肤色优先 G18。黄色物件和金饰保留原意。', quantity=counts['G1'])
+        if counts.get('G1') or counts.get('G18'):
+            report['manual_checks'].append('FACE-01 检查脸部和其他露肤处。小脸优先单色，腮红与五官另判。')
+            contacts = [[y+1,x+1] for y,row in enumerate(grid) for x,code in enumerate(row)
+                        if code == 'F16' and any(0 <= y+j < n and 0 <= x+i < n and grid[y+j][x+i] in ('G1','G18')
+                                                for j,i in NEIGHBORS)]
+            if contacts:
+                warning('FACE-01','F16 与候选浅肤色相邻。确认是否为脸部阴影，注意烫后色块与明暗反转。',cells=contacts)
     if total:
         m = report['footprint']['margins']
         edges = [label for side,label in [('left','左'), ('right','右'), ('top','上'), ('bottom','下')]
@@ -464,7 +491,7 @@ def validate_pattern(pattern, palette, pattern_path=None, allow_empty=False):
         gaps = enclosed_gaps(grid)
         if gaps:
             rule = next(r for r in RULES['rules'] if r['id'] == 'FUSE-02')
-            fill = rule['fill_code'] if palette['id'] == rule['palette_id'] else '本色板核实过的隔色豆'
+            fill = rule['fill_code']+' 透明豆' if palette['id'] == rule['palette_id'] else '本色板核实过的隔色豆'
             count = sum(region['size'] for region in gaps)
             warning(rule['id'], f'{len(gaps)} 处封闭空区，共 {count} 格。请逐处复核，先避免小孔和窄缝，必须保留时用 {fill} 填实。',
                     regions=gaps)
@@ -748,12 +775,17 @@ def render_chart(pattern,palette,out,cell=None,explicit_font=None,draft=False,pa
         color=palette['lookup'][code]['hex']
         draw.rounded_rectangle((x+18,y+21,x+90,y+94),radius=8,fill=color,outline='#BFC6CC',width=2)
         draw.text((x+109,y+14),code,font=font(34,True,explicit_font),fill='#20282F')
-        draw.text((x+109,y+65),color,font=font(22,explicit=explicit_font),fill='#65727B')
+        desc = '透明豆' if palette['lookup'][code].get('material')=='clear' else color
+        draw.text((x+109,y+65),desc,font=font(22,explicit=explicit_font),fill='#65727B')
         quantity=f"{counts[code]:,} 粒"
         draw.text((x+card_w-18,y+36),quantity,font=fit_text(draw,quantity,card_w-255,28,False,explicit_font),fill='#20282F',anchor='ra')
     note_y=footer_y+82+legend_rows*136+19
     notes=[f"空格不放豆；标有白色色号的格子需要放豆。  ·  色板参考 v{palette['version']}",
            '屏幕颜色仅供参考，请以实物色卡为准。此图为阅读图纸，非 1:1 底板打印图。']
+    if palette.get('display_profile'):
+        notes[0]='空格不放豆。H1 为透明豆，H2 为白豆。两者均计入用量。'
+        if 'G18' in counts:
+            notes[0]+='  ·  G18 为浅肤色参考。'
     label='使用 fufubean · bead-patterns Skill 制作'
     if pattern.get('pattern_license')==versions.TERMS:
         label='非商业使用 · 转载须事先获准并署名   /   '+label
@@ -774,6 +806,8 @@ def render_chart(pattern,palette,out,cell=None,explicit_font=None,draft=False,pa
             draw.text((width-margin,note_y),source,font=face,fill='#484064',anchor='ra')
         draw.text((width-margin,note_y+42),label,font=label_font,fill='#645487',anchor='ra')
         attribution=credits.metadata(pattern)
+        if palette.get('display_profile'):
+            attribution['DisplayProfile']=palette['display_profile']
         attribution.update(Title=title,watermark=credits.MARK_VERSION)
         credits.embed(image,credits.mark(pattern,report['matrix_sha256'],draft))
     if draft:
@@ -795,6 +829,8 @@ def render_preview(pattern,palette,out,scale=24):
             if code is not None:
                 pixels[c,r]=tuple(palette['lookup'][code]['rgb'])
     info={'matrix_sha256':matrix_hash(pattern),'palette':json.dumps(palette['key'])}
+    if palette.get('display_profile'):
+        info['DisplayProfile']=palette['display_profile']
     if all(pattern.get(k) for k in credits.FIELDS):
         info.update(credits.metadata(pattern))
     save_png(im.resize((n*scale,n*scale),Image.Resampling.NEAREST),out,info)
@@ -810,7 +846,10 @@ def render_palette(palette,out,explicit_font=None):
     im=Image.new('RGB',(width,height),'white');draw=ImageDraw.Draw(im)
     title=f"{palette.get('brand','')} {palette['count']} 色参考色板"
     draw.text((margin,49),title,font=font(68,True,explicit_font),fill='#20282F')
-    draw.text((margin,153),f"色号 / HEX / RGB    ·    v{palette['version']}    ·    社区数字参考，实物对色优先",font=font(31,explicit=explicit_font),fill='#65727B')
+    subtitle=f"色号 / HEX / RGB    ·    v{palette['version']}    ·    社区数字参考，实物对色优先"
+    if palette.get('display_profile'):
+        subtitle += '    /    G1 偏黄，预览为照片估色。G18 浅肤参考。H1 透明，H2 白色。'
+    draw.text((margin,153),subtitle,font=font(31,explicit=explicit_font),fill='#65727B')
     y=248
     for group,items in groups.items():
         draw.text((margin,y),f'{group} 系列  /  {len(items)} 色',font=font(34,True,explicit_font),fill='#20282F')
@@ -820,12 +859,18 @@ def render_palette(palette,out,explicit_font=None):
             draw.rounded_rectangle((x,ty,x+tile_w,ty+tile_h),radius=8,fill=item['hex'],outline='#BFC7CE',width=2)
             ink=ink_for(item['hex'])
             draw.text((x+tile_w/2,ty+29),item['code'],font=font(34,True,explicit_font),fill=ink,anchor='mm')
-            draw.text((x+tile_w/2,ty+76),item['hex'],font=font(23,explicit=explicit_font),fill=ink,anchor='mm')
-            draw.text((x+tile_w/2,ty+109),','.join(map(str,item['rgb'])),font=font(21,explicit=explicit_font),fill=ink,anchor='mm')
+            clear=item.get('material')=='clear'
+            label='透明豆' if clear else item['hex']
+            detail='底色仅供识别' if clear else item.get('meaning',','.join(map(str,item['rgb'])))
+            draw.text((x+tile_w/2,ty+76),label,font=font(23,explicit=explicit_font),fill=ink,anchor='mm')
+            draw.text((x+tile_w/2,ty+109),detail,font=font(21,explicit=explicit_font),fill=ink,anchor='mm')
         y+=math.ceil(len(items)/cols)*(tile_h+14)+28
     draw.text((margin,y+8),'HansBug/pindou-color-data（MIT Data，©2026 HansBug） · fufubean 拼豆工坊',font=font(25,explicit=explicit_font),fill='#697680')
     draw.text((margin,y+58),'不含扩展效果色。屏幕与拍照色值不是品牌官方测色标准，不同批次或品牌需重新核对。',font=font(25,explicit=explicit_font),fill='#697680')
-    save_png(im,out,{'palette':json.dumps(palette['key']),'source':palette.get('source',{}).get('url','')})
+    info={'palette':json.dumps(palette['key']),'source':palette.get('source',{}).get('url','')}
+    if palette.get('display_profile'):
+        info['DisplayProfile']=palette['display_profile']
+    save_png(im,out,info)
 
 
 def record_pattern(pattern_path,chart,preview,library_path,palette,feedback='unreviewed'):

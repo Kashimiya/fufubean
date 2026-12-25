@@ -40,16 +40,16 @@
   <link rel="stylesheet" href="gallery/style.css?v=20261224.5">
   <link rel="stylesheet" href="gallery/editions.css?v=20261222.2">
   <link rel="stylesheet" href="gallery/winter.css?v=20261224.2">
-  <script defer src="gallery/catalog.js?v=20261224.41"></script>
+  <script defer src="gallery/catalog.js?v=20261225.1"></script>
   <script defer src="gallery/winter.js?v=20261224.2"></script>
   <script defer src="gallery/scenery.js?v=20261224.1"></script>
-  <script defer src="gallery/winter-plays.js?v=20261224.5"></script>
-  <script defer src="gallery/theater.js?v=20261224.5"></script>
-  <script defer src="gallery/board.js?v=20261221.3"></script>
+  <script defer src="gallery/winter-plays.js?v=20261225.1"></script>
+  <script defer src="gallery/theater.js?v=20261225.1"></script>
+  <script defer src="gallery/board.js?v=20261225.1"></script>
   <script defer src="gallery/drop.js?v=20261224.2"></script>
   <script defer src="gallery/editions.js?v=20261221.2"></script>
   <script defer src="gallery/compare.js?v=20261221.2"></script>
-  <script defer src="gallery/app.js?v=20261224.2"></script>
+  <script defer src="gallery/app.js?v=20261225.1"></script>
 </head>
 <body>
   <a class="skip" href="#works">跳到图纸</a>
@@ -337,7 +337,7 @@
         <a href="https://www.youtube.com/watch?v=TbakFPc4ZTw">观看《想成为怪兽》</a> ·
         <a href="https://www.youtube.com/watch?v=eM9A8ixRDlQ">观看《邪剑》</a> ·
         <a href="https://dadalife.com/sausage-fattener/">Dada Life 插件官网</a></p>
-      <p>色板采用 HansBug 整理的 MARD 221 社区参考色值，实物以色卡为准。
+      <p><a href="gallery/mard-221.png" target="_blank" rel="noopener">MARD 221 参考色卡</a>以 HansBug 社区数据为基础。G1 实物偏黄，H1 透明，H2 白色。
         <a href="skills/bead-patterns/assets/palettes/LICENSE-HansBug.txt">色板许可</a> · <a href="LICENSE">原创代码许可</a></p>
     </details>
   </footer>
@@ -388,6 +388,7 @@
           <p class="rights-note" id="detail-rights"></p>
           <p id="download-error" role="status" hidden>无法读取离线图纸。请打开原图另存，或将作品库完整解压后再试。</p>
           <div class="line-head"><h3>用豆清单 <small>MARD 221</small></h3><button type="button" id="copy-art" class="plain"><i data-icon="copy"></i>复制清单</button></div>
+          <p id="material-note" class="save-tip" hidden></p>
           <ul class="materials" id="materials"></ul>
         </div>
       </div>
@@ -489,6 +490,7 @@
       <h2 id="shopping-title">合并用豆清单</h2>
       <p id="shopping-summary"></p>
       <details><summary id="shopping-about"></summary><ul id="shopping-names"></ul></details>
+      <p id="shopping-note" class="save-tip" hidden></p>
       <ul class="materials" id="shopping-colors"></ul>
       <div class="actions">
         <button type="button" id="shopping-copy" class="primary"><i data-icon="copy"></i>复制清单</button>

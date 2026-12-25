@@ -6,6 +6,8 @@
 
 MARD 221 数字参考色值整理自 [HansBug/pindou-color-data](https://github.com/HansBug/pindou-color-data)，固定提交 `178dafbc9e77d3de556550dbd058270200129186` 下的 `mard-221-github/colors.json`。该数据采用 MIT Data 许可，Copyright (c) 2026 HansBug；完整原文随附在 [LICENSE-HansBug.txt](skills/bead-patterns/assets/palettes/LICENSE-HansBug.txt)。原始文件 SHA-256：`3ac64dc4b15f52e97f849d0e2288bc60a2ed0634267ecbfd4b1e4d4cfd5a1242`。
 
+显示修订 mard-practical-20261225 保留原始数据。G1 的预览采用实拼照片估算，H1 透明豆采用识别色。商品照片与 Artkal M 系列色表只作核对，未打包或转录其他品牌色表。
+
 本仓库转为统一字段，未混入其他站点色值。其上游为 abearxiong/get-colors-from-beans 的公开资料。该数据不是 MARD 官方实测标准；品牌名仅用于识别适用色号，不表示品牌背书。
 
 研究使用的社媒图纸仅记录链接与版式观察，未收入图像、复刻矩阵或再分发他人图纸。未来加入第三方图纸或用户参考原图时，应分别记录来源、作者与可用范围，不能自动套用本仓库 MIT 许可。

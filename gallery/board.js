@@ -58,7 +58,7 @@
     return bead;
   }
 
-  window.createBeadBoard = function({$,el,button,icon,read,write,fmt,swatch,toast,downloadLink,openPanel,closePanel}) {
+  window.createBeadBoard = function({$,el,button,icon,read,write,fmt,swatch,materialLabel,toast,downloadLink,openPanel,closePanel}) {
     // The random draw assembles the exact piece from its individual beads.
     // Stop immediately if the user moves on to a different preview or chart.
     function assemble(r, host, finalArt, cells, stamps, showRings) {
@@ -329,7 +329,7 @@
       const inside = e.offsetX>=axis && e.offsetY>=axis && i>=0 && j>=0 && i<record.n && j<record.n;
       marked=inside && !(marked?.i===i && marked?.j===j) ? {i,j} : null;
       $("cell-tip").hidden=!marked;
-      if(marked) $("cell-tip").textContent="第 "+(j+1)+" 行 · 第 "+(i+1)+" 列  /  "+(cells[j][i] || "留空");
+      if(marked) $("cell-tip").textContent="第 "+(j+1)+" 行 · 第 "+(i+1)+" 列  /  "+(materialLabel(cells[j][i]) || "留空");
       redraw();
     }
     for (const event of ["pointerup","pointercancel","lostpointercapture"]) canvas.addEventListener(event,endGesture);
@@ -405,7 +405,7 @@
       $("progress").value=count;
       $("progress-label").textContent=fmt(count)+" / "+fmt(record.qty)+" 粒";
       $("show-all").setAttribute("aria-pressed",!chosen);
-      $("progress-tip").textContent=count===record.qty?"全部拼好啦！":chosen?"已高亮 "+chosen:"点色号高亮，拼完一色就勾选";
+      $("progress-tip").textContent=count===record.qty?"全部拼好啦！":chosen?"已高亮 "+materialLabel(chosen):"点色号高亮，拼完一色就勾选";
       for (const li of $("board-colors").children) {
         const code=li.dataset.code;
         li.firstChild.setAttribute("aria-pressed",code===chosen);
@@ -474,9 +474,9 @@
       $("cell-tip").hidden=true;
       downloadLink($("board-download"),r);
       $("quick-colors").replaceChildren(...r.colors.map(([code,hex,qty])=>{
-        const b=button("",null,code+" · "+fmt(qty)+" 粒");
+        const b=button("",null,materialLabel(code)+" · "+fmt(qty)+" 粒");
         b.dataset.code=code;
-        b.append(swatch(hex),code);
+        b.append(swatch(hex),code==="H1" ? materialLabel(code) : code);
         b.onclick=()=>choose(code);
         return b;
       }));
@@ -488,8 +488,8 @@
         const li = el("li");
         li.dataset.code = code;
         const select = button("select-color");
-        select.title = "高亮 "+code;
-        select.append(swatch(hex),el("strong","",code),el("span","quantity",fmt(qty)+" 粒"));
+        select.title = "高亮 "+materialLabel(code);
+        select.append(swatch(hex),el("strong","",code==="H1" ? "H1 透明" : code),el("span","quantity",fmt(qty)+" 粒"));
         select.onclick = () => choose(code);
         const check = button("check-color",null,code+" 已拼好");
         check.setAttribute("role","checkbox");
