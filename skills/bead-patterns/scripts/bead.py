@@ -448,7 +448,7 @@ def validate_pattern(pattern, palette, pattern_path=None, allow_empty=False):
         if counts.get('G1'):
             warning('COLOR-04', 'G1 实物偏黄。逐处核对用途，浅肤色优先 G18。黄色物件和金饰保留原意。', quantity=counts['G1'])
         if counts.get('G1') or counts.get('G18'):
-            report['manual_checks'].append('FACE-01 检查脸部和其他露肤处。小脸优先单色，腮红与五官另判。')
+            report['manual_checks'].append('FACE-01 核对刘海和眉眼间距。肤色合并后检查发际线，发梢下可留少量近色投影。腮红与五官另判。')
             contacts = [[y+1,x+1] for y,row in enumerate(grid) for x,code in enumerate(row)
                         if code == 'F16' and any(0 <= y+j < n and 0 <= x+i < n and grid[y+j][x+i] in ('G1','G18')
                                                 for j,i in NEIGHBORS)]

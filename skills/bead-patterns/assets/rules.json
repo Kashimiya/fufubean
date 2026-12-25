@@ -15,7 +15,7 @@
     {"id":"COLOR-02","severity":"error","check":"color_budget","description":"实际使用色号数不超过本次约定上限；允许用户明确调整。","configurable":true},
     {"id":"COLOR-03","severity":"warning","check":"rare_colors","threshold":3,"description":"少于3粒的色号提示人工复核；眼睛、高光等有效细节允许保留。","configurable":true},
     {"id":"COLOR-04","severity":"warning","check":"material_review","description":"按实物材质和用途选豆。MARD 的 H1 透明、H2 白色。G1 在实拼中偏黄，用于人物须逐区复核。","configurable":true},
-    {"id":"FACE-01","severity":"warning","check":"skin_review","description":"浅肤小脸优先用 G18 平涂。避免在发际线和两颊连续铺高反差阴影，单独核对腮红、妆纹、眼睛与露肤处。","configurable":true},
+    {"id":"FACE-01","severity":"warning","check":"skin_review","description":"浅肤小脸以 G18 为底。复核分缝和发际线高度，允许少量近色投影。避免高反差色带，单独核对腮红、眼睛和妆纹。","configurable":true},
     {"id":"STRUCT-01","severity":"error","check":"four_connected","description":"单件成品的全部非空格必须上下左右四邻接连通；仅角相触不算连接。独立多件需明确声明。","configurable":true},
     {"id":"STRUCT-02","severity":"warning","check":"articulation_points","description":"移除一粒就会使主体断开的连接点列为细桥，人工判断加宽或保留；不是实物强度保证。","configurable":true},
     {"id":"STRUCT-03","severity":"manual","check":"unsupported_extension_review","description":"逐段检查仅一端相连的细长部位，核对悬出长度、最窄处与支撑位置。即使无单粒断点，也要复核烫后变形风险。","configurable":true},

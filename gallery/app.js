@@ -355,7 +355,9 @@
     return node;
   }
   function downloadLink(anchor,r) {
-    anchor.href = r.chart;
+    // A corrected chart can keep its version and filename. Use the PNG digest for cache invalidation.
+    const digest = r.offline?.match(/\/([a-f0-9]{64})\.js$/)?.[1];
+    anchor.href = r.chart + (location.protocol !== "file:" && digest ? "?v="+digest.slice(0,12) : "");
     anchor.dataset.downloadId = r.id;
     const filename = r.title.replace(/[<>:"/\\|?*\p{Cc}]/gu,"").trim();
     anchor.download = filename+"-"+r.n+"x"+r.n+"-"+(r.legacy?"legacy-"+r.design_revision:editionLabel(r))+".png";
@@ -1061,7 +1063,7 @@
     }
     materials($("materials"),r.colors);
     downloadLink($("download"),r);
-    $("original").href=r.chart; $("download-error").hidden=true;
+    $("original").href=$("download").href; $("download-error").hidden=true;
     $("copy-art").onclick = () => copy(r.title+" · "+r.n+"×"+r.n+" · MARD 221 · "+r.qty+" 粒\n"+lines(r.colors),"已复制用豆清单");
     favoriteButton($("like-art"),r);
     $("share-art").hidden = r.feedback === "saved";

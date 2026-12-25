@@ -7258,7 +7258,7 @@
         "version": "1.0.0"
       },
       "max_colors": 20,
-      "colors_used": 18,
+      "colors_used": 19,
       "total_beads": 736,
       "outline": "dark",
       "tags": [
@@ -7281,7 +7281,7 @@
         "竖豆豆眼"
       ],
       "mode": "revision",
-      "matrix_sha256": "1ca51bfc485e93236c8320509f1d0d1aaf5a4f8ecc0b60d00c54797387864c99",
+      "matrix_sha256": "9173f97707a13d231816a0baa97335689ab91e94b2b000a078167dd99a65e4d4",
       "pattern": "library/finished/rance10-maria-front-32-v1.0.1/pattern.json",
       "chart": "library/finished/rance10-maria-front-32-v1.0.1/pattern.png",
       "preview": "library/finished/rance10-maria-front-32-v1.0.1/preview.png",
@@ -7295,10 +7295,10 @@
       "work_id": "rance10-maria-front-32",
       "version": "1.0.1",
       "released_on": "2026-12-25",
-      "changes": "浅肤改用 G18，替换 44 粒 G1 和 12 粒 F16 阴影。造型和总粒数不变。",
+      "changes": "浅肤改用 G18。缩小眼镜上方两处露额，发梢下用 2 粒 G16 作浅阴影。外轮廓、五官和总粒数不变。",
       "pattern_license": "fufubean-patterns-1.0",
       "previous_id": "rance10-maria-front-32-v4",
-      "design_revision": "6"
+      "design_revision": "7"
     },
     {
       "id": "rance10-shizuka-front-32-v1.0.1",
@@ -7471,7 +7471,7 @@
         "version": "1.0.0"
       },
       "max_colors": 20,
-      "colors_used": 18,
+      "colors_used": 19,
       "total_beads": 1984,
       "outline": "dark",
       "tags": [
@@ -7494,7 +7494,7 @@
         "守护天使"
       ],
       "mode": "revision",
-      "matrix_sha256": "7db5914106b645f819182e4e884bb9d9f10d73977f819e4b65e1ed8a5723585d",
+      "matrix_sha256": "eda02629a1f83398fae9784de1668a0eeaa9f1b159ae4ce500ca0e4538ab6c17",
       "pattern": "library/finished/djmax-marine-my-jealousy-60-v2.0.0/pattern.json",
       "chart": "library/finished/djmax-marine-my-jealousy-60-v2.0.0/pattern.png",
       "preview": "library/finished/djmax-marine-my-jealousy-60-v2.0.0/preview.png",
@@ -7508,10 +7508,10 @@
       "work_id": "djmax-marine-my-jealousy-60",
       "version": "2.0.0",
       "released_on": "2026-12-25",
-      "changes": "浅肤改用 G18，替换 106 粒 G1 和 30 粒 F16 阴影。画布从 60 格扩至 72 格，四周留空。造型和总粒数不变。",
+      "changes": "浅肤改用 G18。收低斜刘海的两处尖角，发梢下用 7 粒 G16 作浅阴影。画布由 60 格扩至 72 格，四周留空。外轮廓、五官和总粒数不变。",
       "pattern_license": "fufubean-patterns-1.0",
       "previous_id": "djmax-marine-my-jealousy-60-v5",
-      "design_revision": "6"
+      "design_revision": "7"
     },
     {
       "id": "djmax-marine-to-jealousy-60-v2.0.0",
@@ -7524,7 +7524,7 @@
         "version": "1.0.0"
       },
       "max_colors": 20,
-      "colors_used": 18,
+      "colors_used": 19,
       "total_beads": 2224,
       "outline": "dark",
       "tags": [
@@ -7546,7 +7546,7 @@
         "舞台偶像"
       ],
       "mode": "revision",
-      "matrix_sha256": "dcd25a2f315a1b2ce84761eeb331c42e65610a4d223eae3c3cd7857f2b219cfa",
+      "matrix_sha256": "0a36c9388d73a95ac9fec0f5c5cb39c217b0e62efe2c1508b992ead8777867bd",
       "pattern": "library/finished/djmax-marine-to-jealousy-60-v2.0.0/pattern.json",
       "chart": "library/finished/djmax-marine-to-jealousy-60-v2.0.0/pattern.png",
       "preview": "library/finished/djmax-marine-to-jealousy-60-v2.0.0/preview.png",
@@ -7560,10 +7560,10 @@
       "work_id": "djmax-marine-to-jealousy-60",
       "version": "2.0.0",
       "released_on": "2026-12-25",
-      "changes": "浅肤改用 G18，替换 100 粒 G1 和 49 粒 F16 阴影。画布从 60 格扩至 72 格，四周留空。造型和总粒数不变。",
+      "changes": "浅肤改用 G18。接上冰蓝发束，收去发间孤立的肤色格，发梢下用 5 粒 G16 作浅阴影。画布由 60 格扩至 72 格，四周留空。外轮廓、五官和总粒数不变。",
       "pattern_license": "fufubean-patterns-1.0",
       "previous_id": "djmax-marine-to-jealousy-60-v2",
-      "design_revision": "3"
+      "design_revision": "4"
     },
     {
       "id": "djmax-marine-my-jealousy-32-v2.0.0",
@@ -7957,7 +7957,7 @@
         "version": "1.0.0"
       },
       "max_colors": 20,
-      "colors_used": 19,
+      "colors_used": 20,
       "total_beads": 728,
       "outline": "dark",
       "tags": [
@@ -7982,7 +7982,7 @@
         "金色腰花"
       ],
       "mode": "text",
-      "matrix_sha256": "0789cc7f4b67cf7024cd01523a13cecc3373f891477033d4b2561ead04805222",
+      "matrix_sha256": "62e11f6104c4f1dda25fe183b52bd4d70d495a9f3d27a591cfbadfbe6b641e69",
       "pattern": "library/finished/rance10-sheila-front-32-v1.0.1/pattern.json",
       "chart": "library/finished/rance10-sheila-front-32-v1.0.1/pattern.png",
       "preview": "library/finished/rance10-sheila-front-32-v1.0.1/preview.png",
@@ -7996,10 +7996,10 @@
       "work_id": "rance10-sheila-front-32",
       "version": "1.0.1",
       "released_on": "2026-12-25",
-      "changes": "浅肤改用 G18，替换 42 粒 G1 和 26 粒 F16 阴影。造型和总粒数不变。",
+      "changes": "浅肤改用 G18。压低金色刘海左侧的尖角，发梢下用 3 粒 G16 作浅阴影。外轮廓、五官和总粒数不变。",
       "pattern_license": "fufubean-patterns-1.0",
       "previous_id": "rance10-sheila-front-32-v1",
-      "design_revision": "3"
+      "design_revision": "4"
     },
     {
       "id": "rance10-reset-front-32-v1.0.1",
@@ -8397,7 +8397,7 @@
         "version": "1.0.0"
       },
       "max_colors": 20,
-      "colors_used": 18,
+      "colors_used": 19,
       "total_beads": 688,
       "outline": "dark",
       "tags": [
@@ -8425,7 +8425,7 @@
         "淡玫瑰色鼻桥"
       ],
       "mode": "revision",
-      "matrix_sha256": "5c9129f9edb6600e7c31e7b15cd8c77d33ea38b3910f89b83c70c2efb88350da",
+      "matrix_sha256": "1c1a2a54e8d49cea05cfc1429f29a9908f894b3394e81073df9613031b1a0131",
       "pattern": "library/finished/rance10-magic-front-32-v1.0.1/pattern.json",
       "chart": "library/finished/rance10-magic-front-32-v1.0.1/pattern.png",
       "preview": "library/finished/rance10-magic-front-32-v1.0.1/preview.png",
@@ -8439,10 +8439,10 @@
       "work_id": "rance10-magic-front-32",
       "version": "1.0.1",
       "released_on": "2026-12-25",
-      "changes": "浅肤改用 G18，替换 51 粒 G1 和 23 粒 F16 阴影。造型和总粒数不变。",
+      "changes": "浅肤改用 G18。收窄眼镜上方的侧分发缝，发梢下用 3 粒 G16 作浅阴影。外轮廓、五官和总粒数不变。",
       "pattern_license": "fufubean-patterns-1.0",
       "previous_id": "rance10-magic-front-32-v2",
-      "design_revision": "4"
+      "design_revision": "5"
     },
     {
       "id": "rance10-leila-front-32-v1.0.1",
@@ -8510,7 +8510,7 @@
         "version": "1.0.0"
       },
       "max_colors": 20,
-      "colors_used": 19,
+      "colors_used": 20,
       "total_beads": 806,
       "outline": "dark",
       "tags": [
@@ -8532,7 +8532,7 @@
         "白色马甲"
       ],
       "mode": "text",
-      "matrix_sha256": "ee2417ab72a6d6f606fa2d8448f8051fe6d8ea06a88d09c6294114bec6bbc478",
+      "matrix_sha256": "b793f5d980b0e5189df0d8e78445607a2380a14b363f92bc9518b16d67725dc1",
       "pattern": "library/finished/arcaea-saya-front-32-v1.0.1/pattern.json",
       "chart": "library/finished/arcaea-saya-front-32-v1.0.1/pattern.png",
       "preview": "library/finished/arcaea-saya-front-32-v1.0.1/preview.png",
@@ -8546,10 +8546,10 @@
       "work_id": "arcaea-saya-front-32",
       "version": "1.0.1",
       "released_on": "2026-12-25",
-      "changes": "浅肤改用 G18，替换 57 粒 G1 和 29 粒 F16 阴影。造型和总粒数不变。",
+      "changes": "浅肤改用 G18。顺着薄荷色斜刘海下移三格，保留左侧白花，发梢下用 3 粒 G16 作浅阴影。外轮廓、五官和总粒数不变。",
       "pattern_license": "fufubean-patterns-1.0",
       "previous_id": "arcaea-saya-front-32-v1.0.0",
-      "design_revision": "3"
+      "design_revision": "4"
     },
     {
       "id": "arcaea-shirabe-front-32-v1.0.1",
@@ -8773,7 +8773,7 @@
         "version": "1.0.0"
       },
       "max_colors": 20,
-      "colors_used": 17,
+      "colors_used": 18,
       "total_beads": 701,
       "outline": "dark",
       "tags": [
@@ -8799,7 +8799,7 @@
         "基础形象"
       ],
       "mode": "text",
-      "matrix_sha256": "5d55dd3011c99219c62ec0706c9cabcebc1de71827e0d0ee9c946f0d75e4c1fe",
+      "matrix_sha256": "9e3f98a11f6f855e56276ce3f3a6f0f55007507f6a87c33c863a7e6b8b0d2144",
       "pattern": "library/finished/cytus2-vanessa-front-32-v1.0.1/pattern.json",
       "chart": "library/finished/cytus2-vanessa-front-32-v1.0.1/pattern.png",
       "preview": "library/finished/cytus2-vanessa-front-32-v1.0.1/preview.png",
@@ -8813,10 +8813,10 @@
       "work_id": "cytus2-vanessa-front-32",
       "version": "1.0.1",
       "released_on": "2026-12-25",
-      "changes": "浅肤改用 G18，替换 78 粒 G1 和 19 粒 F16 阴影。造型和总粒数不变。",
+      "changes": "浅肤改用 G18。顺着粉色卷刘海收窄右侧分缝，发梢下用 3 粒 G16 作浅阴影。外轮廓、五官和总粒数不变。",
       "pattern_license": "fufubean-patterns-1.0",
       "previous_id": "cytus2-vanessa-front-32-v1.0.0",
-      "design_revision": "5"
+      "design_revision": "6"
     },
     {
       "id": "cytus2-neko-front-32-v1.0.1",
@@ -8944,7 +8944,7 @@
         "version": "1.0.0"
       },
       "max_colors": 20,
-      "colors_used": 19,
+      "colors_used": 20,
       "total_beads": 716,
       "outline": "dark",
       "tags": [
@@ -8967,7 +8967,7 @@
         "异色长袜"
       ],
       "mode": "text",
-      "matrix_sha256": "8f35b281aa5449918911b82ba7f371f13a09ac2d49dbbbd147f4e1dd12bfe612",
+      "matrix_sha256": "82f17692f94bc99d11c37faa7443a0719c306c643cd6ed2987895884286e5389",
       "pattern": "library/finished/arcaea-ayu-front-32-v1.0.1/pattern.json",
       "chart": "library/finished/arcaea-ayu-front-32-v1.0.1/pattern.png",
       "preview": "library/finished/arcaea-ayu-front-32-v1.0.1/preview.png",
@@ -8981,10 +8981,10 @@
       "work_id": "arcaea-ayu-front-32",
       "version": "1.0.1",
       "released_on": "2026-12-25",
-      "changes": "浅肤改用 G18，替换 57 粒 G1 和 17 粒 F16 阴影。造型和总粒数不变。",
+      "changes": "浅肤改用 G18。顺着右侧分缝补足灰色发梢，发梢下用 3 粒 G16 作浅阴影。外轮廓、五官和总粒数不变。",
       "pattern_license": "fufubean-patterns-1.0",
       "previous_id": "arcaea-ayu-front-32-v1.0.0",
-      "design_revision": "3"
+      "design_revision": "4"
     },
     {
       "id": "arcaea-luna-front-32-v1.0.1",
@@ -9274,7 +9274,7 @@
         "version": "1.0.0"
       },
       "max_colors": 20,
-      "colors_used": 17,
+      "colors_used": 18,
       "total_beads": 697,
       "outline": "dark",
       "tags": [
@@ -9302,7 +9302,7 @@
         "SOUND ONLY"
       ],
       "mode": "text",
-      "matrix_sha256": "8a7039d49944ab72680dc2cfa92f5fa137a25b5209d50e218436523cfe45be87",
+      "matrix_sha256": "76be77c99fabff868da8a947b2584a1bbdaeca0f0730d868759330dca2ff348d",
       "pattern": "library/finished/cytus2-cherry-front-32-v1.0.1/pattern.json",
       "chart": "library/finished/cytus2-cherry-front-32-v1.0.1/pattern.png",
       "preview": "library/finished/cytus2-cherry-front-32-v1.0.1/preview.png",
@@ -9316,10 +9316,10 @@
       "work_id": "cytus2-cherry-front-32",
       "version": "1.0.1",
       "released_on": "2026-12-25",
-      "changes": "浅肤改用 G18，替换 72 粒 G1 和 18 粒 F16 阴影。造型和总粒数不变。",
+      "changes": "浅肤改用 G18。降低暗红色侧分刘海的尖角，发梢下用 3 粒 G16 作浅阴影。外轮廓、五官和总粒数不变。",
       "pattern_license": "fufubean-patterns-1.0",
       "previous_id": "cytus2-cherry-front-32-v1.0.0",
-      "design_revision": "3"
+      "design_revision": "4"
     },
     {
       "id": "cytus2-conner-front-32-v1.0.1",
@@ -9332,7 +9332,7 @@
         "version": "1.0.0"
       },
       "max_colors": 20,
-      "colors_used": 18,
+      "colors_used": 19,
       "total_beads": 592,
       "outline": "dark",
       "tags": [
@@ -9362,7 +9362,7 @@
         "金色笔杆"
       ],
       "mode": "unknown",
-      "matrix_sha256": "644204b904616c393fd85231f69becfda252b299601488918118de8786602b63",
+      "matrix_sha256": "50c323d15df52e025386bc754f8f763ea410f13060889a7868ab455f5580d8e7",
       "pattern": "library/finished/cytus2-conner-front-32-v1.0.1/pattern.json",
       "chart": "library/finished/cytus2-conner-front-32-v1.0.1/pattern.png",
       "preview": "library/finished/cytus2-conner-front-32-v1.0.1/preview.png",
@@ -9376,10 +9376,10 @@
       "work_id": "cytus2-conner-front-32",
       "version": "1.0.1",
       "released_on": "2026-12-25",
-      "changes": "浅肤改用 G18，替换 58 粒 G1 和 17 粒 F16 阴影。造型和总粒数不变。",
+      "changes": "浅肤改用 G18。收低眼罩上方的分缝，保留斜向系带，发梢下用 3 粒 G16 作浅阴影。外轮廓、五官和总粒数不变。",
       "pattern_license": "fufubean-patterns-1.0",
       "previous_id": "cytus2-conner-front-32-v1.0.0",
-      "design_revision": "6"
+      "design_revision": "7"
     },
     {
       "id": "arcaea-tairitsu-christmas-front-32-v1.0.1",
@@ -9507,7 +9507,7 @@
         "version": "1.0.0"
       },
       "max_colors": 20,
-      "colors_used": 19,
+      "colors_used": 20,
       "total_beads": 824,
       "outline": "dark",
       "tags": [
@@ -9536,7 +9536,7 @@
         "Christmas"
       ],
       "mode": "text",
-      "matrix_sha256": "f70e9e372876c3b0ed6b6c693d7b350e04f153e699cfd635ddd44c982251e119",
+      "matrix_sha256": "3fa3d35b3d3014baab9d4784179dd5752df537eb39bf2a65cbea6f83135deaa1",
       "pattern": "library/finished/arcaea-nonoka-winter-front-32-v1.0.1/pattern.json",
       "chart": "library/finished/arcaea-nonoka-winter-front-32-v1.0.1/pattern.png",
       "preview": "library/finished/arcaea-nonoka-winter-front-32-v1.0.1/preview.png",
@@ -9550,10 +9550,10 @@
       "work_id": "arcaea-nonoka-winter-front-32",
       "version": "1.0.1",
       "released_on": "2026-12-25",
-      "changes": "浅肤改用 G18，替换 54 粒 G1 和 26 粒 F16 阴影。造型和总粒数不变。",
+      "changes": "浅肤改用 G18。将蓝发夹旁的灰金色刘海下移两格，发梢下用 3 粒 G16 作浅阴影。外轮廓、五官和总粒数不变。",
       "pattern_license": "fufubean-patterns-1.0",
       "previous_id": "arcaea-nonoka-winter-front-32-v1.0.0",
-      "design_revision": "3"
+      "design_revision": "4"
     },
     {
       "id": "arcaea-eto-winter-front-32-v1.0.1",

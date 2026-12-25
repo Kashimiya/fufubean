@@ -15,7 +15,7 @@
   };
   // Never cut a new costume at the previous edition's joints.
   const masks={
-    luna:"67402ad5",eto:"1d56d391",nonoka:"f70e9e37",hikari:"ff337b14",
+    luna:"67402ad5",eto:"1d56d391",nonoka:"3fa3d35b",hikari:"ff337b14",
     tairitsu:"4d9f478c",neko:"e6fd10de",robo:"baa47e2d",nora:"1517f089",paff:"2d5386e1"
   };
 

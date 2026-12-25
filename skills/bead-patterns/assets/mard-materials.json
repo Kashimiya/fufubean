@@ -4,7 +4,7 @@
   "description": "材料和预览提示，基础色号不变。G1 为实拼照片估算，H1 只用识别色表示。不同品牌和批次需核查实物。",
   "chips": {
     "G1": {"display":"#FFE19B","meaning":"偏黄的浅杏色","use":"实拼偏黄，不默认用作浅肤色"},
-    "G18": {"meaning":"浅肤色参考","use":"小脸优先单色，实物批次优先"},
+    "G18": {"meaning":"浅肤色参考","use":"浅肤底色。可配少量相近的发梢投影，实物批次优先"},
     "H1": {"display":"#DCE7ED","material":"clear","meaning":"透明豆","use":"实放并计数，不参与普通图片的自动配色"},
     "H2": {"material":"opaque","meaning":"白豆"}
   },

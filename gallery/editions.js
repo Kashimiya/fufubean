@@ -121,7 +121,7 @@
         $("save-edition").replaceChildren(icon("download"),document.createTextNode("下载 "+chosen));
         downloadLink($("save-edition"),item);
         $("save-edition").setAttribute("aria-label","下载 "+chosen+" · "+item.title);
-        $("edition-original").href=item.chart;
+        $("edition-original").href=$("save-edition").href;
         $("edition-original").hidden=true;
         $("view-edition").onclick=()=>select(item,true);
         $("view-edition").textContent="查看 "+chosen;
