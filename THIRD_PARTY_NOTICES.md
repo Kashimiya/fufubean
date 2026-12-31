@@ -54,7 +54,7 @@ Sewerslvt 系列的散发绷带、紫绣旗袍和青花旗袍三款拼豆图纸�
 
 [《Cytus II》](https://rayark.com/g/cytus2/) 圣诞特辑收录 NEKO#ΦωΦ、ROBO_Head、Nora 和 PAFF 四款拼豆同人图纸。NEKO 的服装参考 Zavir鱷魚 绘制的 [For You the Bellz Toll](https://wiki.biligame.com/cytus2/For_You_the_Bellz_Toll) 曲绘。PAFF 的演出服参考[雷亚官方视频封面](https://www.youtube.com/watch?v=N_08CdLcFCg)及張世楷绘制的 [Winter Games](https://wiki.biligame.com/cytus2/Winter_Games) 曲绘。[ROBO_Head](https://wiki.biligame.com/cytus2/ROBO_Head) 的发条鼓手和 [Nora](https://wiki.biligame.com/cytus2/Nora) 的红鼻驯鹿造型为本套图纸的同人设计。角色、商标及原作美术权利归 Rayark Inc.（雷亚游戏）及各自权利人所有。
 
-[《WHITE ALBUM2》](https://aquaplus.jp/wa2/) 的峰城制服与初雪冬装套装收录小木曾雪菜和冬马和纱的四张拼豆同人图纸。制服造型参考动画官网的[雪菜](https://whitealbum2.jp/character/ogiso.html)与[和纱](https://whitealbum2.jp/character/touma.html)人设，冬装参考[游戏人物资料](https://aquaplus.jp/wa2/character02.html)和[动画场景](https://whitealbum2.jp/story/index.html#ep12)。角色、商标、游戏与动画美术的权利归 AQUAPLUS 及各自权利人所有。套装未收录原画或动画截图。
+[《WHITE ALBUM2》](https://aquaplus.jp/wa2/) 的峰城制服与初雪冬装套装收录小木曾雪菜和冬马和纱的四张拼豆同人图纸。制服造型参考动画官网的[雪菜](https://whitealbum2.jp/character/ogiso.html)与[和纱](https://whitealbum2.jp/character/touma.html)人设，冬装参考[游戏人物资料](https://aquaplus.jp/wa2/character02.html)和[动画场景](https://whitealbum2.jp/story/index.html#ep12)。学园祭套装收录雪菜手持麦克风和和纱手持中音萨克斯的两张图纸，演出服参考[动画第 7 话](https://whitealbum2.jp/story/index.html#ep07)。角色、商标、游戏与动画美术的权利归 AQUAPLUS 及各自权利人所有。套装未收录原画或动画截图。
 
 ## 冬日拼豆小剧场
 

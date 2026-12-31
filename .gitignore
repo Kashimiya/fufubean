@@ -131,3 +131,8 @@ comparison.*
 !/library/sets/wa2-01/lookbook.png
 !/library/sets/wa2-01/materials.png
 !/library/sets/wa2-01/wa2-01.zip
+!/library/sets/wa2-02/
+/library/sets/wa2-02/*
+!/library/sets/wa2-02/lookbook.png
+!/library/sets/wa2-02/materials.png
+!/library/sets/wa2-02/wa2-02.zip
