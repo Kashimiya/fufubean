@@ -62,3 +62,5 @@ Sewerslvt 系列的散发绷带、紫绣旗袍和青花旗袍三款拼豆图纸�
 
 - [《五个人，一片回忆》](https://kashimiya.github.io/fufubean/#show=arcaea)取材于 [Arcaea 的记忆与玻璃世界](https://arcaea.lowiro.com/zh/story)。爱托和露娜的冬日搭档技能让回忆率从 30% 起步，见[搭档资料](https://wikiwiki.jp/arcaea/パートナー/恒常%28Page3%29#etolunaw)。野乃香与科达的设定参考 [Arcaea 官方介绍](https://x.com/arcaea_jp/status/1946359748674121834)。
 - [《留给你的一拍》](https://kashimiya.github.io/fufubean/#show=cytus2)取材于 [Cytus II 的虚拟网络](https://play.google.com/store/apps/details?id=com.rayark.cytus2)。电台与角色关系参考 [ROBO_Head](https://wiki.biligame.com/cytus2/ROBO_Head)、[Nora](https://wiki.biligame.com/cytus2/Nora)、[NEKO](https://wiki.biligame.com/cytus2/NEKO) 和 [PAFF](https://wiki.biligame.com/cytus2/PAFF) 的角色资料。Nora 的台词由初号机传达。
+
+[《Cytus II》](https://rayark.com/g/cytus2/) 第三期收录了[Sagar](https://wiki.biligame.com/cytus2/Sagar)、[Rin](https://wiki.biligame.com/cytus2/Rin)、[Bo Bo](https://wiki.biligame.com/cytus2/Bo_Bo)、[Ilka](https://wiki.biligame.com/cytus2/Ilka)、[Graff.J](https://wiki.biligame.com/cytus2/Graff.J) 五款拼豆同人图纸。造型参考基础立绘、Q 版插图和角色资料，Bo Bo 的立绘由 Amy Chen 绘制。角色、商标及原作美术权利归 Rayark Inc.（雷亚游戏）及各自权利人所有。套装不含原画。
