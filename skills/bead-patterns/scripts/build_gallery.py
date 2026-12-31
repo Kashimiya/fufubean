@@ -31,6 +31,7 @@ INTERFACE = ('index.html', 'gallery/app.js', 'gallery/style.css', 'gallery/works
              'skills/bead-patterns/assets/palettes/LICENSE-HansBug.txt')
 # Only these public releases may be included in distributable galleries.
 SETS = {
+    'arcaea-03': 'Arcaea · 第三期',
     'cytus2-04': 'Cytus II · 第四期',
     'cytus2-03': 'Cytus II · 第三期',
     'wa2-02': '白色相簿 2 · 学园祭',
